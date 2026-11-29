@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Ticket · Defensa final</title>
+<link rel="icon" href="icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
+<style>
+/* VOICE  occasion: a thesis defense told as a night at the theatre, warm and confident, numbers exact
+   IDEA   a theatre programme: the pitch plays on a stage behind curtains, each speaker is an act, the Excel is the back of the programme
+   PICTURE a proscenium with velvet curtains that open onto the pitch video; seats, spotlights and a ticket chain through the acts
+   COLOUR white house lights, brand pink #e8245f leads, orange #ff8a2a supports, navy #10125e for ink and the stage; blush bands
+   TYPE   Fredoka (rounded, like the logo and Buti) for titles and figures + Nunito Sans for reading
+   LAYOUT full-width stage under a slim programme nav; acts as full-width bands alternating white/blush; phone stacks title, picture, figures */
+:root{color-scheme:light;--bg:#ffffff;--blush:#fff0ee;--ink:#14164f;--soft:#4b4d7a;--pink:#e8245f;--pink2:#c8144c;--orange:#ff8a2a;--navy:#10125e;--line:#ecdfe4;--gold:#ffd27a;--ok:#1f8a5b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n,.big{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:.2em 0 .35em;text-wrap:balance;font-weight:600}
+h3{font-size:24px;line-height:1.15;margin:0 0 .4em;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+img{max-width:100%}
+a{color:var(--pink2)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,92px);padding-inline:max(5vw,16px)}
+.blush{background:var(--blush)}
+.navyband{background:var(--navy);color:#fff}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px)}
+nav.top img{height:40px;width:auto;flex:none}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.top .links a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 12px;border-radius:99px}
+nav.top .links a:hover,nav.top .links a.on{background:var(--blush);color:var(--pink2)}
+/* hero stage */
+.hero{padding:clamp(18px,3vw,36px) max(4vw,16px) clamp(36px,5vw,64px);background:linear-gradient(#fff, var(--blush))}
+.hero-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.02;margin:0;font-weight:700;text-wrap:balance}
+.hero h1 span{display:block;font-size:.42em;font-weight:500;color:var(--soft);margin-top:.35em;letter-spacing:0}
+.hero .meta{font-size:15px;color:var(--soft);max-width:34ch}
+.stage{position:relative;max-width:1100px;margin:46px auto 0}
+.proscenium{position:relative;padding:5.5% 5% 0;background:linear-gradient(#f9c74f,#e9a23b);border-radius:28px 28px 8px 8px;box-shadow:0 30px 50px -30px rgba(120,20,60,.5)}
+.proscenium::before{content:"";position:absolute;inset:10px 10px 0;border:3px dashed rgba(255,255,255,.55);border-bottom:0;border-radius:22px 22px 0 0;pointer-events:none}
+.valance{position:absolute;left:5%;width:90%;top:4%;height:13%;z-index:4;pointer-events:none}
+.screen{position:relative;aspect-ratio:16/9;background:#090a3a;overflow:hidden;border-radius:6px 6px 0 0}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#090a3a}
+.curtain{position:absolute;top:0;bottom:0;width:51%;z-index:3;transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.curtain svg{width:100%;height:100%;display:block}
+.curtain.l{left:0;transform-origin:left}
+.curtain.r{right:0;transform:scaleX(-1)}
+.stage.open .curtain.l{transform:translateX(-88%) scaleX(.35)}
+.stage.open .curtain.r{transform:translateX(88%) scaleX(-.35)}
+.playbtn .short{display:none}
+.stage.open .playbtn{opacity:0;pointer-events:none}
+.playbtn{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;border:0;cursor:pointer;background:#fff;color:var(--ink);font:600 clamp(16px,2vw,21px)/1.1 Fredoka,sans-serif;padding:14px 26px 14px 14px;border-radius:99px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:opacity .4s}
+.playbtn i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--pink);flex:none}
+.playbtn i::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.playbtn:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.floor{height:26px;background:linear-gradient(#b86a2b,#8d4c1d);border-radius:0 0 10px 10px;margin:0 -1%}
+.lights{position:absolute;inset:-34px 0 auto;height:34px;display:flex;justify-content:space-around;pointer-events:none}
+.lights b{width:26px;height:26px;border-radius:50%;background:radial-gradient(#fff7d6,var(--gold));box-shadow:0 0 18px 6px rgba(255,210,122,.7)}
+.under{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:18px;font-size:15px;color:var(--soft)}
+.under b{color:var(--ink)}
+/* acts */
+.act-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end;margin-bottom:28px}
+.tag{display:inline-flex;gap:8px;align-items:center;font-weight:800;font-size:14px;color:var(--pink2);background:#fff;border:1.5px solid #f6c6d3;padding:5px 12px;border-radius:99px}
+.blush .tag{background:#fff}
+.who{font-size:15px;color:var(--soft);text-align:right}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:60ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13em,40vw),1fr));gap:14px}
+.fig-c{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.blush .fig-c{border-color:#f3d6dd}
+.fig-n{font-size:clamp(34px,3.6vw,46px);line-height:1;font-weight:600;color:var(--pink);white-space:nowrap}
+.fig-c p{font-size:15px;margin:.45em 0 0;color:var(--soft)}
+.src{font-size:13px;color:var(--soft);margin-top:10px}
+.quote{font:500 clamp(22px,2.4vw,30px)/1.3 Fredoka,sans-serif;margin:0;padding-left:20px;border-left:5px solid var(--orange);max-width:40ch;text-wrap:balance}
+/* seats */
+.seats{width:100%;height:auto;display:block}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+/* concentration bar */
+.conc{display:flex;height:54px;border-radius:12px;overflow:hidden;margin:8px 0 6px;font:600 15px Fredoka,sans-serif}
+.conc div{display:flex;align-items:center;padding:0 14px;color:#fff;white-space:nowrap}
+/* tickets */
+.tix{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin:8px 0 26px}
+.ticket{position:relative;background:linear-gradient(120deg,var(--pink),var(--orange));color:#fff;border-radius:16px;padding:20px 22px 20px 26px;-webkit-mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) ,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) intersect,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000)}
+.ticket.b{background:linear-gradient(120deg,var(--navy),#3a2fa0)}
+.ticket h3{font-size:30px;margin:0}
+.ticket p{margin:.3em 0 0;font-size:16px}
+.ticket .pct{position:absolute;right:20px;top:16px;font:700 36px Fredoka,sans-serif;opacity:.9}
+/* app steps */
+.app{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.phone{width:100%;max-width:260px;aspect-ratio:9/18.5;border-radius:38px;background:var(--navy);padding:12px;box-shadow:0 24px 40px -24px rgba(16,18,94,.6);margin:0 auto}
+.phone .scr{height:100%;border-radius:28px;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.scr .bar{display:flex;justify-content:space-between;padding:10px 16px 4px;font-weight:800;font-size:12px}
+.scr .hd{padding:6px 14px 10px;display:flex;align-items:center;gap:8px}
+.scr .hd img{height:30px}
+.scr .push{margin:0 10px 10px;background:var(--blush);border-radius:14px;padding:10px 12px;line-height:1.35}
+.scr .push b{display:block;font-size:13px}
+.scr .card{margin:0 10px 10px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;line-height:1.35}
+.scr .row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.scr .pill{font-weight:800;font-size:11px;color:#fff;background:var(--pink);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.scr .pill.b{background:var(--navy)}
+.scr .cta{margin:auto 10px 12px;background:var(--pink);color:#fff;text-align:center;font:600 15px Fredoka,sans-serif;padding:12px;border-radius:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.steps .k{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font:700 20px Fredoka,sans-serif}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--soft);font-size:15.5px}
+/* bars */
+.bars{display:grid;gap:12px}
+.br{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:15.5px}
+.br .t{height:26px;background:#f6e3e8;border-radius:8px;overflow:hidden}
+.br .t i{display:block;height:100%;background:var(--pink);border-radius:8px}
+.br .t i.o{background:var(--orange)}.br .t i.n{background:var(--navy)}
+.br .v{font:600 18px Fredoka,sans-serif;text-align:right;white-space:nowrap}
+.finding{background:var(--navy);color:#fff;border-radius:22px;padding:24px 26px;margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.finding img{width:110px}
+.finding p{margin:0;max-width:none}
+.finding b{color:var(--gold)}
+/* funnel */
+.funnel{display:grid;gap:8px}
+.fn{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;color:#fff;border-radius:12px;padding:12px 16px;margin-inline:auto;font-size:15.5px}
+.fn b{font:600 22px Fredoka,sans-serif;white-space:nowrap}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th,table.x th{font-size:13.5px;color:var(--soft);font-weight:800;background:var(--blush)}
+tr.k td{font-weight:800}
+table.x tr.sub td{background:var(--blush);font-weight:800;color:var(--soft);font-size:13px}
+table.x tr.nt td{white-space:normal;font-size:12.5px;color:var(--soft);text-align:left;position:static;max-width:none}
+table.x tr.nt td div{position:sticky;left:8px;max-width:min(760px,80vw)}
+tr.hl td{background:#fff6dd}
+td.neg{color:var(--pink2)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 20px}
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.2em,1fr));gap:10px}
+.ch{position:relative;background:#fff;border:1.5px solid #f3d6dd;border-radius:16px;padding:14px 14px 12px}
+.ch b{display:block;font:600 24px Fredoka,sans-serif;color:var(--navy);white-space:nowrap}
+.ch span{font-size:14px;color:var(--soft);display:block;line-height:1.35}
+.ch.hot{background:var(--pink);border-color:var(--pink);color:#fff}.ch.hot b,.ch.hot span{color:#fff}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Nunito Sans",sans-serif;font-size:13px;fill:var(--soft)}
+/* results */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{border-radius:20px;padding:18px 20px;background:#fff;color:var(--ink)}
+.kpi .big{font-size:clamp(30px,4.2vw,58px);line-height:1;font-weight:600;color:var(--pink);white-space:nowrap}
+.kpi p{margin:.5em 0 0;font-size:15px;color:var(--soft)}
+.navyband .lead{color:#d9daf5}
+.navyband h2{color:#fff}
+.navyband .tag{background:transparent;color:var(--gold);border-color:rgba(255,210,122,.5)}
+.navyband .who{color:#c9cae8}
+.cover{display:grid;gap:10px}
+.cv{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.cv .t{position:relative;height:30px;background:#f1eef8;border-radius:8px}
+.cv .t i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+.cv .t u{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--navy)}
+.cv b{font:600 18px Fredoka,sans-serif;text-align:right}
+/* close */
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px;align-items:center}
+.close blockquote{margin:0;font:600 clamp(26px,3.4vw,42px)/1.18 Fredoka,sans-serif;text-wrap:balance}
+.close blockquote em{font-style:normal;color:var(--pink)}
+#precio .fig-n{font-size:clamp(24px,2.6vw,36px)}
+/* finale */
+.finale{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 0%,#fff4d6 0%,#fff 55%,var(--blush) 100%);padding:clamp(56px,7vw,100px) 16px clamp(48px,6vw,80px);text-align:center}
+.fcur{position:absolute;top:0;bottom:0;width:min(16vw,220px);z-index:0}
+.fcur svg{width:100%;height:100%;display:block}
+.fcur.l{left:0}.fcur.r{right:0;transform:scaleX(-1)}
+.fin-in{position:relative;z-index:1;max-width:820px;margin:0 auto;display:grid;justify-items:center;gap:22px}
+.fin-kick{margin:0;font-weight:800;color:var(--pink2)}
+.fin-title{font-size:clamp(46px,8vw,96px);line-height:.95;margin:0;font-weight:700}
+.fin-title span{background:linear-gradient(90deg,var(--pink),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fin-ticket{display:flex;width:min(460px,100%);text-align:left;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -20px rgba(200,20,76,.55);transform:rotate(-3deg)}
+.ft-main{flex:1;background:linear-gradient(120deg,var(--pink),var(--orange));color:#fff;padding:18px 22px;display:grid;gap:2px}
+.ft-main small{font-weight:800;opacity:.9}
+.ft-main strong{font:600 26px/1.1 Fredoka,sans-serif}
+.ft-main span{font-size:14px;opacity:.95}
+.ft-stub{width:112px;background:var(--navy);display:grid;place-items:center;border-left:3px dashed rgba(255,255,255,.6)}
+.stamp{font:700 15px Fredoka,sans-serif;color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:4px 8px;transform:rotate(-12deg)}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%}
+.goals div{background:#fff;border:1.5px solid #f3d6dd;border-radius:16px;padding:14px 10px}
+.goals b{display:block;font:600 clamp(28px,3.4vw,40px)/1 Fredoka,sans-serif;color:var(--pink)}
+.goals span{font-size:14px;color:var(--soft)}
+.fin-quote{font:500 clamp(19px,2vw,24px)/1.35 Fredoka,sans-serif;max-width:36ch;margin:0;text-wrap:balance}
+.fin-line{margin:0;font-weight:800;color:var(--pink2);font-size:18px}
+.fin-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn.solid{background:linear-gradient(120deg,var(--pink),var(--orange));color:#fff;border:0;text-decoration:none}
+a.btn{text-decoration:none}
+.fin-buti{width:130px;height:auto}
+@media(max-width:700px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.fcur{width:5vw}.finale{padding-inline:8vw}}
+/* annex */
+details{background:#fff;border:1.5px solid var(--line);border-radius:16px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:14px 18px;font:600 18px Fredoka,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:24px;color:var(--pink)}
+details[open] summary::after{content:"–"}
+summary small{font:400 13px "Nunito Sans",sans-serif;color:var(--soft)}
+summary .n{display:inline-grid;place-items:center;min-width:42px;height:30px;border-radius:99px;background:var(--blush);color:var(--pink2);font-size:14px}
+details .note{padding:0 18px;font-size:15px;color:var(--soft)}
+details .scroll{padding:0 18px 18px}
+table.x{font-size:13.5px;min-width:640px}
+table.x th,table.x td{padding:6px 8px;white-space:nowrap}
+table.x td:first-child,table.x th:first-child{white-space:normal;min-width:21em;max-width:26em;position:sticky;left:0;background:#fff}
+table.x th:first-child{background:var(--blush)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--pink);background:#fff;color:var(--pink2);font:600 16px Fredoka,sans-serif;cursor:pointer}
+.btn:hover{background:var(--blush)}
+footer{background:var(--navy);color:#d9daf5;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+.deck{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border:1.5px solid #f3d6dd;box-shadow:0 14px 34px -12px rgba(16,18,94,.35);width:min(380px,calc(100vw - 32px))}
+.deck button{width:44px;height:44px;border-radius:50%;border:0;background:var(--blush);color:var(--pink2);font:700 22px/1 Fredoka,sans-serif;cursor:pointer;flex:none}
+.deck button.nx{background:linear-gradient(120deg,var(--pink),var(--orange));color:#fff}
+.deck button:disabled{opacity:.35;cursor:default}
+.deck button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.deck .lbl{flex:1;min-width:0;padding:0 6px;text-align:center;display:grid}
+.deck .lbl small{font-size:12px;font-weight:800;color:var(--pink2)}
+.deck .lbl b{font:600 15px Fredoka,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck .bar{height:3px;border-radius:3px;background:var(--blush);margin-top:4px;overflow:hidden}
+.deck .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--orange));transition:width .4s}
+footer{padding-bottom:90px!important}
+@media(max-width:900px){.grid2,.app,.close{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.close img{max-width:200px}}
+@media(max-width:600px){
+ body{font-size:16px}
+ #precio .fig-n{font-size:24px}
+ nav.top img{height:32px}
+ .act-head{grid-template-columns:minmax(0,1fr)}.who{text-align:left}
+ .br{grid-template-columns:minmax(0,1fr) 4em}.br .t{grid-column:1/-1;grid-row:2}
+ .finding{grid-template-columns:minmax(0,1fr)}.finding img{width:80px}
+ .proscenium{padding:7% 4% 0;border-radius:18px 18px 6px 6px}
+ .playbtn{padding:8px 16px 8px 8px;font-size:15px}.playbtn i{width:34px;height:34px}.playbtn .long{display:none}.playbtn .short{display:inline}
+ .fig-n{font-size:30px}.fig-c{padding:12px}
+ table{font-size:13px}th,td{padding:6px 5px}
+ .lights{display:none}
+}
+/* motion */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .bars .t i,.js .conc>div{transition:width 1.1s cubic-bezier(.2,.7,.2,1),flex-grow 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .seatpop{transform-box:fill-box;transform-origin:50% 100%;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-play-state:paused}
+.js .seats.in .seatpop{animation-play-state:running}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.lights b{animation:flick 3.2s ease-in-out infinite}
+.lights b:nth-child(2n){animation-delay:-1.4s}
+@keyframes flick{0%,100%{opacity:1}50%{opacity:.55}}
+.fin-ticket{animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-8px)}}
+.fin-buti,.finding img{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.js .fcur{transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+.js .finale:not(.in) .fcur.l{transform:scaleX(3.2);transform-origin:left}
+.js .finale:not(.in) .fcur.r{transform:scaleX(-3.2);transform-origin:left}
+.fcur.l{transform-origin:left}.fcur.r{transform-origin:right}
+.js .finale:not(.in) .fcur.r{transform:scaleX(-3.2)}
+.ticket{transition:transform .3s}.ticket:hover{transform:translateY(-4px) rotate(-1deg)}
+.steps li{transition:transform .25s}.steps li:hover{transform:translateX(6px)}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.lights b,.fin-ticket,.fin-buti,.finding img{animation:none}.js .seatpop{animation:none}.js .fcur{transition:none;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.curtain{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="vel" x1="0" x2="1"><stop offset="0" stop-color="#c8144c"/><stop offset=".5" stop-color="#ff3d6e"/><stop offset="1" stop-color="#b3103f"/></linearGradient>
+  <symbol id="fold" viewBox="0 0 20 100" preserveAspectRatio="none"><rect width="20" height="100" fill="url(#vel)"/></symbol>
+  <symbol id="seat" viewBox="0 0 40 44"><rect x="6" y="1" width="28" height="26" rx="9"/><rect x="1" y="16" width="9" height="20" rx="4"/><rect x="30" y="16" width="9" height="20" rx="4"/><rect x="7" y="24" width="26" height="12" rx="5" class="cush"/><rect x="10" y="36" width="4" height="7" rx="1.5" class="leg"/><rect x="26" y="36" width="4" height="7" rx="1.5" class="leg"/></symbol>
+ </defs>
+</svg>
+
+<nav class="top" aria-label="Secciones">
+ <div class="wrap">
+  <a href="#pitch"><img src="logo.webp" alt="Last Ticket" width="62" height="40"></a>
+  <div class="links">
+   <a href="#pitch">Pitch</a><a href="#problema">1 · Problema</a><a href="#propuesta">2 · Propuesta</a><a href="#investigacion">2 · El público</a><a href="#numero">3 · El número</a><a href="#resultados">4 · Resultados</a><a href="#cierre">Cierre</a><a href="#anexo">Anexo</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="pitch">
+ <div class="wrap">
+  <div class="hero-top">
+   <h1>Last Ticket<span>Último momento, mejor plan · Defensa final del TIF</span></h1>
+   <p class="meta">Grupo 10 · Licenciatura en Comercialización, UADE · Noviembre 2026</p>
+  </div>
+  <div class="stage" id="stage">
+   <div class="lights" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+   <div class="proscenium">
+    <svg class="valance" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path id="val" fill="#d81b55" d=""/><path id="val2" fill="none" stroke="#ffd27a" stroke-width="1.6" d=""/></svg>
+    <div class="screen">
+     <video id="vid" src="pitch.mp4" poster="poster.jpg" playsinline preload="metadata" controls></video>
+     <div class="curtain l" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="cur"></svg></div>
+     <div class="curtain r" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="cur"></svg></div>
+     <button class="playbtn" id="play" type="button"><i></i><span class="long">Abrir el telón y ver el pitch</span><span class="short">Ver el pitch</span></button>
+    </div>
+   </div>
+   <div class="floor"></div>
+  </div>
+ </div>
+</header>
+
+<!-- ACTO 1 -->
+<section class="band" id="problema">
+ <div class="wrap">
+  <div class="act-head">
+   <div><span class="tag">Acto 1 · El problema</span><h2 class="rv">Una butaca vacía, cuando empieza la función, vale cero</h2></div>
+  </div>
+  <div class="grid2">
+   <div>
+    <p class="lead">Público que va menos por el precio. Salas con costos fijos. Butacas sin vender.</p>
+    <div class="figs">
+     <div class="fig-c rv"><div class="fig-n">62%</div><p>va menos por el precio</p></div>
+     <div class="fig-c rv"><div class="fig-n">−9,4%</div><p>gasto en cultura, 2024</p></div>
+     <div class="fig-c rv"><div class="fig-n">308 → 255</div><p>espectadores por función</p></div>
+     <div class="fig-c rv"><div class="fig-n">−13%</div><p>asistencia CABA 2026 vs 2023</p></div>
+    </div>
+    <p class="src">SInCA · Alternativa Teatral · La Nación · AADET</p>
+   </div>
+   <div class="card rv">
+    <h3>Una función promedio</h3>
+    <svg class="seats" id="seats" viewBox="0 0 560 250" role="img" aria-label="Platea con butacas ocupadas y vacías"></svg>
+    <div class="legend"><span><i style="background:var(--pink)"></i>Vendida</span><span><i style="background:#e9e4ee"></i>Vacía: vale cero</span></div>
+    <h3 style="margin-top:22px">Demanda concentrada</h3>
+    <div class="conc" role="img" aria-label="10 obras con el 54% de los espectadores; 208 obras con el 46%"><div style="flex:54;background:var(--navy)">10 obras · 54%</div><div style="flex:46;background:var(--orange)">208 obras · 46%</div></div>
+    
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ACTO 2 -->
+<section class="band blush" id="propuesta">
+ <div class="wrap">
+  <div class="act-head">
+   <div><span class="tag">Acto 2 · La propuesta</span><h2 class="rv">Una app que vende esas butacas en las horas previas</h2></div>
+  </div>
+  <p class="lead">Sin inventario: la sala decide el cupo. Cobramos <b>15%</b> al usuario + <b>5,75%</b> a la sala.</p>
+  <div class="tix">
+   <div class="ticket rv"><span class="pct">50%</span><h3>Rush</h3><p>Por orden de llegada · 8 a 2 h antes</p></div>
+   <div class="ticket rv b"><span class="pct">60%</span><h3>Lottery</h3><p>Sorteo · resultado 4 h antes</p></div>
+  </div>
+  <div class="app">
+   <div class="phone rv" aria-label="Pantalla de ejemplo de la app">
+    <div class="scr">
+     <div class="bar"><span>18:42</span><span>5G ▮▮▮</span></div>
+     <div class="hd"><img src="icon.webp" alt=""><b>Hoy en CABA</b></div>
+     <div class="push"><b>Se liberaron 12 butacas</b>Comedia en Av. Corrientes · 21 h · Platea media</div>
+     <div class="card rv"><div class="row"><b>Rush</b><span class="pill">−50%</span></div>$22.500 + cargo · quedan 7</div>
+     <div class="card rv"><div class="row"><b>Lottery</b><span class="pill b">−60%</span></div>Sorteo a las 17 h · 4 cupos</div>
+     <div class="cta">Pagar y recibir el QR</div>
+    </div>
+   </div>
+   <div>
+    <h3>Cómo funciona</h3>
+    <ol class="steps rv">
+     <li><span class="k">1</span><div><b>La sala carga el cupo</b><span>Cuántas, qué sector, qué precio</span></div></li>
+     <li><span class="k">2</span><div><b>Le avisamos al público</b><span>Notificación con obra y sector</span></div></li>
+     <li><span class="k">3</span><div><b>Paga y entra con QR</b><span>Mercado Pago · QR al instante</span></div></li>
+    </ol>
+    
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- INVESTIGACION -->
+<section class="band" id="investigacion">
+ <div class="wrap">
+  <div class="act-head">
+   <div><span class="tag">Acto 2 · Lo que dijo el público</span><h2 class="rv">Lo que vendemos es certeza</h2></div>
+  </div>
+  <div class="grid2">
+   <div>
+    <h3>Encuesta</h3>
+    <div class="bars rv" id="bars"></div>
+    
+   </div>
+   <div>
+    <h3>Mercado</h3>
+    <div class="funnel rv" id="funnel"></div>
+    <p class="src" style="margin-top:14px">En el Año 1 alcanza con menos del 0,5% de la demanda potencial.</p>
+   </div>
+  </div>
+  <div class="finding rv">
+   <img src="buti-wait.webp" alt="">
+   <p>El descuento <b>no</b> cambia las ganas de usar la app. Saber <b>dónde te sentás</b>, sí. La gente quiere la certeza de conseguir lugar.</p>
+  </div>
+  <div style="margin-top:28px" class="grid2">
+   <blockquote class="quote">“Tanto para los actores como para la producción siempre va a ser preferible que entre gente aunque sea por un valor menor, porque claramente todo suma.”</blockquote>
+   <p class="src" style="align-self:end">Productor teatral, entrevista en profundidad</p>
+  </div>
+ </div>
+</section>
+
+<!-- ACTO 3 -->
+<section class="band blush" id="numero">
+ <div class="wrap">
+  <div class="act-head">
+   <div><span class="tag">Acto 3 · El número</span><h2 class="rv">Vendemos lo que pide el público, hasta donde ceden las salas</h2></div>
+  </div>
+  <div class="chain">
+   <div class="ch rv"><b>$39 M</b><span>en publicidad por año</span></div>
+   <div class="ch rv"><b>9.514</b><span>usuarios registrados</span></div>
+   <div class="ch rv"><b>57.769</b><span>entradas que piden</span></div>
+   <div class="ch rv"><b>61.600</b><span>butacas que ceden las salas</span></div>
+   <div class="ch rv hot"><b>51.926</b><span>entradas vendidas en el Año 1</span></div>
+  </div>
+  <div class="grid2" style="margin-top:36px" id="precio">
+   <div>
+    <h3>Una entrada</h3>
+    <div class="bars rv" id="price"></div>
+   </div>
+   <div>
+    <h3>Ventas de Last Ticket</h3>
+    <div class="figs" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+     <div class="fig-c rv"><div class="fig-n">$245 M</div><p>Año 1</p></div>
+     <div class="fig-c rv"><div class="fig-n">$413 M</div><p>Año 2</p></div>
+     <div class="fig-c rv"><div class="fig-n">$540 M</div><p>Año 3</p></div>
+    </div>
+    <h3 style="margin-top:26px">Inversión $99,5 M</h3>
+    <div class="conc" role="img" aria-label="55% aporte de socios, 45% préstamo"><div style="flex:55;background:var(--navy)">Socios 55%</div><div style="flex:45;background:var(--orange)">Préstamo 45%</div></div>
+    <p class="src">85% es el desarrollo de la app</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ACTO 4 -->
+<section class="band navyband" id="resultados">
+ <div class="wrap">
+  <div class="act-head">
+   <div><span class="tag">Acto 4 · Resultados y riesgo</span><h2 class="rv">Rentable y sin caja negativa</h2></div>
+  </div>
+  <div class="kpis">
+   <div class="kpi rv"><div class="big">$12,0 M</div><p>VAN (valor que genera)</p></div>
+   <div class="kpi rv"><div class="big">23,5%</div><p>TIR (rentabilidad anual)</p></div>
+   <div class="kpi rv"><div class="big">28 meses</div><p>Recupera la inversión</p></div>
+   <div class="kpi rv"><div class="big">64,2%</div><p>Retorno a 3 años</p></div>
+  </div>
+  <p class="lead" style="margin-top:22px">El Año 1 pierde mientras crece la base. Desde el Año 2, gana.</p>
+  <div class="grid2" style="margin-top:18px" id="sensibilidad">
+   <div class="card rv" style="color:var(--ink)">
+    <h3>Se recupera la inversión en el Año 3</h3>
+    <div class="fig" style="min-height:300px"><svg id="cum" role="img" aria-label="Flujo acumulado: F0 −99,5; Año 1 −130,8; Año 2 −44,0; Año 3 +83,9 millones"></svg></div>
+   </div>
+   <div class="card rv" style="color:var(--ink)">
+    <h3>Y si sale mal</h3>
+    <div class="figs" style="grid-template-columns:minmax(0,1fr)">
+     <div class="fig-c rv"><div class="fig-n" style="color:var(--navy)">Caja nunca negativa</div><p>Escenario pesimista (−12% público, −20% salas): recupera en 4,2 años</p></div>
+     <div class="fig-c rv"><div class="fig-n" style="color:var(--orange)">−2%</div><p>de demanda y el VAN llega a cero: la clave es vender volumen</p></div>
+    </div>
+    <p class="src">Prioridad: asegurar los cupos con las salas antes de lanzar.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CIERRE -->
+<section class="finale" id="cierre">
+ <div class="fcur l" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="cur"></svg></div>
+ <div class="fcur r" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="cur"></svg></div>
+ <div class="fin-in">
+  <p class="fin-kick">Se levanta el telón</p>
+  <h2 class="fin-title">Hoy hay <span>teatro.</span></h2>
+  <div class="fin-ticket rv" aria-hidden="true">
+   <div class="ft-main"><small>Last Ticket · Admite 2</small><strong>Tu plan de esta noche</strong><span>Sector informado · QR al instante</span></div>
+   <div class="ft-stub"><span class="stamp">Admitido</span></div>
+  </div>
+  <div class="goals rv">
+   <div><b>200</b><span>funciones por mes</span></div>
+   <div><b>9.514</b><span>usuarios en el Año 1</span></div>
+   <div><b>51.926</b><span>entradas en el Año 1</span></div>
+   <div><b>28</b><span>meses para recuperar la inversión</span></div>
+  </div>
+  <p class="fin-quote">Convertimos la butaca que queda vacía en ingreso para la sala y en una salida posible para quien dejó de ir por el precio.</p>
+  <p class="fin-line">Último momento, mejor plan.</p>
+  <div class="fin-cta"><a class="btn solid" href="https://tobabermu.github.io/last-ticket/app.html">Abrir la app</a><a class="btn" href="#pitch">Volver al inicio</a></div>
+  <img class="fin-buti" src="buti-happy.webp" alt="" width="150" height="155">
+ </div>
+</section>
+
+<!-- ANEXO -->
+<section class="band blush" id="anexo">
+ <div class="wrap">
+  <div class="act-head">
+   <div><span class="tag">Anexo</span><h2 class="rv">Las tablas del Excel</h2></div>
+   <div><button class="btn" id="all" type="button">Abrir todas</button></div>
+  </div>
+  <p class="src">Pesos constantes · USD $1.517 · Año 1: jun 2027 a may 2028</p>
+  <details id="t1"><summary><span class="n">A1</span> Precio e ingreso por entrada<small>Anexo Pronostico</small></summary><p class="note">Precio de lista $45.000, mezcla Rush/Lottery y lo que ingresa Last Ticket por entrada.</p><div class="scroll"><table class="x"><tr><th>Ticket promedio e ingreso por entrada · PROBABLE</th><th>Supuesto</th><th colspan="12">Año 1 · Junio 2027 – Mayo 2028 · PROBABLE</th><th colspan="3">Anual</th></tr><tr><th></th><th></th><th>Jun-27</th><th>Jul-27</th><th>Ago-27</th><th>Sep-27</th><th>Oct-27</th><th>Nov-27</th><th>Dic-27</th><th>Ene-28</th><th>Feb-28</th><th>Mar-28</th><th>Abr-28</th><th>May-28</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr><tr><td>Precio de lista de referencia</td><td>$ 45.000</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mezcla Rush 50 % (descuento 50 %)</td><td>60,0%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mezcla Rush 30 % (descuento 30 %)</td><td>15,0%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mezcla Lottery 60 % (descuento 60 %)</td><td>25,0%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Descuento promedio ponderado</td><td>49,5%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>TICKET PROMEDIO (precio con descuento)</td><td>$ 22.725</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Cargo por servicio al usuario (sobre precio con descuento)</td><td>15%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Comisión a la sala (sobre precio con descuento)</td><td>5,75%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Precio final que paga el usuario (con cargo por servicio)</td><td>$ 26.134</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Ingreso por entrada: cargo por servicio al usuario</td><td>ARS</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td><td>$ 3.409</td></tr><tr><td>Ingreso por entrada: comisión a la sala</td><td>ARS</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td><td>$ 1.307</td></tr><tr class="k"><td>INGRESO BRUTO POR ENTRADA</td><td>ARS</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td><td>$ 4.715</td></tr></table></div></details>
+<details id="t2"><summary><span class="n">A2</span> Costo variable y margen por entrada<small>Anexo Costos por Entrada</small></summary><p class="note">El único costo variable es la pasarela de Mercado Pago (5,31% sobre lo que paga el usuario).</p><div class="scroll"><table class="x"><tr><th>Costos variables y margen por entrada · PROBABLE</th><th>Supuesto</th><th colspan="12">Año 1 · Junio 2027 – Mayo 2028 · PROBABLE</th><th colspan="3">Anual</th></tr><tr><th></th><th></th><th>Jun-27</th><th>Jul-27</th><th>Ago-27</th><th>Sep-27</th><th>Oct-27</th><th>Nov-27</th><th>Dic-27</th><th>Ene-28</th><th>Feb-28</th><th>Mar-28</th><th>Abr-28</th><th>May-28</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr><tr><td>Ticket promedio (precio con descuento)</td><td>$ 22.725</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Cargo por servicio al usuario</td><td>15,0%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Ticket promedio (P) + Cargo por servicio al usuario</td><td>$ 26.134</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Costo de pasarela de Mercado Pago</td><td>5,31%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>COSTO VARIABLE POR ENTRADA (pasarela)</td><td>$ 1.388</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div></details>
+<details id="t3"><summary><span class="n">A3</span> Embudo de usuarios (ajustes de demanda)<small>Anexo Ajustes</small></summary><p class="note">Pauta → registros pagos (CAC) → +30% orgánico → MAU → compradores × 2,05 entradas.</p><div class="scroll"><table class="x"><tr><th>Embudo de usuarios · PROBABLE</th><th>Supuesto</th><th colspan="12">Año 1 · Junio 2027 – Mayo 2028 · PROBABLE</th><th colspan="3">Anual</th></tr><tr><th></th><th></th><th>Jun-27</th><th>Jul-27</th><th>Ago-27</th><th>Sep-27</th><th>Oct-27</th><th>Nov-27</th><th>Dic-27</th><th>Ene-28</th><th>Feb-28</th><th>Mar-28</th><th>Abr-28</th><th>May-28</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr><tr><td>Meses del período</td><td>meses</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>12</td><td>12</td><td>12</td></tr><tr><td>Marketing total</td><td>ARS</td><td>$ 3.203.000</td><td>$ 5.759.000</td><td>$ 4.502.000</td><td>$ 4.502.000</td><td>$ 3.659.000</td><td>$ 3.253.000</td><td>$ 1.594.000</td><td>$ 1.594.000</td><td>$ 1.594.000</td><td>$ 3.559.000</td><td>$ 3.203.000</td><td>$ 2.818.000</td><td>$ 39.240.000</td><td>$ 39.240.000</td><td>$ 39.240.000</td></tr><tr><td>Pauta paga</td><td>ARS</td><td>$ 3.203.000</td><td>$ 5.759.000</td><td>$ 4.502.000</td><td>$ 4.502.000</td><td>$ 3.659.000</td><td>$ 3.253.000</td><td>$ 1.594.000</td><td>$ 1.594.000</td><td>$ 1.594.000</td><td>$ 3.559.000</td><td>$ 3.203.000</td><td>$ 2.818.000</td><td>$ 39.240.000</td><td>$ 39.240.000</td><td>$ 39.240.000</td></tr><tr><td>Costo por usuario registrado pago (CAC)</td><td>CAC</td><td>$ 6.068</td><td>$ 6.068</td><td>$ 6.068</td><td>$ 6.068</td><td>$ 5.310</td><td>$ 5.310</td><td>$ 5.310</td><td>$ 5.310</td><td>$ 4.551</td><td>$ 4.551</td><td>$ 4.551</td><td>$ 4.551</td><td></td><td></td><td></td></tr><tr><td>Registros pagos</td><td>usuarios</td><td>528</td><td>949</td><td>742</td><td>742</td><td>689</td><td>613</td><td>300</td><td>300</td><td>350</td><td>782</td><td>704</td><td>619</td><td>7.318</td><td>7.318</td><td>7.318</td></tr><tr><td>Registros orgánicos por registro pago</td><td>Cada 3 pagos, obtenemos 1 organico</td><td>0,30</td><td>0,30</td><td>0,30</td><td>0,30</td><td>0,30</td><td>0,30</td><td>0,30</td><td>0,30</td><td>0,30</td><td>0,30</td><td>0,30</td><td>0,30</td><td></td><td></td><td></td></tr><tr><td>Registros nuevos (pagos + orgánicos)</td><td>usuarios</td><td>686</td><td>1.234</td><td>965</td><td>965</td><td>896</td><td>796</td><td>390</td><td>390</td><td>455</td><td>1.017</td><td>915</td><td>805</td><td>9.514</td><td>9.514</td><td>9.514</td></tr><tr class="k"><td>USUARIOS REGISTRADOS ACUMULADOS</td><td>usuarios</td><td>686</td><td>1.920</td><td>2.885</td><td>3.849</td><td>4.745</td><td>5.541</td><td>5.932</td><td>6.322</td><td>6.777</td><td>7.794</td><td>8.709</td><td>9.514</td><td>9.514</td><td>19.028</td><td>28.541</td></tr><tr><td>Registrados promedio del período</td><td>usuarios</td><td>686</td><td>1.920</td><td>2.885</td><td>3.849</td><td>4.745</td><td>5.541</td><td>5.932</td><td>6.322</td><td>6.777</td><td>7.794</td><td>8.709</td><td>9.514</td><td>5.389</td><td>14.271</td><td>23.785</td></tr><tr><td>MAU / registrados</td><td>%</td><td>50,0%</td><td>85,0%</td><td>75,0%</td><td>65,0%</td><td>65,0%</td><td>55,0%</td><td>55,0%</td><td>45,0%</td><td>45,0%</td><td>65,0%</td><td>65,0%</td><td>65,0%</td><td>61,3%</td><td>61,3%</td><td>61,3%</td></tr><tr><td>Usuarios activos mensuales (MAU)</td><td>usuarios</td><td>343</td><td>1.632</td><td>2.163</td><td>2.502</td><td>3.084</td><td>3.048</td><td>3.262</td><td>2.845</td><td>3.050</td><td>5.066</td><td>5.661</td><td>6.184</td><td>3.237</td><td>8.741</td><td>14.568</td></tr><tr><td>Conversión Monthly Active User</td><td></td><td>45,0%</td><td>75,0%</td><td>65,0%</td><td>75,0%</td><td>75,0%</td><td>65,0%</td><td>65,0%</td><td>75,0%</td><td>75,0%</td><td>75,0%</td><td>75,0%</td><td>75,0%</td><td>70,0%</td><td>66,0%</td><td>66,0%</td></tr><tr><td>Usuarios compradores</td><td>2,05</td><td>154,40</td><td>1.224,00</td><td>1.406,20</td><td>1.876,39</td><td>2.313,14</td><td>1.981,04</td><td>2.120,57</td><td>2.133,65</td><td>2.287,33</td><td>3.799,53</td><td>4.245,56</td><td>4.637,98</td><td></td><td></td><td></td></tr><tr class="k"><td>ENTRADAS DEMANDADAS</td><td>entradas</td><td>317</td><td>2.509</td><td>2.883</td><td>3.847</td><td>4.742</td><td>4.061</td><td>4.347</td><td>4.374</td><td>4.689</td><td>7.789</td><td>8.703</td><td>9.508</td><td>57.769</td><td>141.916</td><td>236.526</td></tr></table></div></details>
+<details id="t4"><summary><span class="n">A4</span> Capacidad operativa y entradas vendidas<small>Anexo Pronostico 2</small></summary><p class="note">Entradas vendidas = mínimo entre la demanda del embudo y las butacas que ceden las salas.</p><div class="scroll"><table class="x"><tr><th>Capacidad operativa y entradas vendidas · PROBABLE</th><th>Supuesto</th><th colspan="12">Año 1 · Junio 2027 – Mayo 2028 · PROBABLE</th><th colspan="3">Anual</th></tr><tr><th></th><th></th><th>Jun-27</th><th>Jul-27</th><th>Ago-27</th><th>Sep-27</th><th>Oct-27</th><th>Nov-27</th><th>Dic-27</th><th>Ene-28</th><th>Feb-28</th><th>Mar-28</th><th>Abr-28</th><th>May-28</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr><tr><td>Obras disponibles (plan)</td><td>Obras</td><td>10</td><td>15</td><td>25</td><td>30</td><td>35</td><td>35</td><td>25</td><td>15</td><td>15</td><td>40</td><td>40</td><td>40</td><td>27</td><td>30</td><td>36</td></tr><tr><td>Funciones con cupo por mes (plan)</td><td>funciones</td><td>40</td><td>60</td><td>150</td><td>240</td><td>280</td><td>280</td><td>100</td><td>150</td><td>150</td><td>320</td><td>320</td><td>320</td><td>201</td><td>221</td><td>265</td></tr><tr><td>Promedio de butacas cedidas por función</td><td>butacas</td><td>16,0</td><td>16,0</td><td>16,0</td><td>24,0</td><td>24,0</td><td>24,0</td><td>24,0</td><td>24,0</td><td>24,0</td><td>30,0</td><td>30,0</td><td>30,0</td><td>24</td><td>33,0</td><td>36,0</td></tr><tr><td>Conversión Monthly Active User</td><td></td><td>45,0%</td><td>75,0%</td><td>65,0%</td><td>75,0%</td><td>75,0%</td><td>65,0%</td><td>65,0%</td><td>75,0%</td><td>75,0%</td><td>75,0%</td><td>75,0%</td><td>75,0%</td><td>70,0%</td><td>66,0%</td><td>66,0%</td></tr><tr><td>Capacidad de oferta (funciones × butacas)</td><td>entradas</td><td>640</td><td>960</td><td>2.400</td><td>5.760</td><td>6.720</td><td>6.720</td><td>2.400</td><td>3.600</td><td>3.600</td><td>9.600</td><td>9.600</td><td>9.600</td><td>61.600</td><td>87.483</td><td>114.523</td></tr><tr><td>Entradas demandadas (embudo)</td><td>entradas</td><td>317</td><td>2.509</td><td>2.883</td><td>3.847</td><td>4.742</td><td>4.061</td><td>4.347</td><td>4.374</td><td>4.689</td><td>7.789</td><td>8.703</td><td>9.508</td><td>57.769</td><td>141.916</td><td>236.526</td></tr><tr><td>ENTRADAS VENDIDAS = mín(oferta; demanda)</td><td>entradas</td><td>317</td><td>960</td><td>2.400</td><td>3.847</td><td>4.742</td><td>4.061</td><td>2.400</td><td>3.600</td><td>3.600</td><td>7.789</td><td>8.703</td><td>9.508</td><td>51.926</td><td>87.483</td><td>114.523</td></tr><tr><td>Factor limitante</td><td>texto</td><td>Demanda</td><td>Oferta</td><td>Oferta</td><td>Demanda</td><td>Demanda</td><td>Demanda</td><td>Oferta</td><td>Oferta</td><td>Oferta</td><td>Demanda</td><td>Demanda</td><td>Demanda</td><td>Demanda</td><td>Oferta</td><td>Oferta</td></tr><tr><td>Utilización de la capacidad (vendidas ÷ oferta)</td><td>%</td><td>49,5%</td><td>100,0%</td><td>100,0%</td><td>66,8%</td><td>70,6%</td><td>60,4%</td><td>100,0%</td><td>100,0%</td><td>100,0%</td><td>81,1%</td><td>90,7%</td><td>99,0%</td><td>84,3%</td><td>100,0%</td><td>100,0%</td></tr><tr><td>Entradas vendidas por mes (promedio)</td><td>entradas/mes</td><td>317</td><td>960</td><td>2.400</td><td>3.847</td><td>4.742</td><td>4.061</td><td>2.400</td><td>3.600</td><td>3.600</td><td>7.789</td><td>8.703</td><td>9.508</td><td>4.327</td><td>7.290</td><td>9.544</td></tr></table></div></details>
+<details id="t5"><summary><span class="n">A5</span> Pronóstico de ventas<small>Pronostico de Ventas</small></summary><p class="note">Ventas de Last Ticket = entradas × (cargo al usuario + comisión a la sala).</p><div class="scroll"><table class="x"><tr><th>Pronóstico de ventas (P × Q) · PROBABLE</th><th>Unidad</th><th colspan="12">Año 1 · Junio 2027 – Mayo 2028 · PROBABLE</th><th colspan="3">Anual</th></tr><tr><th></th><th></th><th>Jun-27</th><th>Jul-27</th><th>Ago-27</th><th>Sep-27</th><th>Oct-27</th><th>Nov-27</th><th>Dic-27</th><th>Ene-28</th><th>Feb-28</th><th>Mar-28</th><th>Abr-28</th><th>May-28</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr><tr><td>Entradas vendidas (Q)</td><td>entradas</td><td>317</td><td>960</td><td>2.400</td><td>3.847</td><td>4.742</td><td>4.061</td><td>2.400</td><td>3.600</td><td>3.600</td><td>7.789</td><td>8.703</td><td>9.508</td><td>51.926</td><td>87.483</td><td>114.523</td></tr><tr><td>Ticket promedio (P) + Cargo por servicio al usuario</td><td>ARS</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td><td>$ 26.134</td></tr><tr><td>Valor transaccionado (dinero que pasa por la plataforma)</td><td>ARS</td><td>$ 8.271.663</td><td>$ 25.088.400</td><td>$ 62.721.000</td><td>$ 100.526.228</td><td>$ 123.924.423</td><td>$ 106.132.672</td><td>$ 62.721.000</td><td>$ 94.081.500</td><td>$ 94.081.500</td><td>$ 203.556.513</td><td>$ 227.452.429</td><td>$ 248.476.059</td><td>$ 1.357.033.388</td><td>$ 2.286.258.851</td><td>$ 2.992.920.678</td></tr><tr><td>Ingreso: cargo por servicio al usuario</td><td>ARS</td><td>$ 1.078.913</td><td>$ 3.272.400</td><td>$ 8.181.000</td><td>$ 13.112.117</td><td>$ 16.164.055</td><td>$ 13.843.392</td><td>$ 8.181.000</td><td>$ 12.271.500</td><td>$ 12.271.500</td><td>$ 26.550.850</td><td>$ 29.667.708</td><td>$ 32.409.921</td><td>$ 177.004.355</td><td>$ 298.207.676</td><td>$ 390.380.958</td></tr><tr><td>Ingreso: comisión a la sala</td><td>ARS</td><td>$ 413.583</td><td>$ 1.254.420</td><td>$ 3.136.050</td><td>$ 5.026.311</td><td>$ 6.196.221</td><td>$ 5.306.634</td><td>$ 3.136.050</td><td>$ 4.704.075</td><td>$ 4.704.075</td><td>$ 10.177.826</td><td>$ 11.372.621</td><td>$ 12.423.803</td><td>$ 67.851.669</td><td>$ 114.312.943</td><td>$ 149.646.034</td></tr><tr class="k"><td>VENTAS (ingresos de Last Ticket)</td><td>ARS</td><td>$ 1.492.496</td><td>$ 4.526.820</td><td>$ 11.317.050</td><td>$ 18.138.428</td><td>$ 22.360.276</td><td>$ 19.150.026</td><td>$ 11.317.050</td><td>$ 16.975.575</td><td>$ 16.975.575</td><td>$ 36.728.675</td><td>$ 41.040.330</td><td>$ 44.833.724</td><td>$ 244.856.024</td><td>$ 412.520.619</td><td>$ 540.026.992</td></tr><tr><td>Variación interanual de las ventas</td><td>%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>68,5%</td><td>30,9%</td></tr><tr><td>Take rate efectivo (ventas ÷ valor transaccionado)</td><td>%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td><td>18,0%</td></tr></table></div></details>
+<details id="t6"><summary><span class="n">A6</span> Costos de marketing (plan de medios)<small>Anexo Costos MKT</small></summary><p class="note">Planilla de Medios de la segunda entrega: $39,24 M por año.</p><div class="scroll"><table class="x"><tr><th>Costos de marketing</th><th>Unidad</th><th colspan="12">Año 1 · Junio 2027 – Mayo 2028</th><th colspan="3">Anual</th></tr><tr><th></th><th></th><th>Jun-27</th><th>Jul-27</th><th>Ago-27</th><th>Sep-27</th><th>Oct-27</th><th>Nov-27</th><th>Dic-27</th><th>Ene-28</th><th>Feb-28</th><th>Mar-28</th><th>Abr-28</th><th>May-28</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr><tr><td>Plan de pauta digital</td><td>ARS</td><td>$ 3.203.000</td><td>$ 5.759.000</td><td>$ 4.502.000</td><td>$ 4.502.000</td><td>$ 3.659.000</td><td>$ 3.253.000</td><td>$ 1.594.000</td><td>$ 1.594.000</td><td>$ 1.594.000</td><td>$ 3.559.000</td><td>$ 3.203.000</td><td>$ 2.818.000</td><td>$ 39.240.000</td><td>$ 39.240.000</td><td>$ 39.240.000</td></tr><tr><td>Factor aplicado en esta versión (estructura mínima)</td><td>100,0%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="k"><td>MARKETING TOTAL (pauta digital)</td><td>ARS</td><td>$ 3.203.000</td><td>$ 5.759.000</td><td>$ 4.502.000</td><td>$ 4.502.000</td><td>$ 3.659.000</td><td>$ 3.253.000</td><td>$ 1.594.000</td><td>$ 1.594.000</td><td>$ 1.594.000</td><td>$ 3.559.000</td><td>$ 3.203.000</td><td>$ 2.818.000</td><td>$ 39.240.000</td><td>$ 39.240.000</td><td>$ 39.240.000</td></tr><tr><td>Plan de pauta digital - Desglose por Estrategia y Canal</td><td>Unidad</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Meta Ads — Registro</td><td>ARS</td><td>$ 1.665.560</td><td>$ 2.994.680</td><td>$ 2.341.040</td><td>$ 2.341.040</td><td>$ 1.902.680</td><td>$ 1.691.560</td><td>$ 828.880</td><td>$ 828.880</td><td>$ 828.880</td><td>$ 1.850.680</td><td>$ 1.665.560</td><td>$ 1.465.360</td><td>$ 20.404.800</td><td></td><td></td></tr><tr><td>Meta Ads — Reels de reconocimiento</td><td>ARS</td><td>$ 576.540</td><td>$ 1.036.620</td><td>$ 810.360</td><td>$ 810.360</td><td>$ 658.620</td><td>$ 585.540</td><td>$ 286.920</td><td>$ 286.920</td><td>$ 286.920</td><td>$ 640.620</td><td>$ 576.540</td><td>$ 507.240</td><td>$ 7.063.200</td><td></td><td></td></tr><tr><td>Meta Ads — Remarketing</td><td>ARS</td><td>$ 384.360</td><td>$ 691.080</td><td>$ 540.240</td><td>$ 540.240</td><td>$ 439.080</td><td>$ 390.360</td><td>$ 191.280</td><td>$ 191.280</td><td>$ 191.280</td><td>$ 427.080</td><td>$ 384.360</td><td>$ 338.160</td><td>$ 4.708.800</td><td></td><td></td></tr><tr><td>Google Ads — Search / App campaigns</td><td>ARS</td><td>$ 576.540</td><td>$ 1.036.620</td><td>$ 810.360</td><td>$ 810.360</td><td>$ 658.620</td><td>$ 585.540</td><td>$ 286.920</td><td>$ 286.920</td><td>$ 286.920</td><td>$ 640.620</td><td>$ 576.540</td><td>$ 507.240</td><td>$ 7.063.200</td><td></td><td></td></tr><tr><td>Pauta paga (alimenta el embudo de registros)</td><td>ARS</td><td>$ 3.203.000</td><td>$ 5.759.000</td><td>$ 4.502.000</td><td>$ 4.502.000</td><td>$ 3.659.000</td><td>$ 3.253.000</td><td>$ 1.594.000</td><td>$ 1.594.000</td><td>$ 1.594.000</td><td>$ 3.559.000</td><td>$ 3.203.000</td><td>$ 2.818.000</td><td>$ 39.240.000</td><td>$ 39.240.000</td><td>$ 39.240.000</td></tr></table></div></details>
+<details id="t7"><summary><span class="n">A7</span> Costos fijos<small>Anexo Costos Fijos</small></summary><p class="note">Dólares a tipo de cambio fijo $1.517; contingencia del 5%.</p><div class="scroll"><table class="x"><tr><th>Costos fijos</th><th>Unidad</th><th colspan="12">Año 1 · Junio 2027 – Mayo 2028</th><th colspan="3">Anual</th></tr><tr><th></th><th></th><th>Jun-27</th><th>Jul-27</th><th>Ago-27</th><th>Sep-27</th><th>Oct-27</th><th>Nov-27</th><th>Dic-27</th><th>Ene-28</th><th>Feb-28</th><th>Mar-28</th><th>Abr-28</th><th>May-28</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr><tr class="nt"><td colspan="17"><div>Parámetros mensuales (celdas azules; columnas P, Q y R = valor mensual de cada año)</div></td></tr><tr><td>Supabase Pro (base de datos, usuarios y almacenamiento)</td><td>USD/mes</td><td>$ 25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>300</td><td>300</td><td>300</td></tr><tr><td>Mails corporativos (4 casillas, aprox.)</td><td>USD/mes</td><td>$ 45</td><td>$ 45</td><td>$ 45</td><td>$ 45</td><td>$ 45</td><td>$ 45</td><td>$ 45</td><td>$ 45</td><td>$ 45</td><td>$ 45</td><td>$ 45</td><td>$ 45</td><td>$ 538</td><td>$ 538</td><td>$ 538</td></tr><tr><td>Contador y servicios profesionales</td><td>ARS/mes</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 10.200.000</td><td>$ 10.200.000</td><td>$ 10.200.000</td></tr><tr><td>Agencia de Marketing</td><td>ARS/mes</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 18.000.000</td><td>$ 18.000.000</td><td>$ 18.000.000</td></tr><tr><td>Contingencia sobre costos fijos</td><td>5,0%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="sub"><td colspan="17">Costos fijos del período (ARS)</td></tr><tr><td>Supabase Pro (base de datos, usuarios y almacenamiento)</td><td>ARS</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 37.925</td><td>$ 455.100</td><td>$ 455.100</td><td>$ 455.100</td></tr><tr><td>Mails corporativos (4 casillas, aprox.)</td><td>ARS</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 67.962</td><td>$ 815.539</td><td>$ 815.539</td><td>$ 815.539</td></tr><tr><td>Contador y servicios profesionales</td><td>ARS</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 850.000</td><td>$ 10.200.000</td><td>$ 10.200.000</td><td>$ 10.200.000</td></tr><tr><td>Agencia de Marketing</td><td>ARS</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 1.500.000</td><td>$ 18.000.000</td><td>$ 18.000.000</td><td>$ 18.000.000</td></tr><tr><td>Sueldos y cargas sociales (Anexo Sueldos y Jornales)</td><td>ARS</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 10.279.109</td><td>$ 123.349.304</td><td>$ 123.349.304</td><td>$ 169.890.472</td></tr><tr><td>Subtotal</td><td>ARS</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 12.734.995</td><td>$ 152.819.944</td><td>$ 152.819.944</td><td>$ 199.361.112</td></tr><tr><td>Contingencia por imprevistos</td><td>ARS</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 636.750</td><td>$ 7.640.997</td><td>$ 7.640.997</td><td>$ 9.968.056</td></tr><tr class="k"><td>TOTAL COSTOS FIJOS</td><td>ARS</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 13.371.745</td><td>$ 160.460.941</td><td>$ 160.611.124</td><td>$ 209.479.350</td></tr><tr><td>Promedio mensual</td><td>ARS/mes</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>$ 13.371.745</td><td>$ 13.384.260</td><td>$ 17.456.613</td></tr></table></div></details>
+<details id="t8"><summary><span class="n">A8</span> Sueldos y jornales<small>Anexo Sueldos y Jornales</small></summary><p class="note">CCT 130/75 Empleados de Comercio, con aguinaldo (8,33%) y cargas sociales (17%).</p><div class="scroll"><table class="x"><tr><th>Concepto</th><th>Desarrollador Ssr</th><th>Gerente de Producto</th><th>Ejecutivo comercial B2B</th><th>Atención al cliente</th><th>% aplicado</th></tr><tr><td>Sueldo neto mensual de referencia</td><td>$ 2.250.000</td><td>$ 2.800.000</td><td>$ 1.600.000</td><td>$ 1.460.000</td><td></td></tr><tr><td>Aguinaldo (SAC, provisión mensual)</td><td>$ 187.425</td><td>$ 233.240</td><td>$ 133.280</td><td>$ 121.618</td><td>8,33%</td></tr><tr><td>Cargas sociales del empleador</td><td>$ 414.362</td><td>$ 515.651</td><td>$ 294.658</td><td>$ 268.875</td><td>17,0%</td></tr><tr class="k"><td>Costo mensual total por persona</td><td>$ 2.851.787</td><td>$ 3.548.891</td><td>$ 2.027.938</td><td>$ 1.850.493</td><td></td></tr><tr class="sub"><td colspan="6">Dotación contratada por año (personas)</td></tr><tr><td>Año 1</td><td>1,0</td><td>1,0</td><td>1,0</td><td>1,0</td><td></td></tr><tr><td>Año 2</td><td>1,0</td><td>1,0</td><td>1,0</td><td>1,0</td><td></td></tr><tr><td>Año 3</td><td>1,0</td><td>1,0</td><td>2,0</td><td>2,0</td><td></td></tr><tr class="sub"><td colspan="6">Costo mensual de sueldos y cargas, por año</td></tr><tr><td>Año 1</td><td>$ 10.279.109</td><td></td><td></td><td></td><td></td></tr><tr><td>Año 2</td><td>$ 10.279.109</td><td></td><td></td><td></td><td></td></tr><tr><td>Año 3</td><td>$ 14.157.539</td><td></td><td></td><td></td><td></td></tr></table></div></details>
+<details id="t9"><summary><span class="n">A9</span> Convenio de cada puesto<small>Anexo Sueldos y Jornales</small></summary><p class="note">Sueldo pactado frente al mínimo de convenio con presentismo (octubre 2026).</p><div class="scroll"><table class="x"><tr><th colspan="5">Convenio para los salarios</th></tr><tr><td>Concepto</td><td>Desarrollador Ssr</td><td>Gerente de Producto</td><td>Ejecutivo comercial B2B</td><td>Atención al cliente</td></tr><tr><td>Convenio colectivo</td><td>Empleados de Comercio, CCT 130/75</td><td>Empleados de Comercio, CCT 130/75</td><td>Empleados de Comercio, CCT 130/75</td><td>Empleados de Comercio, CCT 130/75</td></tr><tr><td>Categoría</td><td>Auxiliar Especializado B</td><td>Administrativo F</td><td>Vendedor B</td><td>Administrativo B</td></tr><tr><td>Mínimo de convenio (octubre 2026)</td><td>$ 1.346.346</td><td>$ 1.373.514</td><td>$ 1.346.349</td><td>$ 1.321.729</td></tr><tr><td>Presentismo (art. 40 del CCT 130/75)</td><td>$ 112.151</td><td>$ 114.414</td><td>$ 112.151</td><td>$ 110.100</td></tr><tr><td>Mínimo de convenio con presentismo</td><td>$ 1.458.497</td><td>$ 1.487.928</td><td>$ 1.458.500</td><td>$ 1.431.829</td></tr><tr><td>Sueldo pactado sobre el mínimo</td><td>54,3%</td><td>88,2%</td><td>9,7%</td><td>2,0%</td></tr><tr class="nt"><td colspan="5"><div>Fuente: https://www.iprofesional.com/impuestos/465355-empleados-de-comercio-cuanto-cobra-cada-categoria-en-octubre-2026</div></td></tr></table></div></details>
+<details id="t10"><summary><span class="n">A10</span> Inversión inicial<small>Anexo Inversion Inicial</small></summary><p class="note">Total $99.522.626. Desarrollo externo 1.750 h × USD 32 (Passus S.R.L., 2026).</p><div class="scroll"><table class="x"><tr><th>Inversión inicial</th><th>Tipo</th><th>#</th><th>$ Unitario</th><th>$ Total</th></tr><tr><td>Desarrollo de la app (externo): iOS, Android, backend y panel B2B (1.750 h × USD 32, incluye 25 % de reserva de horas)</td><td>Desarrollo</td><td>1.750</td><td>$ 48.544</td><td>$ 84.952.000</td></tr><tr><td>Aranceles INPI, registro de marca (clases 41 y 42)</td><td>Registro de marca</td><td>2</td><td>$ 41.259</td><td>$ 82.518</td></tr><tr><td>Honorarios profesionales del registro de marca</td><td>Registro de marca</td><td>1</td><td>$ 250.000</td><td>$ 250.000</td></tr><tr><td>Constitución de la SAS en CABA (paquete completo)</td><td>Habilitación</td><td>1</td><td>$ 465.000</td><td>$ 465.000</td></tr><tr><td>Revisión de seguridad de la app y de la API (pentest, USD 5.000)</td><td>Seguridad</td><td>1</td><td>$ 7.585.000</td><td>$ 7.585.000</td></tr><tr><td>Licencia Apple Developer Program (primer año, USD 99)</td><td>Licencia</td><td>1</td><td>$ 150.183</td><td>$ 150.183</td></tr><tr><td>Licencia Google Play Developer (pago único, USD 25)</td><td>Licencia</td><td>1</td><td>$ 37.925</td><td>$ 37.925</td></tr><tr><td>Investigacion de Mercado</td><td>Investigacion</td><td>1</td><td>$ 4.000.000</td><td>$ 4.000.000</td></tr><tr><td>Setup de infraestructura cloud e integración de APIs</td><td>Negocio</td><td>1</td><td>$ 2.000.000</td><td>$ 2.000.000</td></tr></table></div></details>
+<details id="t11"><summary><span class="n">A11</span> Stock de seguridad<small>Anexo Inversion Inicial</small></summary><p class="note">Tres meses de costos fijos del Año 1 más un fondo de reembolsos.</p><div class="scroll"><table class="x"><tr class="sub"><td colspan="2">Stock de seguridad (capital de trabajo): verificación</td></tr><tr><td>Capital de trabajo disponible (fondos − gastos de arranque)</td><td>$ 109.252.374</td></tr><tr><td>Regla de la cátedra: 3 meses de costos fijos del Año 1</td><td>$ 40.115.235</td></tr><tr><td>Fondo de reembolsos por funciones suspendidas (se cobra al usuario antes de liquidar a la sala)</td><td>$ 3.000.000</td></tr><tr><td>Stock de seguridad mínimo = regla de 3 meses + fondo de reembolsos</td><td>$ 43.115.235</td></tr></table></div></details>
+<details id="t12"><summary><span class="n">A12</span> Aportes y préstamo<small>Aportes</small></summary><p class="note">Socios USD 75.000 (55%) y préstamo de $95 M (45%) con 3 años de gracia de capital.</p><div class="scroll"><table class="x"><tr><th>Aportante</th><th>Origen de fondo</th><th>Moneda</th><th>Monto (USD)</th><th>Tipo de cambio</th><th>Monto (ARS)</th></tr><tr><td>Socios (grupo 10)</td><td>Capital propio</td><td>USD</td><td>75.000</td><td>1.517</td><td>$ 113.775.000</td></tr><tr><td>Entidades financieras</td><td>Préstamo bancario</td><td>ARS</td><td>62.624</td><td>1.517</td><td>$ 95.000.000</td></tr><tr class="k"><td>Totales</td><td></td><td></td><td>137.624</td><td></td><td>$ 208.775.000</td></tr><tr><td>Tipo de cambio fijo del proyecto (ARS por USD)</td><td>BNA divisas, venta, 9/10/2026</td><td>ARS/USD</td><td>1.517</td><td></td><td></td></tr><tr><td>Tasa de interés REAL anual aplicada al préstamo (pesos constantes)</td><td>Real = (1 + TNA) ÷ (1 + inflación) − 1</td><td>%</td><td>4,63%</td><td></td><td></td></tr><tr><td>Plazo y amortización</td><td>60 meses: gracia de capital de 3 años</td><td>meses</td><td>60</td><td></td><td></td></tr><tr><td>Capital adeudado al cierre del Año 3</td><td></td><td></td><td>$ 95.000.000</td><td></td><td></td></tr><tr><td>TNA nominal del préstamo (SUPUESTO: confirmar con el banco)</td><td></td><td></td><td>40,00%</td><td></td><td></td></tr><tr><td>Inflación interanual de Argentina (INDEC, julio de 2026)</td><td></td><td></td><td>33,80%</td><td></td><td></td></tr><tr class="nt"><td colspan="6"><div>Usos de fondos que financia el préstamo (proyecto completo)</div></td></tr><tr><td>Gastos de arranque, incluido el desarrollo de la app (Anexo Inversión Inicial)</td><td></td><td></td><td></td><td></td><td>$ 99.522.626</td></tr><tr><td>Déficit operativo acumulado máximo del escenario probable (Años 1 a 3 mes a mes)</td><td></td><td></td><td></td><td></td><td>$ 63.738.292</td></tr><tr><td>Stock de seguridad (3 meses de costos fijos + fondo de reembolsos)</td><td></td><td></td><td></td><td></td><td>$ 43.115.235</td></tr><tr><td>Total de fondos a financiar</td><td></td><td></td><td></td><td></td><td>$ 206.376.153</td></tr><tr><td>Préstamo = usos − aporte de socios (redondeado hacia arriba a múltiplos de $5 M)</td><td></td><td></td><td></td><td></td><td>$ 95.000.000</td></tr></table></div></details>
+<details id="t13"><summary><span class="n">A13</span> Estado de resultados y cash flow · probable<small>Economico &amp; Financiero</small></summary><p class="note">EERR por lo devengado; cash flow por lo percibido. La fila Flujo Netos alimenta los indicadores.</p><div class="scroll"><table class="x"><tr><th>Presupuestos Económico
+(EERR proyectado)</th><th>F0</th><th colspan="12">Año 1 · Junio 2027 – Mayo 2028 · PROBABLE</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr><tr><th></th><th></th><th>Jun-27</th><th>Jul-27</th><th>Ago-27</th><th>Sep-27</th><th>Oct-27</th><th>Nov-27</th><th>Dic-27</th><th>Ene-28</th><th>Feb-28</th><th>Mar-28</th><th>Abr-28</th><th colspan="4">May-28</th></tr><tr><td>Ventas</td><td></td><td>$ 1.492.496</td><td>$ 4.526.820</td><td>$ 11.317.050</td><td>$ 18.138.428</td><td>$ 22.360.276</td><td>$ 19.150.026</td><td>$ 11.317.050</td><td>$ 16.975.575</td><td>$ 16.975.575</td><td>$ 36.728.675</td><td>$ 41.040.330</td><td>$ 44.833.724</td><td>$ 244.856.024</td><td>$ 412.520.619</td><td>$ 540.026.992</td></tr><tr><td>Costos variables (comisión de la pasarela de pago)</td><td></td><td>−$ 439.324</td><td>−$ 1.332.493</td><td>−$ 3.331.231</td><td>−$ 5.339.139</td><td>−$ 6.581.862</td><td>−$ 5.636.908</td><td>−$ 3.331.231</td><td>−$ 4.996.847</td><td>−$ 4.996.847</td><td>−$ 10.811.273</td><td>−$ 12.080.431</td><td>−$ 13.197.036</td><td>−$ 72.074.622</td><td>−$ 121.427.552</td><td>−$ 158.959.704</td></tr><tr class="k"><td>Margen de contribución</td><td></td><td>$ 1.053.172</td><td>$ 3.194.327</td><td>$ 7.985.819</td><td>$ 12.799.289</td><td>$ 15.778.415</td><td>$ 13.513.118</td><td>$ 7.985.819</td><td>$ 11.978.728</td><td>$ 11.978.728</td><td>$ 25.917.402</td><td>$ 28.959.899</td><td>$ 31.636.688</td><td>$ 172.781.403</td><td>$ 291.093.067</td><td>$ 381.067.288</td></tr><tr><td>Gastos de comercialización (marketing)</td><td></td><td>−$ 3.203.000</td><td>−$ 5.759.000</td><td>−$ 4.502.000</td><td>−$ 4.502.000</td><td>−$ 3.659.000</td><td>−$ 3.253.000</td><td>−$ 1.594.000</td><td>−$ 1.594.000</td><td>−$ 1.594.000</td><td>−$ 3.559.000</td><td>−$ 3.203.000</td><td>−$ 2.818.000</td><td>−$ 39.240.000</td><td>−$ 39.240.000</td><td>−$ 39.240.000</td></tr><tr><td>Gastos administrativos (costos fijos)</td><td></td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 160.460.941</td><td>−$ 160.611.124</td><td>−$ 209.479.350</td></tr><tr class="k"><td>EBITDA (resultado operativo)</td><td></td><td>−$ 15.521.573</td><td>−$ 15.936.418</td><td>−$ 9.887.927</td><td>−$ 5.074.456</td><td>−$ 1.252.330</td><td>−$ 3.111.627</td><td>−$ 6.979.927</td><td>−$ 2.987.017</td><td>−$ 2.987.017</td><td>$ 8.986.657</td><td>$ 12.385.154</td><td>$ 15.446.943</td><td>−$ 26.919.538</td><td>$ 91.241.943</td><td>$ 132.347.938</td></tr><tr><td>Intereses del préstamo (impuesto a las ganancias: 0, por consigna)</td><td></td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td></tr><tr class="k"><td>Resultado Neto</td><td></td><td>−$ 15.888.414</td><td>−$ 16.303.259</td><td>−$ 10.254.768</td><td>−$ 5.441.297</td><td>−$ 1.619.171</td><td>−$ 3.478.468</td><td>−$ 7.346.768</td><td>−$ 3.353.858</td><td>−$ 3.353.858</td><td>$ 8.619.816</td><td>$ 12.018.313</td><td>$ 15.080.102</td><td>−$ 31.321.631</td><td>$ 86.839.851</td><td>$ 127.945.845</td></tr><tr><td>Retiro de Socios (% del resultado neto positivo en D11)</td><td>0%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>–</td><td>–</td></tr><tr class="sub"><td>Presupuesto Financiero
+(Cash Flow del Proyecto)</td><td>F0</td><td colspan="12">Año 1 · flujo percibido, mes a mes</td><td>Año 1</td><td>Año 2</td><td>Año 3</td></tr><tr><td>Cobro por ventas del ejercicio</td><td></td><td>$ 1.492.496</td><td>$ 4.526.820</td><td>$ 11.317.050</td><td>$ 18.138.428</td><td>$ 22.360.276</td><td>$ 19.150.026</td><td>$ 11.317.050</td><td>$ 16.975.575</td><td>$ 16.975.575</td><td>$ 36.728.675</td><td>$ 41.040.330</td><td>$ 44.833.724</td><td>$ 244.856.024</td><td>$ 412.520.619</td><td>$ 540.026.992</td></tr><tr><td>Pago de costos variables (pasarela de pago)</td><td></td><td>−$ 439.324</td><td>−$ 1.332.493</td><td>−$ 3.331.231</td><td>−$ 5.339.139</td><td>−$ 6.581.862</td><td>−$ 5.636.908</td><td>−$ 3.331.231</td><td>−$ 4.996.847</td><td>−$ 4.996.847</td><td>−$ 10.811.273</td><td>−$ 12.080.431</td><td>−$ 13.197.036</td><td>−$ 72.074.622</td><td>−$ 121.427.552</td><td>−$ 158.959.704</td></tr><tr><td>Pago de gastos operativos (costos fijos)</td><td></td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 160.460.941</td><td>−$ 160.611.124</td><td>−$ 209.479.350</td></tr><tr><td>Pago de marketing</td><td></td><td>−$ 3.203.000</td><td>−$ 5.759.000</td><td>−$ 4.502.000</td><td>−$ 4.502.000</td><td>−$ 3.659.000</td><td>−$ 3.253.000</td><td>−$ 1.594.000</td><td>−$ 1.594.000</td><td>−$ 1.594.000</td><td>−$ 3.559.000</td><td>−$ 3.203.000</td><td>−$ 2.818.000</td><td>−$ 39.240.000</td><td>−$ 39.240.000</td><td>−$ 39.240.000</td></tr><tr><td>Inversión inicial (gastos de arranque)</td><td>−$ 99.522.626</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>FEO (Flujo efectivo operativo)</td><td>−$ 99.522.626</td><td>−$ 15.521.573</td><td>−$ 15.936.418</td><td>−$ 9.887.927</td><td>−$ 5.074.456</td><td>−$ 1.252.330</td><td>−$ 3.111.627</td><td>−$ 6.979.927</td><td>−$ 2.987.017</td><td>−$ 2.987.017</td><td>$ 8.986.657</td><td>$ 12.385.154</td><td>$ 15.446.943</td><td>−$ 26.919.538</td><td>$ 91.241.943</td><td>$ 132.347.938</td></tr><tr class="sub"><td colspan="17">FEI (Flujo efectivo inversión)</td></tr><tr><td>Pago de intereses de financiación de terceros</td><td>–</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td></tr><tr><td>FEF (Flujo efectivo financiación)</td><td>–</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td></tr><tr class="k"><td>Flujo Netos (flujo del proyecto)</td><td>−$ 99.522.626</td><td>−$ 15.888.414</td><td>−$ 16.303.259</td><td>−$ 10.254.768</td><td>−$ 5.441.297</td><td>−$ 1.619.171</td><td>−$ 3.478.468</td><td>−$ 7.346.768</td><td>−$ 3.353.858</td><td>−$ 3.353.858</td><td>$ 8.619.816</td><td>$ 12.018.313</td><td>$ 15.080.102</td><td>−$ 31.321.631</td><td>$ 86.839.851</td><td>$ 127.945.845</td></tr><tr><td>Saldo Anterior Caja</td><td>–</td><td>$ 109.252.374</td><td>$ 93.363.960</td><td>$ 77.060.701</td><td>$ 66.805.934</td><td>$ 61.364.637</td><td>$ 59.745.465</td><td>$ 56.266.997</td><td>$ 48.920.229</td><td>$ 45.566.371</td><td>$ 42.212.512</td><td>$ 50.832.328</td><td>$ 62.850.641</td><td>$ 109.252.374</td><td>$ 77.930.743</td><td>$ 164.770.594</td></tr><tr><td>Posición Parcial de Caja</td><td>−$ 99.522.626</td><td>$ 93.363.960</td><td>$ 77.060.701</td><td>$ 66.805.934</td><td>$ 61.364.637</td><td>$ 59.745.465</td><td>$ 56.266.997</td><td>$ 48.920.229</td><td>$ 45.566.371</td><td>$ 42.212.512</td><td>$ 50.832.328</td><td>$ 62.850.641</td><td>$ 77.930.743</td><td>$ 77.930.743</td><td>$ 164.770.594</td><td>$ 292.716.439</td></tr><tr><td>Capital de terceros (ingreso / egreso de capital)</td><td>$ 95.000.000</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>Aporte / Retiro de Socios</td><td>$ 113.775.000</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr class="k"><td>Saldo Final Caja</td><td>$ 109.252.374</td><td>$ 93.363.960</td><td>$ 77.060.701</td><td>$ 66.805.934</td><td>$ 61.364.637</td><td>$ 59.745.465</td><td>$ 56.266.997</td><td>$ 48.920.229</td><td>$ 45.566.371</td><td>$ 42.212.512</td><td>$ 50.832.328</td><td>$ 62.850.641</td><td>$ 77.930.743</td><td>$ 77.930.743</td><td>$ 164.770.594</td><td>$ 292.716.439</td></tr></table></div></details>
+<details id="t14"><summary><span class="n">A14</span> Indicadores y punto de equilibrio<small>Anexo Indicadores</small></summary><p class="note">VAN a 18,77% real, TIR, payback, ROI y cobertura del equilibrio.</p><div class="scroll"><table class="x"><tr><th>Inversión</th><th colspan="4">$ 99.522.626</th></tr><tr><th>Período</th><th>F0</th><th>1</th><th>2</th><th>3</th></tr><tr><td>Flujo de caja</td><td>−$ 99.522.626</td><td>−$ 31.321.631</td><td>$ 86.839.851</td><td>$ 127.945.845</td></tr><tr><td>Flujo acumulado</td><td>−$ 99.522.626</td><td>−$ 130.844.257</td><td>−$ 44.004.406</td><td>$ 83.941.439</td></tr><tr><td>Acumulado respecto de cero</td><td></td><td>menor</td><td>menor</td><td>mayor</td></tr><tr><td>Tasa de descuento (real anual, CAPM)</td><td>18,77%</td><td></td><td></td><td></td></tr><tr><td>VAN</td><td>$ 12.045.576</td><td></td><td></td><td></td></tr><tr><td>TIR</td><td>23,5%</td><td></td><td></td><td></td></tr><tr class="k"><td>PAYBACK</td><td>2,34</td><td>años</td><td>28</td><td>meses</td></tr><tr><td>ROI a 3 años = flujo acumulado al Año 3 ÷ capital máximo comprometido</td><td>64,2%</td><td></td><td></td><td></td></tr><tr class="k"><td>Margen de contribución (% de ventas)</td><td></td><td>70,6%</td><td>70,6%</td><td>70,6%</td></tr><tr><td>Punto de equilibrio (ventas anuales, $)</td><td></td><td>$ 283.004.870</td><td>$ 283.217.701</td><td>$ 352.470.985</td></tr><tr><td>Punto de equilibrio (entradas por mes)</td><td></td><td>5.001</td><td>5.005</td><td>6.229</td></tr><tr><td>Entradas por mes proyectadas</td><td></td><td>4.327</td><td>7.290</td><td>9.544</td></tr><tr><td>Cobertura del equilibrio (proyectadas ÷ equilibrio)</td><td></td><td>86,5%</td><td>145,7%</td><td>153,2%</td></tr><tr class="k"><td>Resultado operativo (EBITDA) acumulado a 3 años</td><td>$ 196.670.343</td><td></td><td></td><td></td></tr><tr><td>VAN con tasa BADLAR</td><td>$ 4.381.091</td><td></td><td></td><td></td></tr><tr><td>Capital máximo comprometido (máximo déficit acumulado del flujo)</td><td>$ 130.844.257</td><td></td><td></td><td></td></tr></table></div></details>
+<details id="t15"><summary><span class="n">A15</span> Tasa de corte (CAPM con riesgo país)<small>Anexo Indicadores</small></summary><p class="note">Ke en USD 21,53% llevado a términos reales: 18,77%.</p><div class="scroll"><table class="x"><tr class="nt"><td colspan="3"><div>Tasa de descuento: CAPM con riesgo país, en términos reales</div></td></tr><tr><td>Tasa libre de riesgo: bono del Tesoro de EE. UU. a 10 años</td><td>5,24%</td><td>Trading Economics, 9/10/2026</td></tr><tr><td>Beta de Software (Entretenimiento), corregida por caja</td><td>1,02</td><td>Damodaran, enero 2026 (77 empresas)</td></tr><tr><td>Prima de riesgo de mercado maduro (ERP)</td><td>4,23%</td><td>Damodaran, enero 2026</td></tr><tr><td>Riesgo país Argentina (EMBI)</td><td>5,89%</td><td>Indicadores.ar, 11/10/2026</td></tr><tr><td>Country risk premium de Damodaran (Argentina, Caa1)</td><td>9,71%</td><td>Damodaran, enero 2026</td></tr><tr><td>Spread por default (Argentina, Caa1)</td><td>6,37%</td><td>Damodaran, enero 2026</td></tr><tr><td>Prima por tamaño y etapa temprana</td><td>3,00%</td><td>Criterio del plan de Lautaro</td></tr><tr><td>Inflación esperada de EE. UU. a 10 años (breakeven)</td><td>2,33%</td><td>FRED T10YIE, 9/10/2026</td></tr><tr><td>Factor de volatilidad acciones/bonos = CRP ÷ spread</td><td>1,524</td><td></td></tr><tr><td>Prima por riesgo país ajustada = riesgo país × factor</td><td>8,98%</td><td></td></tr><tr><td>β × ERP</td><td>4,31%</td><td></td></tr><tr><td>Ke nominal en USD = Rf + β·ERP + prima por riesgo país</td><td>18,53%</td><td></td></tr><tr><td>Más prima por tamaño y etapa temprana</td><td>21,53%</td><td></td></tr><tr><td>Tasa = Ke (criterio conservador): no se reduce por la deuda, aunque el préstamo financia el 43 % del proyecto</td><td>46%</td><td></td></tr><tr><td>TASA DE DESCUENTO REAL ANUAL = (1 + Ke) ÷ (1 + inflación EE. UU.) − 1</td><td>18,77%</td><td></td></tr><tr class="nt"><td colspan="3"><div>Se usa una tasa real porque los flujos están en pesos constantes (sin inflación, por consigna).</div></td></tr><tr class="sub"><td colspan="3">Referencia: tasa BADLAR</td></tr><tr class="nt"><td colspan="3"><div>BADLAR bancos privados (TNA, 13/10/2026; Indicadores.ar)</div></td></tr><tr><td>BADLAR utilizada para el VAN de referencia</td><td>21,69%</td><td></td></tr><tr class="nt"><td colspan="3"><div>Es una tasa nominal en pesos: aplicada a flujos en pesos constantes es solo una referencia y resulta más exigente que la tasa CAPM real.</div></td></tr></table></div></details>
+<details id="t16"><summary><span class="n">A16</span> Comparación de escenarios<small>Anexo Indicadores</small></summary><p class="note">Probable frente a pesimista (−12% de entradas y −20% de obras en el Año 1).</p><div class="scroll"><table class="x"><tr><th colspan="3">Comparación de escenarios</th></tr><tr><th>Indicador</th><th>Probable</th><th>Pesimista</th></tr><tr><td>Inversión inicial (F0)</td><td>$ 99.522.626</td><td>$ 99.522.626</td></tr><tr><td>VAN</td><td>$ 12.045.576</td><td>−$ 90.500.367</td></tr><tr><td>TIR</td><td>23,5%</td><td>−20,7%</td></tr><tr><td>Payback (años)</td><td>2,34</td><td>4,23</td></tr><tr><td>ROI a 3 años</td><td>64,2%</td><td>−38,6%</td></tr><tr class="k"><td>EBITDA acumulado 3 años</td><td>$ 196.670.343</td><td>$ 47.380.220</td></tr><tr><td>VAN con BADLAR</td><td>$ 4.381.091</td><td>−$ 93.028.725</td></tr><tr><td>Cobertura equilibrio Año 3</td><td>153,2%</td><td>123,1%</td></tr></table></div></details>
+<details id="t17"><summary><span class="n">A17</span> Capacidad y ventas · pesimista<small>Anexo Pronostico 2 (Pes)</small></summary><p class="note">Obras × 0,8 en el Año 1 y choque de demanda del 12% sobre las entradas vendidas.</p><div class="scroll"><table class="x"><tr><th>Capacidad operativa y entradas vendidas · PESIMISTA</th><th>Supuesto</th><th colspan="12">Año 1 · Junio 2027 – Mayo 2028 · PESIMISTA</th><th colspan="3">Anual</th></tr><tr><th></th><th></th><th>Jun-27</th><th>Jul-27</th><th>Ago-27</th><th>Sep-27</th><th>Oct-27</th><th>Nov-27</th><th>Dic-27</th><th>Ene-28</th><th>Feb-28</th><th>Mar-28</th><th>Abr-28</th><th>May-28</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr><tr><td>Obras disponibles (plan)</td><td>Obras</td><td>8</td><td>12</td><td>20</td><td>24</td><td>28</td><td>28</td><td>20</td><td>12</td><td>12</td><td>32</td><td>32</td><td>32</td><td>22</td><td>30</td><td>33</td></tr><tr><td>Funciones con cupo por mes (plan)</td><td>funciones</td><td>32</td><td>48</td><td>120</td><td>192</td><td>224</td><td>224</td><td>80</td><td>120</td><td>120</td><td>256</td><td>256</td><td>256</td><td>161</td><td>220</td><td>242</td></tr><tr><td>Promedio de butacas cedidas por función</td><td>butacas</td><td>16,0</td><td>16,0</td><td>16,0</td><td>24,0</td><td>24,0</td><td>24,0</td><td>24,0</td><td>24,0</td><td>24,0</td><td>30,0</td><td>30,0</td><td>30,0</td><td>24</td><td>33,0</td><td>36,0</td></tr><tr><td>Conversión MAU → Cupo de entradas ofrecidades vendidas</td><td></td><td>45,0%</td><td>75,0%</td><td>65,0%</td><td>75,0%</td><td>75,0%</td><td>65,0%</td><td>65,0%</td><td>75,0%</td><td>75,0%</td><td>75,0%</td><td>75,0%</td><td>75,0%</td><td>70,0%</td><td>66,0%</td><td>66,0%</td></tr><tr><td>Capacidad de oferta (funciones × butacas)</td><td>entradas</td><td>512</td><td>768</td><td>1.920</td><td>4.608</td><td>5.376</td><td>5.376</td><td>1.920</td><td>2.880</td><td>2.880</td><td>7.680</td><td>7.680</td><td>7.680</td><td>49.280</td><td>87.120</td><td>104.544</td></tr><tr><td>Entradas demandadas (embudo)</td><td>entradas</td><td>308</td><td>2.440</td><td>2.803</td><td>3.741</td><td>4.611</td><td>3.949</td><td>4.227</td><td>4.253</td><td>4.560</td><td>7.574</td><td>8.463</td><td>9.246</td><td>56.176</td><td>138.004</td><td>230.007</td></tr><tr><td>ENTRADAS VENDIDAS = mín(oferta; demanda)</td><td>entradas</td><td>271</td><td>676</td><td>1.690</td><td>3.292</td><td>4.058</td><td>3.475</td><td>1.690</td><td>2.534</td><td>2.534</td><td>6.665</td><td>6.758</td><td>6.758</td><td>40.402</td><td>76.666</td><td>91.999</td></tr><tr><td>Factor limitante</td><td>texto</td><td>Demanda</td><td>Oferta</td><td>Oferta</td><td>Demanda</td><td>Demanda</td><td>Demanda</td><td>Oferta</td><td>Oferta</td><td>Oferta</td><td>Demanda</td><td>Oferta</td><td>Oferta</td><td>Oferta</td><td>Oferta</td><td>Oferta</td></tr><tr><td>Utilización de la capacidad (vendidas ÷ oferta)</td><td>%</td><td>52,9%</td><td>88,0%</td><td>88,0%</td><td>71,4%</td><td>75,5%</td><td>64,6%</td><td>88,0%</td><td>88,0%</td><td>88,0%</td><td>86,8%</td><td>88,0%</td><td>88,0%</td><td>82,0%</td><td>88,0%</td><td>88,0%</td></tr><tr><td>Entradas vendidas por mes (promedio)</td><td>entradas/mes</td><td>271</td><td>676</td><td>1.690</td><td>3.292</td><td>4.058</td><td>3.475</td><td>1.690</td><td>2.534</td><td>2.534</td><td>6.665</td><td>6.758</td><td>6.758</td><td>3.367</td><td>6.389</td><td>7.667</td></tr><tr><td>CHOQUE PESIMISTA: caída de la asistencia al teatro comercial 2024 aplicada a las entradas vendidas</td><td>12,0%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="nt"><td colspan="17"><div>Fuente: en 2024 la asistencia al teatro comercial cayó 12 % y los espectadores por función pasaron de 308 a 255 (Fundación Alternativa y Enfoque Consumos Culturales, 2025); el gasto cultural de los hogares cayó 9,4 % (SInCA, 2024). TIF 1.ª entrega.</div></td></tr><tr class="nt"><td colspan="17"><div>CHOQUE PESIMISTA: Acuerdos comerciales quedan 20% por debajo del objetivo definido en el probable.</div></td></tr></table></div></details>
+<details id="t18"><summary><span class="n">A18</span> Estado de resultados y cash flow · pesimista<small>Economico &amp; Financiero (Pes)</small></summary><p class="note">La caja nunca es negativa: mínimo de $23,2 M en febrero de 2028.</p><div class="scroll"><table class="x"><tr><th>Presupuestos Económico
+(EERR proyectado)</th><th>F0</th><th colspan="12">Año 1 · Junio 2027 – Mayo 2028 · PESIMISTA</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr><tr><th></th><th></th><th>Jun-27</th><th>Jul-27</th><th>Ago-27</th><th>Sep-27</th><th>Oct-27</th><th>Nov-27</th><th>Dic-27</th><th>Ene-28</th><th>Feb-28</th><th>Mar-28</th><th>Abr-28</th><th colspan="4">May-28</th></tr><tr><td>Ventas</td><td></td><td>$ 1.277.194</td><td>$ 3.186.881</td><td>$ 7.967.203</td><td>$ 15.521.844</td><td>$ 19.134.663</td><td>$ 16.387.512</td><td>$ 7.967.203</td><td>$ 11.950.805</td><td>$ 11.950.805</td><td>$ 31.430.328</td><td>$ 31.868.813</td><td>$ 31.868.813</td><td>$ 190.512.063</td><td>$ 361.511.845</td><td>$ 433.814.214</td></tr><tr><td>Costos variables (comisión de la pasarela de pago)</td><td></td><td>−$ 375.948</td><td>−$ 938.075</td><td>−$ 2.345.187</td><td>−$ 4.568.934</td><td>−$ 5.632.386</td><td>−$ 4.823.748</td><td>−$ 2.345.187</td><td>−$ 3.517.780</td><td>−$ 3.517.780</td><td>−$ 9.251.678</td><td>−$ 9.380.748</td><td>−$ 9.380.748</td><td>−$ 56.078.199</td><td>−$ 106.412.858</td><td>−$ 127.695.430</td></tr><tr class="k"><td>Margen de contribución</td><td></td><td>$ 901.245</td><td>$ 2.248.806</td><td>$ 5.622.016</td><td>$ 10.952.910</td><td>$ 13.502.277</td><td>$ 11.563.764</td><td>$ 5.622.016</td><td>$ 8.433.024</td><td>$ 8.433.024</td><td>$ 22.178.651</td><td>$ 22.488.065</td><td>$ 22.488.065</td><td>$ 134.433.864</td><td>$ 255.098.987</td><td>$ 306.118.784</td></tr><tr><td>Gastos de comercialización (marketing)</td><td></td><td>−$ 3.203.000</td><td>−$ 5.759.000</td><td>−$ 4.502.000</td><td>−$ 4.502.000</td><td>−$ 3.659.000</td><td>−$ 3.253.000</td><td>−$ 1.594.000</td><td>−$ 1.594.000</td><td>−$ 1.594.000</td><td>−$ 3.559.000</td><td>−$ 3.203.000</td><td>−$ 2.818.000</td><td>−$ 39.240.000</td><td>−$ 39.240.000</td><td>−$ 39.240.000</td></tr><tr><td>Gastos administrativos (costos fijos)</td><td></td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 160.460.941</td><td>−$ 160.611.124</td><td>−$ 209.479.350</td></tr><tr class="k"><td>EBITDA (resultado operativo)</td><td></td><td>−$ 15.673.500</td><td>−$ 16.881.939</td><td>−$ 12.251.729</td><td>−$ 6.920.835</td><td>−$ 3.528.468</td><td>−$ 5.060.981</td><td>−$ 9.343.729</td><td>−$ 6.532.721</td><td>−$ 6.532.721</td><td>$ 5.247.906</td><td>$ 5.913.320</td><td>$ 6.298.320</td><td>−$ 65.267.077</td><td>$ 55.247.863</td><td>$ 57.399.434</td></tr><tr><td>Intereses del préstamo (impuesto a las ganancias: 0, por consigna)</td><td></td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td></tr><tr class="k"><td>Resultado Neto</td><td></td><td>−$ 16.040.341</td><td>−$ 17.248.780</td><td>−$ 12.618.570</td><td>−$ 7.287.676</td><td>−$ 3.895.309</td><td>−$ 5.427.822</td><td>−$ 9.710.570</td><td>−$ 6.899.562</td><td>−$ 6.899.562</td><td>$ 4.881.065</td><td>$ 5.546.479</td><td>$ 5.931.479</td><td>−$ 69.669.169</td><td>$ 50.845.770</td><td>$ 52.997.341</td></tr><tr><td>Retiro de Socios (% del resultado neto positivo en D11)</td><td>0%</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>–</td><td>–</td></tr><tr class="sub"><td>Presupuesto Financiero
+(Cash Flow del Proyecto)</td><td>F0</td><td colspan="12">Año 1 · flujo percibido, mes a mes</td><td>Año 1</td><td>Año 2</td><td>Año 3</td></tr><tr><td>Cobro por ventas del ejercicio</td><td></td><td>$ 1.277.194</td><td>$ 3.186.881</td><td>$ 7.967.203</td><td>$ 15.521.844</td><td>$ 19.134.663</td><td>$ 16.387.512</td><td>$ 7.967.203</td><td>$ 11.950.805</td><td>$ 11.950.805</td><td>$ 31.430.328</td><td>$ 31.868.813</td><td>$ 31.868.813</td><td>$ 190.512.063</td><td>$ 361.511.845</td><td>$ 433.814.214</td></tr><tr><td>Pago de costos variables (pasarela de pago)</td><td></td><td>−$ 375.948</td><td>−$ 938.075</td><td>−$ 2.345.187</td><td>−$ 4.568.934</td><td>−$ 5.632.386</td><td>−$ 4.823.748</td><td>−$ 2.345.187</td><td>−$ 3.517.780</td><td>−$ 3.517.780</td><td>−$ 9.251.678</td><td>−$ 9.380.748</td><td>−$ 9.380.748</td><td>−$ 56.078.199</td><td>−$ 106.412.858</td><td>−$ 127.695.430</td></tr><tr><td>Pago de gastos operativos (costos fijos)</td><td></td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 13.371.745</td><td>−$ 160.460.941</td><td>−$ 160.611.124</td><td>−$ 209.479.350</td></tr><tr><td>Pago de marketing</td><td></td><td>−$ 3.203.000</td><td>−$ 5.759.000</td><td>−$ 4.502.000</td><td>−$ 4.502.000</td><td>−$ 3.659.000</td><td>−$ 3.253.000</td><td>−$ 1.594.000</td><td>−$ 1.594.000</td><td>−$ 1.594.000</td><td>−$ 3.559.000</td><td>−$ 3.203.000</td><td>−$ 2.818.000</td><td>−$ 39.240.000</td><td>−$ 39.240.000</td><td>−$ 39.240.000</td></tr><tr><td>Inversión inicial (gastos de arranque)</td><td>−$ 99.522.626</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>FEO (Flujo efectivo operativo)</td><td>−$ 99.522.626</td><td>−$ 15.673.500</td><td>−$ 16.881.939</td><td>−$ 12.251.729</td><td>−$ 6.920.835</td><td>−$ 3.528.468</td><td>−$ 5.060.981</td><td>−$ 9.343.729</td><td>−$ 6.532.721</td><td>−$ 6.532.721</td><td>$ 5.247.906</td><td>$ 5.913.320</td><td>$ 6.298.320</td><td>−$ 65.267.077</td><td>$ 55.247.863</td><td>$ 57.399.434</td></tr><tr class="sub"><td colspan="17">FEI (Flujo efectivo inversión)</td></tr><tr><td>Pago de intereses de financiación de terceros</td><td>–</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td></tr><tr><td>FEF (Flujo efectivo financiación)</td><td>–</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 366.841</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td><td>−$ 4.402.093</td></tr><tr class="k"><td>Flujo Netos (flujo del proyecto)</td><td>−$ 99.522.626</td><td>−$ 16.040.341</td><td>−$ 17.248.780</td><td>−$ 12.618.570</td><td>−$ 7.287.676</td><td>−$ 3.895.309</td><td>−$ 5.427.822</td><td>−$ 9.710.570</td><td>−$ 6.899.562</td><td>−$ 6.899.562</td><td>$ 4.881.065</td><td>$ 5.546.479</td><td>$ 5.931.479</td><td>−$ 69.669.169</td><td>$ 50.845.770</td><td>$ 52.997.341</td></tr><tr><td>Saldo Anterior Caja</td><td>–</td><td>$ 109.252.374</td><td>$ 93.212.033</td><td>$ 75.963.253</td><td>$ 63.344.684</td><td>$ 56.057.007</td><td>$ 52.161.698</td><td>$ 46.733.876</td><td>$ 37.023.306</td><td>$ 30.123.744</td><td>$ 23.224.183</td><td>$ 28.105.247</td><td>$ 33.651.726</td><td>$ 109.252.374</td><td>$ 39.583.205</td><td>$ 90.428.975</td></tr><tr><td>Posición Parcial de Caja</td><td>−$ 99.522.626</td><td>$ 93.212.033</td><td>$ 75.963.253</td><td>$ 63.344.684</td><td>$ 56.057.007</td><td>$ 52.161.698</td><td>$ 46.733.876</td><td>$ 37.023.306</td><td>$ 30.123.744</td><td>$ 23.224.183</td><td>$ 28.105.247</td><td>$ 33.651.726</td><td>$ 39.583.205</td><td>$ 39.583.205</td><td>$ 90.428.975</td><td>$ 143.426.316</td></tr><tr><td>Capital de terceros (ingreso / egreso de capital)</td><td>$ 95.000.000</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>Aporte / Retiro de Socios</td><td>$ 113.775.000</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr class="k"><td>Saldo Final Caja</td><td>$ 109.252.374</td><td>$ 93.212.033</td><td>$ 75.963.253</td><td>$ 63.344.684</td><td>$ 56.057.007</td><td>$ 52.161.698</td><td>$ 46.733.876</td><td>$ 37.023.306</td><td>$ 30.123.744</td><td>$ 23.224.183</td><td>$ 28.105.247</td><td>$ 33.651.726</td><td>$ 39.583.205</td><td>$ 39.583.205</td><td>$ 90.428.975</td><td>$ 143.426.316</td></tr></table></div></details>
+<details id="t19"><summary><span class="n">A19</span> Sensibilidad a la caída de la demanda<small>Entrega final, Plan económico-financiero</small></summary><p class="note">Solo caída de entradas vendidas, sin recortar obras.</p><div class="scroll"><table class="x"><tr><th>Caso</th><th>Caída de entradas</th><th>VAN</th><th>TIR</th><th>Payback</th><th>ROI 3 años</th></tr>
+<tr class="k"><td>Probable</td><td>0,0%</td><td>$ 12,0 M</td><td>23,5%</td><td>2,34 años</td><td>64,2%</td></tr><tr><td>VAN = 0</td><td>2,1%</td><td>$ 0,0 M</td><td>18,8%</td><td>2,45 años</td><td>49,4%</td></tr><tr><td>Caída moderada</td><td>5,0%</td><td>−$ 16,9 M</td><td>12,0%</td><td>2,62 años</td><td>29,9%</td></tr><tr><td>Payback = 3 años</td><td>9,9%</td><td>−$ 45,5 M</td><td>0,0%</td><td>3,00 años</td><td>0,0%</td></tr><tr><td>Caída asistencia CABA 2026</td><td>13,0%</td><td>−$ 63,3 M</td><td>−7,8%</td><td>3,33 años</td><td>−16,9%</td></tr><tr><td>Caída severa</td><td>20,0%</td><td>−$ 103,8 M</td><td>−27,5%</td><td>4,64 años</td><td>−51,4%</td></tr><tr><td>EBITDA Año 3 = 0</td><td>34,7%</td><td>−$ 189,2 M</td><td>n/c</td><td>No se alcanza</td><td>−100,0%</td></tr></table></div></details>
+ </div>
+</section>
+
+<div class="deck" id="deck" role="navigation" aria-label="Moverse por secciones">
+ <button type="button" id="dk-prev" aria-label="Sección anterior">‹</button>
+ <div class="lbl"><small id="dk-n">1 / 10</small><b id="dk-t">Pitch</b><div class="bar"><i id="dk-bar"></i></div></div>
+ <button type="button" class="nx" id="dk-next" aria-label="Sección siguiente">›</button>
+</div>
+<footer class="band" style="padding-block:28px">
+ <div class="wrap"><span>Last Ticket · TIF Grupo 10 · UADE 2026</span><span>Datos: encuesta propia (n = 404), entrevistas en profundidad, AADET, SInCA y la planilla del grupo.</span></div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('es-AR',{maximumFractionDigits:0});
+
+/* curtains + valance */
+const folds=[];for(let i=0;i<10;i++){const x=i*10;folds.push(`<path d="M${x} 0 Q${x+5} 50 ${x} 100 L${x+10} 100 Q${x+5} 50 ${x+10} 0Z" fill="url(#vel)"/><path d="M${x+7} 0 Q${x+9} 50 ${x+7} 100" stroke="rgba(255,255,255,.18)" stroke-width="1.2" fill="none"/>`)}
+document.querySelectorAll('svg.cur').forEach(s=>s.innerHTML='<rect width="100" height="100" fill="#b3103f"/>'+folds.join('')+'<rect x="96" width="4" height="100" fill="#ffd27a" opacity=".85"/>');
+let v='M0 0 H400 V14',v2='';for(let i=20;i>0;i--){const x=i*20;v+=` Q${x-10} 40 ${x-20} 14`;v2+=`M${x} 14 Q${x-10} 36 ${x-20} 14 `}
+v+=' Z';$('#val').setAttribute('d',v);$('#val2').setAttribute('d',v2);
+const st=$('#stage'),vid=$('#vid');
+$('#play').addEventListener('click',()=>{st.classList.add('open');setTimeout(()=>{vid.play().catch(()=>{})},matchMedia('(prefers-reduced-motion: reduce)').matches?0:700)});
+vid.addEventListener('play',()=>st.classList.add('open'));
+
+/* seats: one function outside the hits, about half sold */
+{let s='',r=1234567;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+ const rows=[11,12,13,14];rows.forEach((n,ri)=>{const w=40,y=10+ri*58,x0=(560-n*w)/2;
+  for(let i=0;i<n;i++){const sold=rnd()<0.5;const c=sold?'#e8245f':'#e9e4ee',k=sold?'#ff8a2a':'#f4f1f7',l=sold?'#10125e':'#cfc7da';
+   s+=`<g transform="translate(${x0+i*w+2} ${y})" fill="${c}"><use href="#seat" width="36" height="40" class="${sold?'seatpop':''}" style="animation-delay:${(ri*n+i)*35}ms"/></g>`;
+   s=s.replace(/$/,'')}
+ });
+ s+='<style>#seats .cush{fill:inherit;filter:brightness(1.08)} #seats .leg{fill:#10125e}</style>';
+ $('#seats').innerHTML='<path d="M20 244 H540" stroke="#cfc7da" stroke-width="3" stroke-linecap="round"/>'+s;}
+
+/* research bars */
+const R=[['Usaría la app',90.6,''],['Sale si hay descuento',75.6,'o'],['Acepta butaca asignada (conoce el sector)',84.0,'n'],['Se organiza con 8 h de aviso',66.0,'o'],['Ya fue el mismo día',51.0,''],['Rush / Lottery',46.7,'','46,2% Lottery']];
+$('#bars').innerHTML=R.map(([t,p,c,x])=>`<div class="br"><span>${t}${x?`<br><small style="color:var(--soft)">${x}</small>`:''}</span><span class="t"><i class="${c}" style="width:${p}%"></i></span><span class="v">${p.toLocaleString('es-AR',{minimumFractionDigits:1})}%</span></div>`).join('');
+
+/* funnel */
+const FN=[['Mercado potencial',3312139,'#10125e'],['Con intención',1565700,'#3a2fa0'],['Segmento atractivo',666642,'#c8144c'],['Núcleo de lanzamiento',186660,'#ff8a2a']];
+$('#funnel').innerHTML=FN.map(([t,n,c],i)=>`<div class="fn" style="background:${c};width:${100-i*12}%"><span>${t}</span><b>${fmt(n)}</b></div>`).join('');
+
+/* price chain */
+const P=[['Precio de lista',45000,'n'],['Con descuento (−49,5%)',22725,'n'],['Paga el usuario',26134,'o'],['Ingresa Last Ticket',4715,''],['Margen (70,6%)',3327,'']];
+$('#price').innerHTML=P.map(([t,n,c])=>`<div class="br"><span>${t}</span><span class="t"><i class="${c}" style="width:${n/45000*100}%"></i></span><span class="v">$${fmt(n)}</span></div>`).join('');
+
+/* cumulative cash */
+const cu=$('#cum');const CU=[['F0',-99.5],['Año 1',-130.8],['Año 2',-44.0],['Año 3',83.9]];
+const drawC=()=>{const W=cu.clientWidth,H=cu.clientHeight,T=26,B=30,L=10,ih=H-T-B,mn=-140,mxv=100,y=v=>T+(mxv-v)/(mxv-mn)*ih,bw=(W-L*2)/4;let s='';
+ s+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#14164f" stroke-width="1.5"/>`;
+ CU.forEach(([t,v],i)=>{const x=L+i*bw+bw*.2,w=bw*.6,y0=y(0),y1=y(v);
+  s+=`<rect x="${x}" y="${Math.min(y0,y1)}" width="${w}" height="${Math.abs(y1-y0)}" rx="6" fill="${v<0?'#f6c6d3':'#e8245f'}"/>`;
+  s+=`<text x="${x+w/2}" y="${v<0?y1+18:y1-8}" text-anchor="middle" style="fill:#14164f;font-weight:800;font-size:14px">${v>0?'+':'−'}$${Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:1})} M</text>`;
+  s+=`<text x="${x+w/2}" y="${v<0?y0-8:y0+18}" text-anchor="middle">${t}</text>`});
+ cu.innerHTML=s};
+const roC=new ResizeObserver(drawC);roC.observe(cu);
+
+/* annex: open all */
+$('#all').addEventListener('click',e=>{const d=[...document.querySelectorAll('#anexo details')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);e.target.textContent=o?'Cerrar todas':'Abrir todas'});
+
+/* deck: arrows to move between sections */
+{const S=[['pitch','Pitch'],['problema','Acto 1 · El problema'],['propuesta','Acto 2 · La propuesta'],['investigacion','Acto 2 · Lo que dijo el público'],['numero','Acto 3 · El número'],['precio','Acto 3 · Precio y ventas'],['resultados','Acto 4 · Resultados'],['sensibilidad','Acto 4 · Riesgo'],['cierre','Cierre'],['anexo','Anexo']].map(([id,t])=>({el:document.getElementById(id),t})).filter(x=>x.el);
+ const N=S.length;let cur=0;
+ const idx=()=>{const y=innerHeight*.4;let k=0;S.forEach((s,i)=>{if(s.el.getBoundingClientRect().top<=y)k=i});return k};
+ const paint=()=>{cur=idx();$('#dk-n').textContent=(cur+1)+' / '+N;$('#dk-t').textContent=S[cur].t;$('#dk-bar').style.width=((cur+1)/N*100)+'%';$('#dk-prev').disabled=cur===0;$('#dk-next').disabled=cur===N-1};
+ const go=i=>{i=Math.max(0,Math.min(N-1,i));const top=S[i].el.getBoundingClientRect().top+scrollY-(i===0?0:66);scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ $('#dk-prev').addEventListener('click',()=>go(cur-1));$('#dk-next').addEventListener('click',()=>go(cur+1));
+ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,video,summary,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+ addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();}
+
+/* animations: reveal, count-up, bars */
+{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.bars .t i').forEach(i=>{i.dataset.w=i.style.width;if(!RM)i.style.width='0%'});
+ document.querySelectorAll('.conc>div').forEach(d=>{d.dataset.f=d.style.flex;if(!RM)d.style.flexGrow='0.001'});
+ const count=el=>{if(el.dataset.c)return;el.dataset.c=1;const t=el.textContent,m=t.match(/[0-9][0-9.,]*/g);if(!m||m.length!==1||RM)return;const tok=m[0],dec=(tok.split(',')[1]||'').length,val=parseFloat(tok.replace(/\./g,'').replace(',','.'));if(!isFinite(val))return;const i0=t.indexOf(tok),pre=t.slice(0,i0),post=t.slice(i0+tok.length),t0=performance.now(),D=1300;
+  const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**3;el.textContent=pre+(val*e).toLocaleString('es-AR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+post;if(k<1)requestAnimationFrame(step);else el.textContent=t};requestAnimationFrame(step)};
+ const show=el=>{el.classList.add('in');el.querySelectorAll('.bars .t i,.t i').forEach(i=>{if(i.dataset.w)i.style.width=i.dataset.w});
+  if(el.matches('.bars'))el.querySelectorAll('.t i').forEach(i=>i.style.width=i.dataset.w);
+  el.querySelectorAll('.fig-n,.big,.goals b,.ch b,.fn b').forEach(count);if(el.matches('.fig-c,.kpi,.ch'))el.querySelectorAll('.fig-n,.big,b').forEach(count);
+  el.querySelectorAll('.conc>div').forEach(d=>d.style.flex=d.dataset.f);if(el.matches('.conc'))[...el.children].forEach(d=>d.style.flex=d.dataset.f)};
+ const targets=[...document.querySelectorAll('.rv,.seats,.finale,.card,.conc')];
+ if(!('IntersectionObserver' in window)){targets.forEach(show)}else{const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){show(en.target);ro.unobserve(en.target)}}),{threshold:.15});targets.forEach(t=>ro.observe(t))}
+ setTimeout(()=>targets.forEach(t=>{if(t.getBoundingClientRect().top<innerHeight)show(t)}),50);
+}
+
+/* nav highlight */
+const links=[...document.querySelectorAll('nav.top .links a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('header[id],section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

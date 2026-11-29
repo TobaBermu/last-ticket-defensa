@@ -168,6 +168,43 @@ svg text{font-family:"Nunito Sans",sans-serif;font-size:13px;fill:var(--soft)}
 .close blockquote{margin:0;font:600 clamp(26px,3.4vw,42px)/1.18 Fredoka,sans-serif;text-wrap:balance}
 .close blockquote em{font-style:normal;color:var(--pink)}
 #precio .fig-n{font-size:clamp(24px,2.6vw,36px)}
+/* photos & cast */
+.photo{position:relative;margin:0;border-radius:22px;overflow:hidden;background:var(--navy);min-height:260px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.photo.tall{min-height:420px}.photo.wide{min-height:300px}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;color:#fff;font:500 18px/1.3 Fredoka,sans-serif;background:linear-gradient(transparent,rgba(9,10,58,.85))}
+.photo .sticker{position:absolute;inset:auto 14px 10px auto;width:120px;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35));animation:bob 2.6s ease-in-out infinite}
+.bulbs{box-shadow:0 0 0 6px #f9c74f,0 0 0 9px #e9a23b,0 18px 34px -18px rgba(120,20,60,.6)}
+.bulbs::after{content:"";position:absolute;inset:4px;border-radius:18px;pointer-events:none;background:radial-gradient(circle,#fff7d6 2.5px,transparent 3.5px) 0 0/22px 22px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:6px;animation:flick 2.4s ease-in-out infinite}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:center}
+.duo .fig-n{font-size:clamp(30px,3.6vw,48px)}
+.center{text-align:center}
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+.role{position:relative;border-radius:22px;overflow:hidden;min-height:300px;background:var(--navy)}
+.role img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.role div{position:absolute;left:0;right:0;bottom:0;padding:50px 20px 18px;color:#fff;background:linear-gradient(transparent,rgba(9,10,58,.9))}
+.role b{display:block;font:600 clamp(20px,2.2vw,26px)/1.15 Fredoka,sans-serif}
+.who2{display:inline-block;font-weight:800;font-size:14px;background:var(--pink);padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.role:nth-child(2) .who2{background:var(--orange)}
+.mk{width:20px;height:20px}
+.tag svg{flex:none}
+.app{grid-template-columns:minmax(0,240px) minmax(0,1fr) minmax(0,1fr)}
+.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ring{display:grid;place-items:center;text-align:center;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--c,var(--pink)) calc(var(--p)*1%),#f6e3e8 0);position:relative;padding:14%}
+.ring::before{content:"";position:absolute;inset:11%;border-radius:50%;background:#fff}
+.ring b,.ring span{position:relative}
+.ring b{font:600 clamp(26px,3.2vw,42px)/1 Fredoka,sans-serif;color:var(--ink);align-self:end}
+.ring span{font-size:14px;color:var(--soft);align-self:start;line-height:1.25}
+.bigticket{display:flex;border-radius:24px;overflow:hidden;box-shadow:0 24px 40px -22px rgba(200,20,76,.6);transform:rotate(-2deg);min-height:260px}
+.bt-main{flex:1;background:linear-gradient(120deg,var(--pink),var(--orange));color:#fff;padding:26px 28px;display:grid;gap:10px;align-content:center}
+.bt-main small{font-weight:800;font-size:15px;opacity:.9}
+.bt-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bt-row b{font:700 clamp(44px,6vw,72px)/1 Fredoka,sans-serif}
+.bt-row span{font-size:18px;font-weight:600}
+.bt-stub{width:120px;background:var(--navy);color:var(--gold);display:grid;place-items:center;text-align:center;font:600 17px/1.2 Fredoka,sans-serif;border-left:4px dashed rgba(255,255,255,.6)}
+.fin-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;z-index:0}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.app .photo{grid-column:1/-1}}
+@media(max-width:600px){.cast,.app{grid-template-columns:minmax(0,1fr)}.rings{gap:8px}.ring span{font-size:12px}.photo.tall{min-height:320px}.bt-stub{width:80px;font-size:14px}.duo .fig-n{font-size:28px}}
 /* finale */
 .finale{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 0%,#fff4d6 0%,#fff 55%,var(--blush) 100%);padding:clamp(56px,7vw,100px) 16px clamp(48px,6vw,80px);text-align:center}
 .fcur{position:absolute;top:0;bottom:0;width:min(16vw,220px);z-index:0}
@@ -268,6 +305,8 @@ footer{padding-bottom:90px!important}
  <defs>
   <linearGradient id="vel" x1="0" x2="1"><stop offset="0" stop-color="#c8144c"/><stop offset=".5" stop-color="#ff3d6e"/><stop offset="1" stop-color="#b3103f"/></linearGradient>
   <symbol id="fold" viewBox="0 0 20 100" preserveAspectRatio="none"><rect width="20" height="100" fill="url(#vel)"/></symbol>
+  <symbol id="comedy" viewBox="0 0 40 40"><path d="M6 6 Q20 0 34 6 Q36 24 20 37 Q4 24 6 6Z" fill="#ffd27a" stroke="#c8144c" stroke-width="2"/><path d="M11 15 q3 -4 6 0 M23 15 q3 -4 6 0" stroke="#10125e" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 23 Q20 32 28 23 Q20 27 12 23Z" fill="#c8144c"/></symbol>
+  <symbol id="tragedy" viewBox="0 0 40 40"><path d="M6 6 Q20 0 34 6 Q36 24 20 37 Q4 24 6 6Z" fill="#cfd2ff" stroke="#10125e" stroke-width="2"/><path d="M11 14 q3 4 6 0 M23 14 q3 4 6 0" stroke="#10125e" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M13 28 Q20 21 27 28 Q20 25 13 28Z" fill="#10125e"/></symbol>
   <symbol id="seat" viewBox="0 0 40 44"><rect x="6" y="1" width="28" height="26" rx="9"/><rect x="1" y="16" width="9" height="20" rx="4"/><rect x="30" y="16" width="9" height="20" rx="4"/><rect x="7" y="24" width="26" height="12" rx="5" class="cush"/><rect x="10" y="36" width="4" height="7" rx="1.5" class="leg"/><rect x="26" y="36" width="4" height="7" rx="1.5" class="leg"/></symbol>
  </defs>
 </svg>
@@ -306,28 +345,19 @@ footer{padding-bottom:90px!important}
 <!-- ACTO 1 -->
 <section class="band" id="problema">
  <div class="wrap">
-  <div class="act-head">
-   <div><span class="tag">Acto 1 · El problema</span><h2 class="rv">Una butaca vacía, cuando empieza la función, vale cero</h2></div>
-  </div>
+  <div class="act-head"><div><span class="tag"><svg class="mk"><use href="#tragedy"/></svg>Acto 1 · El problema</span><h2 class="rv">Cada noche quedan butacas vacías</h2></div></div>
   <div class="grid2">
-   <div>
-    <p class="lead">Público que va menos por el precio. Salas con costos fijos. Butacas sin vender.</p>
-    <div class="figs">
-     <div class="fig-c rv"><div class="fig-n">62%</div><p>va menos por el precio</p></div>
-     <div class="fig-c rv"><div class="fig-n">−9,4%</div><p>gasto en cultura, 2024</p></div>
-     <div class="fig-c rv"><div class="fig-n">308 → 255</div><p>espectadores por función</p></div>
-     <div class="fig-c rv"><div class="fig-n">−13%</div><p>asistencia CABA 2026 vs 2023</p></div>
-    </div>
-    <p class="src">SInCA · Alternativa Teatral · La Nación · AADET</p>
+   <div class="duo">
+    <div class="fig-c rv"><div class="fig-n">6 de 10</div><p>van menos al teatro por el precio</p></div>
+    <div class="fig-c rv"><div class="fig-n">308 → 255</div><p>espectadores por función</p></div>
+    <p class="lead rv" style="grid-column:1/-1">A las 21 h, una butaca sin vender <b>vale cero</b>.</p>
    </div>
-   <div class="card rv">
-    <h3>Una función promedio</h3>
-    <svg class="seats" id="seats" viewBox="0 0 560 250" role="img" aria-label="Platea con butacas ocupadas y vacías"></svg>
-    <div class="legend"><span><i style="background:var(--pink)"></i>Vendida</span><span><i style="background:#e9e4ee"></i>Vacía: vale cero</span></div>
-    <h3 style="margin-top:22px">Demanda concentrada</h3>
-    <div class="conc" role="img" aria-label="10 obras con el 54% de los espectadores; 208 obras con el 46%"><div style="flex:54;background:var(--navy)">10 obras · 54%</div><div style="flex:46;background:var(--orange)">208 obras · 46%</div></div>
-    
-   </div>
+   <figure class="photo bulbs rv"><img src="foto-butaca.webp" alt="Butaca roja vacía bajo un reflector" loading="lazy"><img class="sticker" src="buti-sad.webp" alt=""></figure>
+  </div>
+  <h3 class="center rv" style="margin-top:44px">Dos personajes, un mismo problema</h3>
+  <div class="cast">
+   <article class="role rv"><img src="foto-productor.webp" alt="Productor teatral revisando la venta" loading="lazy"><div><span class="who2">La sala</span><b>Costos fijos y butacas sin vender</b></div></article>
+   <article class="role rv"><img src="lt-camila.webp" alt="Mujer con el celular frente a un teatro" loading="lazy" style="object-position:50% 30%"><div><span class="who2">El público</span><b>Quiere salir, pero el precio lo frena</b></div></article>
   </div>
  </div>
 </section>
@@ -335,63 +365,50 @@ footer{padding-bottom:90px!important}
 <!-- ACTO 2 -->
 <section class="band blush" id="propuesta">
  <div class="wrap">
-  <div class="act-head">
-   <div><span class="tag">Acto 2 · La propuesta</span><h2 class="rv">Una app que vende esas butacas en las horas previas</h2></div>
-  </div>
-  <p class="lead">Sin inventario: la sala decide el cupo. Cobramos <b>15%</b> al usuario + <b>5,75%</b> a la sala.</p>
+  <div class="act-head"><div><span class="tag"><svg class="mk"><use href="#comedy"/></svg>Acto 2 · La propuesta</span><h2 class="rv">Last Ticket conecta a las dos partes</h2></div></div>
+  <p class="lead rv">La sala libera butacas de último momento. El público consigue un plan para hoy.</p>
   <div class="tix">
-   <div class="ticket rv"><span class="pct">50%</span><h3>Rush</h3><p>Por orden de llegada · 8 a 2 h antes</p></div>
-   <div class="ticket rv b"><span class="pct">60%</span><h3>Lottery</h3><p>Sorteo · resultado 4 h antes</p></div>
+   <div class="ticket rv"><span class="pct">−50%</span><h3>Rush</h3><p>El primero que llega, entra</p></div>
+   <div class="ticket b rv"><span class="pct">−60%</span><h3>Lottery</h3><p>Te anotás y participás del sorteo</p></div>
   </div>
   <div class="app">
    <div class="phone rv" aria-label="Pantalla de ejemplo de la app">
     <div class="scr">
      <div class="bar"><span>18:42</span><span>5G ▮▮▮</span></div>
      <div class="hd"><img src="icon.webp" alt=""><b>Hoy en CABA</b></div>
-     <div class="push"><b>Se liberaron 12 butacas</b>Comedia en Av. Corrientes · 21 h · Platea media</div>
-     <div class="card rv"><div class="row"><b>Rush</b><span class="pill">−50%</span></div>$22.500 + cargo · quedan 7</div>
-     <div class="card rv"><div class="row"><b>Lottery</b><span class="pill b">−60%</span></div>Sorteo a las 17 h · 4 cupos</div>
+     <div class="push"><b>Se liberaron 12 butacas</b>Comedia en Av. Corrientes · 21 h</div>
+     <div class="card"><div class="row"><b>Rush</b><span class="pill">−50%</span></div>Quedan 7</div>
+     <div class="card"><div class="row"><b>Lottery</b><span class="pill b">−60%</span></div>Sorteo a las 17 h</div>
      <div class="cta">Pagar y recibir el QR</div>
     </div>
    </div>
-   <div>
-    <h3>Cómo funciona</h3>
-    <ol class="steps rv">
-     <li><span class="k">1</span><div><b>La sala carga el cupo</b><span>Cuántas, qué sector, qué precio</span></div></li>
-     <li><span class="k">2</span><div><b>Le avisamos al público</b><span>Notificación con obra y sector</span></div></li>
-     <li><span class="k">3</span><div><b>Paga y entra con QR</b><span>Mercado Pago · QR al instante</span></div></li>
-    </ol>
-    
-   </div>
+   <ol class="steps rv">
+    <li><span class="k">1</span><div><b>La sala carga el cupo</b><span>Cuántas butacas y a qué precio</span></div></li>
+    <li><span class="k">2</span><div><b>Te llega el aviso</b><span>Obra, hora y sector</span></div></li>
+    <li><span class="k">3</span><div><b>Entrás con QR</b><span>Pagás en un toque</span></div></li>
+   </ol>
+   <figure class="photo tall bulbs rv"><img src="foto-qr.webp" alt="Celular con la entrada QR en el hall de un teatro" loading="lazy"></figure>
   </div>
  </div>
 </section>
 
-<!-- INVESTIGACION -->
+<!-- PUBLICO -->
 <section class="band" id="investigacion">
  <div class="wrap">
-  <div class="act-head">
-   <div><span class="tag">Acto 2 · Lo que dijo el público</span><h2 class="rv">Lo que vendemos es certeza</h2></div>
-  </div>
+  <div class="act-head"><div><span class="tag"><svg class="mk"><use href="#comedy"/></svg>Acto 2 · Lo que dijo el público</span><h2 class="rv">La gente quiere ir, con certeza</h2></div></div>
   <div class="grid2">
    <div>
-    <h3>Encuesta</h3>
-    <div class="bars rv" id="bars"></div>
-    
+    <div class="rings">
+     <div class="ring rv" style="--p:90.6"><b>91%</b><span>usaría la app</span></div>
+     <div class="ring rv" style="--p:75.6;--c:var(--orange)"><b>76%</b><span>sale si hay descuento</span></div>
+     <div class="ring rv" style="--p:84;--c:var(--navy)"><b>84%</b><span>acepta butaca asignada</span></div>
+    </div>
+    <div class="finding rv">
+     <img src="buti-wait.webp" alt="">
+     <p>El descuento abre la puerta. Lo que decide es <b>saber dónde te sentás</b>.</p>
+    </div>
    </div>
-   <div>
-    <h3>Mercado</h3>
-    <div class="funnel rv" id="funnel"></div>
-    <p class="src" style="margin-top:14px">En el Año 1 alcanza con menos del 0,5% de la demanda potencial.</p>
-   </div>
-  </div>
-  <div class="finding rv">
-   <img src="buti-wait.webp" alt="">
-   <p>El descuento <b>no</b> cambia las ganas de usar la app. Saber <b>dónde te sentás</b>, sí. La gente quiere la certeza de conseguir lugar.</p>
-  </div>
-  <div style="margin-top:28px" class="grid2">
-   <blockquote class="quote">“Tanto para los actores como para la producción siempre va a ser preferible que entre gente aunque sea por un valor menor, porque claramente todo suma.”</blockquote>
-   <p class="src" style="align-self:end">Productor teatral, entrevista en profundidad</p>
+   <figure class="photo tall bulbs rv"><img src="lt-amigas.webp" alt="Dos amigas en la platea" loading="lazy"><figcaption>“Siempre es preferible que entre gente aunque sea por un valor menor.” · Productor teatral</figcaption></figure>
   </div>
  </div>
 </section>
@@ -399,33 +416,19 @@ footer{padding-bottom:90px!important}
 <!-- ACTO 3 -->
 <section class="band blush" id="numero">
  <div class="wrap">
-  <div class="act-head">
-   <div><span class="tag">Acto 3 · El número</span><h2 class="rv">Vendemos lo que pide el público, hasta donde ceden las salas</h2></div>
-  </div>
-  <div class="chain">
-   <div class="ch rv"><b>$39 M</b><span>en publicidad por año</span></div>
-   <div class="ch rv"><b>9.514</b><span>usuarios registrados</span></div>
-   <div class="ch rv"><b>57.769</b><span>entradas que piden</span></div>
-   <div class="ch rv"><b>61.600</b><span>butacas que ceden las salas</span></div>
-   <div class="ch rv hot"><b>51.926</b><span>entradas vendidas en el Año 1</span></div>
-  </div>
-  <div class="grid2" style="margin-top:36px" id="precio">
-   <div>
-    <h3>Una entrada</h3>
-    <div class="bars rv" id="price"></div>
+  <div class="act-head"><div><span class="tag"><svg class="mk"><use href="#comedy"/></svg>Acto 3 · El número</span><h2 class="rv">Cómo gana Last Ticket</h2></div></div>
+  <div class="grid2">
+   <div class="bigticket rv" aria-label="Por cada entrada: 15% paga el usuario y 5,75% la sala">
+    <div class="bt-main"><small>Por cada entrada</small><div class="bt-row"><b>15%</b><span>cargo al usuario</span></div><div class="bt-row"><b>5,75%</b><span>comisión a la sala</span></div></div>
+    <div class="bt-stub"><span>Sin stock<br>propio</span></div>
    </div>
-   <div>
-    <h3>Ventas de Last Ticket</h3>
-    <div class="figs" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-     <div class="fig-c rv"><div class="fig-n">$245 M</div><p>Año 1</p></div>
-     <div class="fig-c rv"><div class="fig-n">$413 M</div><p>Año 2</p></div>
-     <div class="fig-c rv"><div class="fig-n">$540 M</div><p>Año 3</p></div>
-    </div>
-    <h3 style="margin-top:26px">Inversión $99,5 M</h3>
-    <div class="conc" role="img" aria-label="55% aporte de socios, 45% préstamo"><div style="flex:55;background:var(--navy)">Socios 55%</div><div style="flex:45;background:var(--orange)">Préstamo 45%</div></div>
-    <p class="src">85% es el desarrollo de la app</p>
+   <div class="duo" id="precio">
+    <div class="fig-c rv"><div class="fig-n">51.926</div><p>entradas en el Año 1</p></div>
+    <div class="fig-c rv"><div class="fig-n">$245 M</div><p>ventas en el Año 1</p></div>
+    <div class="fig-c rv" style="grid-column:1/-1"><div class="fig-n" style="color:var(--navy)">$99,5 M</div><p>de inversión inicial · 55% socios, 45% préstamo</p></div>
    </div>
   </div>
+  <figure class="photo wide bulbs rv" style="margin-top:32px"><img src="lt-amigos.webp" alt="Grupo de amigos en la puerta de un teatro con el celular" loading="lazy"></figure>
  </div>
 </section>
 
@@ -433,7 +436,7 @@ footer{padding-bottom:90px!important}
 <section class="band navyband" id="resultados">
  <div class="wrap">
   <div class="act-head">
-   <div><span class="tag">Acto 4 · Resultados y riesgo</span><h2 class="rv">Rentable y sin caja negativa</h2></div>
+   <div><span class="tag"><svg class="mk"><use href="#comedy"/></svg>Acto 4 · Resultados</span><h2 class="rv">Es rentable</h2></div>
   </div>
   <div class="kpis">
    <div class="kpi rv"><div class="big">$12,0 M</div><p>VAN (valor que genera)</p></div>
@@ -450,10 +453,10 @@ footer{padding-bottom:90px!important}
    <div class="card rv" style="color:var(--ink)">
     <h3>Y si sale mal</h3>
     <div class="figs" style="grid-template-columns:minmax(0,1fr)">
-     <div class="fig-c rv"><div class="fig-n" style="color:var(--navy)">Caja nunca negativa</div><p>Escenario pesimista (−12% público, −20% salas): recupera en 4,2 años</p></div>
-     <div class="fig-c rv"><div class="fig-n" style="color:var(--orange)">−2%</div><p>de demanda y el VAN llega a cero: la clave es vender volumen</p></div>
+     <div class="fig-c rv"><div class="fig-n" style="color:var(--navy)">Caja nunca negativa</div><p>ni en el escenario pesimista</p></div>
+     <div class="fig-c rv"><div class="fig-n" style="color:var(--orange)">−2%</div><p>de demanda y el VAN llega a cero: la clave es el volumen</p></div>
     </div>
-    <p class="src">Prioridad: asegurar los cupos con las salas antes de lanzar.</p>
+    
    </div>
   </div>
  </div>
@@ -461,6 +464,7 @@ footer{padding-bottom:90px!important}
 
 <!-- CIERRE -->
 <section class="finale" id="cierre">
+ <img class="fin-bg" src="foto-sala.webp" alt="" aria-hidden="true">
  <div class="fcur l" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="cur"></svg></div>
  <div class="fcur r" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="cur"></svg></div>
  <div class="fin-in">
@@ -476,7 +480,7 @@ footer{padding-bottom:90px!important}
    <div><b>51.926</b><span>entradas en el Año 1</span></div>
    <div><b>28</b><span>meses para recuperar la inversión</span></div>
   </div>
-  <p class="fin-quote">Convertimos la butaca que queda vacía en ingreso para la sala y en una salida posible para quien dejó de ir por el precio.</p>
+  <p class="fin-quote">La butaca vacía se convierte en ingreso para la sala y en un plan para el público.</p>
   <p class="fin-line">Último momento, mejor plan.</p>
   <div class="fin-cta"><a class="btn solid" href="https://tobabermu.github.io/last-ticket/app.html">Abrir la app</a><a class="btn" href="#pitch">Volver al inicio</a></div>
   <img class="fin-buti" src="buti-happy.webp" alt="" width="150" height="155">
@@ -541,28 +545,6 @@ const st=$('#stage'),vid=$('#vid');
 $('#play').addEventListener('click',()=>{st.classList.add('open');setTimeout(()=>{vid.play().catch(()=>{})},matchMedia('(prefers-reduced-motion: reduce)').matches?0:700)});
 vid.addEventListener('play',()=>st.classList.add('open'));
 
-/* seats: one function outside the hits, about half sold */
-{let s='',r=1234567;const rnd=()=>(r=r*16807%2147483647)/2147483647;
- const rows=[11,12,13,14];rows.forEach((n,ri)=>{const w=40,y=10+ri*58,x0=(560-n*w)/2;
-  for(let i=0;i<n;i++){const sold=rnd()<0.5;const c=sold?'#e8245f':'#e9e4ee',k=sold?'#ff8a2a':'#f4f1f7',l=sold?'#10125e':'#cfc7da';
-   s+=`<g transform="translate(${x0+i*w+2} ${y})" fill="${c}"><use href="#seat" width="36" height="40" class="${sold?'seatpop':''}" style="animation-delay:${(ri*n+i)*35}ms"/></g>`;
-   s=s.replace(/$/,'')}
- });
- s+='<style>#seats .cush{fill:inherit;filter:brightness(1.08)} #seats .leg{fill:#10125e}</style>';
- $('#seats').innerHTML='<path d="M20 244 H540" stroke="#cfc7da" stroke-width="3" stroke-linecap="round"/>'+s;}
-
-/* research bars */
-const R=[['Usaría la app',90.6,''],['Sale si hay descuento',75.6,'o'],['Acepta butaca asignada (conoce el sector)',84.0,'n'],['Se organiza con 8 h de aviso',66.0,'o'],['Ya fue el mismo día',51.0,''],['Rush / Lottery',46.7,'','46,2% Lottery']];
-$('#bars').innerHTML=R.map(([t,p,c,x])=>`<div class="br"><span>${t}${x?`<br><small style="color:var(--soft)">${x}</small>`:''}</span><span class="t"><i class="${c}" style="width:${p}%"></i></span><span class="v">${p.toLocaleString('es-AR',{minimumFractionDigits:1})}%</span></div>`).join('');
-
-/* funnel */
-const FN=[['Mercado potencial',3312139,'#10125e'],['Con intención',1565700,'#3a2fa0'],['Segmento atractivo',666642,'#c8144c'],['Núcleo de lanzamiento',186660,'#ff8a2a']];
-$('#funnel').innerHTML=FN.map(([t,n,c],i)=>`<div class="fn" style="background:${c};width:${100-i*12}%"><span>${t}</span><b>${fmt(n)}</b></div>`).join('');
-
-/* price chain */
-const P=[['Precio de lista',45000,'n'],['Con descuento (−49,5%)',22725,'n'],['Paga el usuario',26134,'o'],['Ingresa Last Ticket',4715,''],['Margen (70,6%)',3327,'']];
-$('#price').innerHTML=P.map(([t,n,c])=>`<div class="br"><span>${t}</span><span class="t"><i class="${c}" style="width:${n/45000*100}%"></i></span><span class="v">$${fmt(n)}</span></div>`).join('');
-
 /* cumulative cash */
 const cu=$('#cum');const CU=[['F0',-99.5],['Año 1',-130.8],['Año 2',-44.0],['Año 3',83.9]];
 const drawC=()=>{const W=cu.clientWidth,H=cu.clientHeight,T=26,B=30,L=10,ih=H-T-B,mn=-140,mxv=100,y=v=>T+(mxv-v)/(mxv-mn)*ih,bw=(W-L*2)/4;let s='';
@@ -578,7 +560,7 @@ const roC=new ResizeObserver(drawC);roC.observe(cu);
 $('#all').addEventListener('click',e=>{const d=[...document.querySelectorAll('#anexo details')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);e.target.textContent=o?'Cerrar todas':'Abrir todas'});
 
 /* deck: arrows to move between sections */
-{const S=[['pitch','Pitch'],['problema','Acto 1 · El problema'],['propuesta','Acto 2 · La propuesta'],['investigacion','Acto 2 · Lo que dijo el público'],['numero','Acto 3 · El número'],['precio','Acto 3 · Precio y ventas'],['resultados','Acto 4 · Resultados'],['sensibilidad','Acto 4 · Riesgo'],['cierre','Cierre'],['anexo','Anexo']].map(([id,t])=>({el:document.getElementById(id),t})).filter(x=>x.el);
+{const S=[['pitch','Pitch'],['problema','Acto 1 · El problema'],['propuesta','Acto 2 · La propuesta'],['investigacion','Acto 2 · El público'],['numero','Acto 3 · El número'],['resultados','Acto 4 · Resultados'],['sensibilidad','Acto 4 · Y si sale mal'],['cierre','Cierre'],['anexo','Anexo']].map(([id,t])=>({el:document.getElementById(id),t})).filter(x=>x.el);
  const N=S.length;let cur=0;
  const idx=()=>{const y=innerHeight*.4;let k=0;S.forEach((s,i)=>{if(s.el.getBoundingClientRect().top<=y)k=i});return k};
  const paint=()=>{cur=idx();$('#dk-n').textContent=(cur+1)+' / '+N;$('#dk-t').textContent=S[cur].t;$('#dk-bar').style.width=((cur+1)/N*100)+'%';$('#dk-prev').disabled=cur===0;$('#dk-next').disabled=cur===N-1};
@@ -597,7 +579,7 @@ $('#all').addEventListener('click',e=>{const d=[...document.querySelectorAll('#a
   if(el.matches('.bars'))el.querySelectorAll('.t i').forEach(i=>i.style.width=i.dataset.w);
   el.querySelectorAll('.fig-n,.big,.goals b,.ch b,.fn b').forEach(count);if(el.matches('.fig-c,.kpi,.ch'))el.querySelectorAll('.fig-n,.big,b').forEach(count);
   el.querySelectorAll('.conc>div').forEach(d=>d.style.flex=d.dataset.f);if(el.matches('.conc'))[...el.children].forEach(d=>d.style.flex=d.dataset.f)};
- const targets=[...document.querySelectorAll('.rv,.seats,.finale,.card,.conc')];
+ const targets=[...document.querySelectorAll('.rv,.finale,.card,.conc')];
  if(!('IntersectionObserver' in window)){targets.forEach(show)}else{const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){show(en.target);ro.unobserve(en.target)}}),{threshold:.15});targets.forEach(t=>ro.observe(t))}
  setTimeout(()=>targets.forEach(t=>{if(t.getBoundingClientRect().top<innerHeight)show(t)}),50);
 }

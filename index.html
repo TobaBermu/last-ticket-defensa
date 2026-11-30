@@ -14,7 +14,7 @@
    COLOUR white house lights, brand pink #e8245f leads, orange #ff8a2a supports, navy #10125e for ink and the stage; blush bands
    TYPE   Fredoka (rounded, like the logo and Buti) for titles and figures + Nunito Sans for reading
    LAYOUT full-width stage under a slim programme nav; acts as full-width bands alternating white/blush; phone stacks title, picture, figures */
-:root{color-scheme:light;--bg:#ffffff;--blush:#fff0ee;--ink:#14164f;--soft:#4b4d7a;--pink:#e8245f;--pink2:#c8144c;--orange:#ff8a2a;--navy:#10125e;--line:#ecdfe4;--gold:#ffd27a;--ok:#1f8a5b}
+:root{color-scheme:light;--bg:#ffffff;--blush:#fff0ee;--ink:#14164f;--soft:#4b4d7a;--pink:#e8245f;--pink2:#c8144c;--orange:#ff8a2a;--navy:#10125e;--line:#ecdfe4;--gold:#ffd27a;--ok:#1f8a5b;--good:#14a34a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -209,6 +209,8 @@ svg text{font-family:"Nunito Sans",sans-serif;font-size:13px;fill:var(--soft)}
 .usher{width:clamp(120px,16vw,210px);height:auto;filter:drop-shadow(0 16px 18px rgba(16,18,94,.25));margin-bottom:-30px}
 .role{min-height:340px}
 @media(max-width:600px){.usher-head{grid-template-columns:minmax(0,1fr) 110px}.usher{width:110px;margin:0}}
+.fig-n.good,.big.good{color:var(--good)!important}
+.kpi:has(.good){box-shadow:inset 0 0 0 2px #bfeccd}
 /* finale */
 .finale{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 0%,#fff4d6 0%,#fff 55%,var(--blush) 100%);padding:clamp(56px,7vw,100px) 16px clamp(48px,6vw,80px);text-align:center}
 .fcur{position:absolute;top:0;bottom:0;width:min(16vw,220px);z-index:0}
@@ -402,7 +404,7 @@ footer{padding-bottom:90px!important}
   <div class="grid2">
    <div>
     <div class="rings">
-     <div class="ring rv" style="--p:90.6"><b>91%</b><span>usaría la app</span></div>
+     <div class="ring rv" style="--p:90.6;--c:var(--good)"><b>91%</b><span>usaría la app</span></div>
      <div class="ring rv" style="--p:75.6;--c:var(--orange)"><b>76%</b><span>sale si hay descuento</span></div>
      <div class="ring rv" style="--p:84;--c:var(--navy)"><b>84%</b><span>acepta butaca asignada</span></div>
     </div>
@@ -426,8 +428,8 @@ footer{padding-bottom:90px!important}
     <div class="bt-stub"><span>Sin stock<br>propio</span></div>
    </div>
    <div class="duo" id="precio">
-    <div class="fig-c rv"><div class="fig-n">51.926</div><p>entradas en el Año 1</p></div>
-    <div class="fig-c rv"><div class="fig-n">$245 M</div><p>ventas en el Año 1</p></div>
+    <div class="fig-c rv"><div class="fig-n good">51.926</div><p>entradas en el Año 1</p></div>
+    <div class="fig-c rv"><div class="fig-n good">$245 M</div><p>ventas en el Año 1</p></div>
     <div class="fig-c rv" style="grid-column:1/-1"><div class="fig-n" style="color:var(--navy)">$99,5 M</div><p>de inversión inicial · 55% socios, 45% préstamo</p></div>
    </div>
   </div>
@@ -442,10 +444,10 @@ footer{padding-bottom:90px!important}
    <div><span class="tag"><svg class="mk"><use href="#comedy"/></svg>Acto 4 · Resultados</span><h2 class="rv">Es rentable</h2></div>
   </div>
   <div class="kpis">
-   <div class="kpi rv"><div class="big">$12,0 M</div><p>VAN (valor que genera)</p></div>
-   <div class="kpi rv"><div class="big">23,5%</div><p>TIR (rentabilidad anual)</p></div>
-   <div class="kpi rv"><div class="big">28 meses</div><p>Recupera la inversión</p></div>
-   <div class="kpi rv"><div class="big">64,2%</div><p>Retorno a 3 años</p></div>
+   <div class="kpi rv"><div class="big good">$12,0 M</div><p>VAN (valor que genera)</p></div>
+   <div class="kpi rv"><div class="big good">23,5%</div><p>TIR (rentabilidad anual)</p></div>
+   <div class="kpi rv"><div class="big good">28 meses</div><p>Recupera la inversión</p></div>
+   <div class="kpi rv"><div class="big good">64,2%</div><p>Retorno a 3 años</p></div>
   </div>
   <p class="lead" style="margin-top:22px">El Año 1 pierde mientras crece la base. Desde el Año 2, gana.</p>
   <div class="grid2" style="margin-top:18px" id="sensibilidad">
@@ -456,7 +458,7 @@ footer{padding-bottom:90px!important}
    <div class="card rv" style="color:var(--ink)">
     <h3>Y si sale mal</h3>
     <div class="figs" style="grid-template-columns:minmax(0,1fr)">
-     <div class="fig-c rv"><div class="fig-n" style="color:var(--navy)">Caja nunca negativa</div><p>ni en el escenario pesimista</p></div>
+     <div class="fig-c rv"><div class="fig-n good">Caja nunca negativa</div><p>ni en el escenario pesimista</p></div>
      <div class="fig-c rv"><div class="fig-n" style="color:var(--orange)">−2%</div><p>de demanda y el VAN llega a cero: la clave es el volumen</p></div>
     </div>
     
@@ -553,8 +555,8 @@ const cu=$('#cum');const CU=[['F0',-99.5],['Año 1',-130.8],['Año 2',-44.0],['A
 const drawC=()=>{const W=cu.clientWidth,H=cu.clientHeight,T=26,B=30,L=10,ih=H-T-B,mn=-140,mxv=100,y=v=>T+(mxv-v)/(mxv-mn)*ih,bw=(W-L*2)/4;let s='';
  s+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#14164f" stroke-width="1.5"/>`;
  CU.forEach(([t,v],i)=>{const x=L+i*bw+bw*.2,w=bw*.6,y0=y(0),y1=y(v);
-  s+=`<rect x="${x}" y="${Math.min(y0,y1)}" width="${w}" height="${Math.abs(y1-y0)}" rx="6" fill="${v<0?'#f6c6d3':'#e8245f'}"/>`;
-  s+=`<text x="${x+w/2}" y="${v<0?y1+18:y1-8}" text-anchor="middle" style="fill:#14164f;font-weight:800;font-size:14px">${v>0?'+':'−'}$${Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:1})} M</text>`;
+  s+=`<rect x="${x}" y="${Math.min(y0,y1)}" width="${w}" height="${Math.abs(y1-y0)}" rx="6" fill="${v<0?'#f6c6d3':'#14a34a'}"/>`;
+  s+=`<text x="${x+w/2}" y="${v<0?y1+18:y1-8}" text-anchor="middle" style="fill:${v>0?'#14a34a':'#14164f'};font-weight:800;font-size:14px">${v>0?'+':'−'}$${Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:1})} M</text>`;
   s+=`<text x="${x+w/2}" y="${v<0?y0-8:y0+18}" text-anchor="middle">${t}</text>`});
  cu.innerHTML=s};
 const roC=new ResizeObserver(drawC);roC.observe(cu);

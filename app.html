@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Last Ticket Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Last Ticket">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0B0A3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: en escritorio, un teléfono centrado sobre el fondo de marca; en el celular, la app ocupa toda la pantalla. */
+:root{
+  --navy:#0B0A3A; --navy-2:#15134F; --navy-3:#211E66; --glow:#5B1A8C;
+  --magenta:#FF2D7A; --orange:#FF9F1C; --ink:#FFFFFF; --muted:#B7B3E6; --line:rgba(255,255,255,.12);
+  --ok:#2BD99F;
+  --grad:linear-gradient(100deg,var(--magenta),var(--orange));
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 110%,var(--glow) 0%,var(--navy) 60%) fixed,var(--navy);color:var(--ink);font-family:var(--body);font-size:15px;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+.stage{min-height:100%;display:flex;gap:40px;align-items:center;justify-content:center;padding-block:28px;padding-inline:16px;flex-wrap:wrap}
+.side{max-width:330px;min-width:0}
+.side h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.05;margin:14px 0 10px;text-wrap:balance}
+.side p{color:#FFFFFF;line-height:1.55;margin:0 0 12px}
+.side .how{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px;line-height:1.5}
+.side .how li{padding-left:14px;border-left:3px solid var(--magenta)}
+.side b{color:var(--ink)}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--ink);background:rgba(255,255,255,.04)}
+.chip:hover{border-color:var(--orange)}
+
+/* teléfono */
+.phone{position:relative;width:380px;max-width:100%;height:780px;max-height:calc(100vh - 56px);min-height:620px;border-radius:46px;background:#05041f;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 2px #2b2870 inset}
+.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:var(--navy);isolation:isolate}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#000;z-index:30}
+.status{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:13px;font-weight:700;z-index:25;font-variant-numeric:tabular-nums}
+@media (max-width:520px){
+  .stage{padding:0;gap:0}
+  .side{display:none}
+  .phone{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;min-height:0;border-radius:0;padding:0;box-shadow:none;background:var(--navy)}
+  .screen{border-radius:0}
+  .notch,.status{display:none}
+  .app{padding-top:env(safe-area-inset-top,0px)}
+  .demo-tag{display:none}
+}
+
+.app{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:46px}
+.view{position:absolute;inset:0;padding-top:inherit;display:flex;flex-direction:column;opacity:0;transform:translateX(24px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.view.on{opacity:1;transform:none;pointer-events:auto}
+.scroll{flex:1;overflow-y:auto;padding:8px 18px 24px;min-height:0}
+.bg-glow{position:absolute;inset:auto -30% -40% -30%;height:60%;background:radial-gradient(closest-side,rgba(91,26,140,.75),transparent);z-index:-1;pointer-events:none}
+
+/* logo */
+.logo{display:block}
+.brand{display:flex;align-items:center;gap:10px}
+.brand span{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.2px}
+
+/* splash */
+.splash{align-items:center;justify-content:center;text-align:center;gap:14px}
+.splash .icon{width:128px;height:128px;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+.splash h2{font-family:var(--display);font-size:38px;margin:6px 0 0;font-weight:800}
+.splash .tag{color:var(--orange);font-weight:600;font-size:17px}
+.splash .lines i{display:block;height:3px;border-radius:3px;background:var(--grad);margin:5px auto;animation:dash 1.4s ease-in-out infinite}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes dash{0%,100%{width:30px;opacity:.4}50%{width:90px;opacity:1}}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:16px;font-weight:700;font-size:16px;background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(255,45,122,.35)}
+.btn.ghost{background:rgba(255,255,255,.07);box-shadow:none;border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.foot{padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;background:linear-gradient(transparent,var(--navy) 30%)}
+
+.h{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.05;margin:6px 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;line-height:1.45}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700}
+
+.genres{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.genre{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:600}
+.genre[aria-pressed="true"]{background:var(--grad);border-color:transparent}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:16px;background:var(--navy-2);border:1px solid var(--line)}
+.toggle small{display:block;color:var(--muted);margin-top:2px}
+.sw{width:50px;height:30px;border-radius:30px;background:#3a3780;position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--ok)}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+
+/* home */
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 0}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:14px}
+.hero{margin:12px 0 6px}
+.hero .h{font-size:32px}
+.hero .h em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);font-weight:600;font-size:14px}
+.tab.sel{background:#fff;color:var(--navy)}
+.section-t{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 8px}
+.section-t b{font-family:var(--display);font-size:18px}
+.section-t small{color:var(--muted)}
+
+.card{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px;border-radius:20px;background:var(--navy-2);border:1px solid var(--line);margin-bottom:10px;text-align:left;width:100%}
+.card:hover{border-color:rgba(255,159,28,.6)}
+.poster{width:76px;height:96px;border-radius:14px;display:grid;place-items:end start;padding:8px;font-family:var(--display);font-weight:800;font-size:13px;line-height:1.05;color:#fff;overflow:hidden;position:relative}
+.card .meta{min-width:0;display:flex;flex-direction:column;gap:4px}
+.card .t{font-weight:700;font-size:16px;line-height:1.2}
+.card .v{color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.price{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.was{color:var(--muted);text-decoration:line-through;font-size:13px}
+.badge{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:8px}
+.badge.rush{background:rgba(255,45,122,.18);color:#FF7AAA}
+.badge.lot{background:rgba(255,159,28,.18);color:var(--orange)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--orange);font-size:13px}
+.few{color:#FF7AAA;font-size:12px;font-weight:700}
+
+/* detalle */
+.back{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:18px}
+.cover{height:170px;border-radius:24px;margin:10px 0 14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px}
+.cover h3{font-family:var(--display);font-size:28px;margin:0;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.fact{background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fact small{display:block;color:var(--muted);font-size:12px}
+.fact b{font-size:15px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.mode{padding:12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-align:left}
+.mode[aria-pressed="true"]{border-color:var(--orange);background:rgba(255,159,28,.10)}
+.mode b{display:block;font-size:15px}
+.mode small{color:var(--muted)}
+.breakdown{font-size:14px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.breakdown div{display:flex;justify-content:space-between}
+.breakdown .tot{font-weight:800;font-size:17px}
+.note{font-size:13px;color:var(--muted);line-height:1.45;margin-top:10px}
+.seatmap{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0 4px}
+.seatmap i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.08)}
+.seatmap i.zone{background:rgba(255,159,28,.55)}
+.stagebar{height:6px;border-radius:6px;background:rgba(255,255,255,.3);margin-bottom:8px}
+
+/* checkout */
+.lockbar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,45,122,.14);color:#FFB3CC;font-weight:700;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.pay{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--navy-2);border:1px solid var(--line);margin-bottom:8px;width:100%;text-align:left}
+.pay[aria-pressed="true"]{border-color:var(--ok)}
+.pay .mp{width:40px;height:28px;border-radius:8px;background:#00B1EA;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.08);font-size:18px;color:inherit}.qty button:disabled{opacity:.35}.qty b{min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ticket */
+.ticket{background:#fff;color:var(--navy);border-radius:24px;padding:18px;position:relative;margin-top:6px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:22px;height:22px;border-radius:50%;background:var(--navy)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket .tt{font-family:var(--display);font-weight:800;font-size:22px}
+.ticket small{color:#55519a}
+.qr{width:170px;height:170px;margin:14px auto 6px;display:block}
+.perf{border-top:2px dashed #cfcde8;margin:12px 0}
+.success{display:flex;align-items:center;gap:10px;color:var(--ok);font-weight:700;margin:6px 0 10px}
+
+/* lottery */
+.drum{width:200px;height:200px;margin:20px auto;border-radius:50%;background:conic-gradient(var(--magenta),var(--orange),var(--glow),var(--magenta));display:grid;place-items:center;animation:spin 1.2s linear infinite}
+.drum span{width:150px;height:150px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:22px;text-align:center}
+.drum.stop{animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+
+/* v9: Buti, elemento de marca */
+.buti{display:block;flex:none}
+.buti-bob{animation:butib 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes butib{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-2deg)}}
+.buti-say{display:flex;align-items:center;gap:10px;margin:8px 0 6px}
+.buti-say .bub{position:relative;background:#fff;color:#0B0A3A;border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:13.5px;line-height:1.3;font-weight:600}
+.buti-say .bub small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FF2D7A;margin-bottom:2px}
+.modal .box .buti{margin:-48px auto 2px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+@media (prefers-reduced-motion:reduce){.buti-bob{animation:none}}
+/* notificación estilo iOS */
+.notif{position:absolute;top:52px;left:10px;right:10px;z-index:40;display:flex;gap:10px;padding:12px;border-radius:22px;background:rgba(40,38,90,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.45);transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,1.2,.4,1);text-align:left;width:auto}
+.notif.show{transform:none}
+.notif .ni{width:38px;height:38px;flex:none}
+.notif .nb{min-width:0;flex:1}
+.notif .nh{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.notif .nt{font-weight:700;font-size:14px;margin-top:2px}
+.notif .nm{font-size:14px;line-height:1.35}
+@media (max-width:520px){.notif{top:calc(10px + env(safe-area-inset-top,0px))}}
+
+.sheet{position:absolute;inset:0;z-index:45;background:rgba(5,4,31,.6);display:flex;align-items:flex-end}
+.sheet .panel{background:var(--navy-2);border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));width:100%;border-top:1px solid var(--line)}
+.sheet h4{font-family:var(--display);font-size:22px;margin:0 0 10px}
+.sheet ol{margin:0 0 14px;padding-left:20px;line-height:1.6;color:var(--muted)}
+.sheet ol b{color:var(--ink)}
+.demo-tag{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);background:rgba(0,0,0,.35);padding:4px 10px;border-radius:999px;z-index:20;pointer-events:none}
+
+.embed .side{display:none}.embed .stage{padding:0;gap:0}.embed .phone{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;min-height:0;border-radius:0;padding:0;box-shadow:none}.embed .screen{border-radius:0}.embed .demo-tag{display:none}.embed .notif{top:46px!important}.embed .app{padding-top:40px!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* MAPA (home) */
+.loc{display:flex;gap:8px;align-items:center;margin:2px 0 10px}
+.locbtn{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:6px 10px 6px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.locbtn small{color:var(--muted);font-weight:500}
+.search{display:flex;align-items:center;gap:8px;background:#fff;color:#2A2760;border-radius:14px;padding:11px 14px;font-size:14px;margin-bottom:12px}
+.search input{border:0;outline:0;font:inherit;color:#1a1850;flex:1;min-width:0;background:transparent}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{padding:8px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--grad);color:#fff}
+.map{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:340/250;background:#100E44}
+.map svg{position:absolute;inset:0;width:100%;height:100%;font-family:var(--body)}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;z-index:2;transition:opacity .3s,transform .3s}
+.pin b{background:var(--grad);color:#fff;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.pin i{width:2px;height:8px;background:var(--orange)}
+.pin.far{opacity:.45}.pin.far b{background:#3A3780}
+.pin.sel{transform:translate(-50%,-100%) scale(1.15);z-index:3}
+.pin.sel b{outline:2px solid #fff}
+.me{position:absolute;width:16px;height:16px;border-radius:50%;background:#3EA6FF;border:3px solid #fff;transform:translate(-50%,-50%);z-index:2;transition:left .6s,top .6s}
+.me::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:rgba(62,166,255,.25);animation:pulse 1.8s infinite}
+@keyframes pulse{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
+.radius{position:absolute;border-radius:50%;border:1.5px dashed rgba(62,166,255,.7);background:rgba(62,166,255,.08);transform:translate(-50%,-50%);pointer-events:none;transition:left .6s,top .6s}
+.maptag{position:absolute;left:10px;bottom:10px;z-index:2;font-size:12px;font-weight:700;background:rgba(11,10,58,.85);padding:5px 9px;border-radius:999px}
+.near{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.near::-webkit-scrollbar{display:none}
+.ncard{flex:0 0 78%;scroll-snap-align:start;display:grid;grid-template-columns:58px 1fr;gap:10px;padding:10px;border-radius:18px;background:var(--navy-2);border:1px solid var(--line);text-align:left}
+.ncard.sel{border-color:var(--orange)}
+.ncard .poster{width:58px;height:auto;min-height:76px;font-size:10px;padding:6px}
+.ncard .t{font-weight:700;font-size:15px;line-height:1.2}
+.ncard .v{color:var(--muted);font-size:12px}
+.dist{font-size:11px;font-weight:800;color:#3EA6FF}
+.empty{padding:16px;border-radius:18px;border:1px dashed var(--line);text-align:center;display:grid;gap:8px;margin-top:12px}
+.empty p{margin:0;color:var(--muted);font-size:14px}
+
+/* v8: Rush y Lottery separados, butacas, datos y sorteo */
+.seg.kind{margin:0 0 12px;padding:4px}
+.seg.kind button{padding:10px 8px;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.seg.kind button small{font-size:11px;font-weight:600;opacity:.85}
+.seg.kind button[aria-pressed="true"]{background:var(--grad);color:#fff}
+.tab:disabled{opacity:.4}
+.nores{padding:14px;border-radius:16px;border:1px dashed var(--line);color:var(--muted);text-align:center;font-size:14px}
+
+.seats{display:grid;grid-template-columns:14px repeat(5,1fr) 8px repeat(5,1fr) 14px;gap:5px 4px;align-items:center;margin:6px 0 8px}
+.seats .rl{font-size:10px;font-weight:700;color:var(--muted);text-align:center}
+.st{aspect-ratio:1;border-radius:6px 6px 4px 4px;background:rgba(255,255,255,.09);padding:0;font-size:9px;font-weight:800;color:transparent;display:grid;place-items:center;min-width:0}
+.st.av{background:var(--orange);color:rgba(11,10,58,.55)}
+.st.av:hover{outline:2px solid #fff;outline-offset:1px}
+.st.sel{background:#fff;color:var(--navy);box-shadow:0 0 0 2px var(--magenta) inset}
+.st:disabled{cursor:default}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:6px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.picked{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--navy-2);border:1px solid var(--line);margin:8px 0 12px;font-size:14px}
+.picked b{font-variant-numeric:tabular-nums}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}
+
+.fld{display:grid;gap:6px;margin-bottom:12px}
+.fld label{font-size:13px;font-weight:700}
+.fld input{font:inherit;font-size:16px;color:#1a1850;background:#fff;border:2px solid transparent;border-radius:12px;padding:12px 14px;width:100%;outline:0}
+.fld input:focus{border-color:var(--orange)}
+.fld input[aria-invalid="true"]{border-color:var(--magenta)}
+.fld .err{font-size:12px;color:#FF9DBF;min-height:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .fld{min-width:0}
+.lockbar.lot{background:rgba(255,159,28,.16);color:#FFD08A}
+
+.lrow{display:grid;grid-template-columns:auto 58px 1fr;gap:10px;align-items:center;padding:10px;border-radius:18px;background:var(--navy-2);border:1px solid var(--line);margin-bottom:8px;width:100%;text-align:left}
+.lrow.hl{border-color:var(--orange)}
+.lrow .poster{width:58px;height:72px;font-size:10px;padding:6px}
+.lrow .t{font-weight:700;font-size:15px;line-height:1.2}
+.lrow .v{color:var(--muted);font-size:12px}
+.ck{width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:grid;place-items:center;font-size:14px;font-weight:800;color:transparent}
+.lrow[aria-checked="true"] .ck,.consent[aria-checked="true"] .ck{background:var(--grad);border-color:transparent;color:#fff}
+.consent{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;text-align:left;font-size:13px;color:#fff;line-height:1.4;margin:6px 0 4px;width:100%}
+.stt{font-size:12px;font-weight:800;padding:4px 8px;border-radius:8px;justify-self:start}
+.stt.wait{background:rgba(255,255,255,.08);color:var(--muted)}
+.stt.no{background:rgba(255,255,255,.06);color:var(--muted)}
+.stt.win{background:var(--grad);color:#fff}
+.stt.rej{background:rgba(255,45,122,.15);color:#FF9DBF}
+.stt.ok{background:rgba(43,217,159,.18);color:var(--ok)}
+.lrow.wrow{grid-template-columns:58px 1fr}
+.spin{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite;vertical-align:-1px;margin-right:4px}
+
+.modal{position:absolute;inset:0;z-index:50;background:rgba(5,4,31,.72);display:grid;place-items:center;padding:18px}
+.modal .box{width:100%;background:var(--navy-2);border:1px solid var(--line);border-radius:26px;padding:20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+.modal h4{font-family:var(--display);font-size:26px;margin:4px 0 4px;line-height:1.05}
+.modal .mt{font-weight:700;font-size:16px}
+.modal .mv{color:var(--muted);font-size:13px;margin-bottom:12px}
+.seatbox{background:#fff;color:var(--navy);border-radius:16px;padding:12px;margin:0 0 12px}
+.seatbox small{display:block;color:#55519a;font-size:12px}
+.seatbox b{font-family:var(--display);font-size:22px}
+.clock{font-family:var(--display);font-weight:800;font-size:46px;line-height:1;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.clocklbl{font-size:12px;color:var(--muted);margin:4px 0 14px}
+.modal .btns{display:grid;gap:8px}
+.btn.rej{background:transparent;border:1px solid rgba(255,45,122,.6);color:#FF9DBF;box-shadow:none}
+
+/* ---------- panel de salas ---------- */
+.salalink{text-align:center;font-size:14px;color:var(--muted);padding:2px 0}
+.salalink b{color:var(--orange)}
+.pw{position:relative}.pw input{padding-right:84px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:#1a1850;background:#efeaff;border-radius:9px;padding:7px 10px}
+.formerr{background:rgba(255,45,122,.14);border:1px solid rgba(255,45,122,.45);color:#FFC2D8;border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 12px}
+.hint{background:rgba(255,255,255,.05);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin-top:4px}
+.hint b{color:#fff}
+.sbadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--navy);background:var(--orange);padding:4px 10px;border-radius:99px}
+.pcard{padding:14px;border-radius:18px;background:var(--navy-2);border:1px solid var(--line);margin-bottom:12px}
+.pcard h3{margin:0 0 4px;font-size:17px}
+.pcard .v{color:var(--muted);font-size:13px}
+.occ{height:8px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 4px}.occ i{display:block;height:100%;background:var(--grad);border-radius:6px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0}
+.prow span{font-weight:700;font-size:14px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.1);font-size:20px;font-weight:700}
+.stepper output{min-width:34px;text-align:center;font-family:var(--display);font-weight:800;font-size:20px}
+.mini-seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mini-seg button{padding:7px 11px;border-radius:10px;font-size:13px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--muted)}
+.mini-seg button[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff}
+.mini-seg button:disabled{opacity:.35}
+.sum{display:grid;gap:6px;font-size:14px}.sum div{display:flex;justify-content:space-between}.sum .tot{font-weight:800;font-size:16px;color:var(--ok)}
+.kpi2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi2 div{background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.kpi2 b{display:block;font-family:var(--display);font-size:22px;font-weight:800}
+.kpi2 small{color:var(--muted);font-size:11px}
+.kpi2 .ok b{color:var(--ok)}
+.feed{display:grid;gap:8px}
+.feed div{display:flex;justify-content:space-between;gap:8px;font-size:13px;background:rgba(255,255,255,.04);border-radius:10px;padding:9px 10px}
+.feed div span:last-child{color:var(--ok);font-weight:700;white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ok)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.scan{position:relative;aspect-ratio:1;border-radius:22px;background:#05041f;border:2px solid var(--line);display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
+.scan::before{content:"";position:absolute;inset:18%;border:3px solid var(--orange);border-radius:16px}
+.scan::after{content:"";position:absolute;left:18%;right:18%;height:3px;background:var(--magenta);top:20%;animation:scanl 1.6s ease-in-out infinite alternate;box-shadow:0 0 12px var(--magenta)}
+@keyframes scanl{to{top:78%}}
+.scanres{border-radius:16px;padding:14px;background:rgba(43,217,159,.12);border:1px solid rgba(43,217,159,.5)}
+.scanres b{color:var(--ok);font-size:17px}
+@media (prefers-reduced-motion:reduce){.live::before,.scan::after{animation:none}}
+</style>
+</head>
+<body>
+
+
+<div class="stage">
+  <section class="side" aria-label="Sobre la demo">
+    <div class="brand"><svg class="logo" width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#lt-icon"/></svg><span>Last Ticket</span></div>
+    <h1>Hoy hay teatro. Probá la app.</h1>
+    <p>Demo interactiva de la app de entradas de teatro de último momento: mapa y cartelera separados en Rush y Lottery, elección de butacas, sorteo con confirmación y e-ticket QR.</p>
+    <ul class="how">
+      <li><b>Rush o Lottery:</b> la cartelera se divide en dos; cada obra sale por una sola modalidad.</li>
+      <li><b>Rush:</b> elegís tus butacas entre las naranjas (las disponibles) y pagás con 10 minutos de reserva.</li>
+      <li><b>Lottery:</b> te anotás en los 4 sorteos de la noche. Si salís, ves tu butaca y tenés 15 minutos para confirmar o rechazar.</li>
+      <li><b>Tus datos:</b> nombre, apellido, mail y celular antes de pagar; la entrada sale a tu nombre.</li>
+      <li><b>QR:</b> la entrada llega al instante, a la app y al mail.</li>
+      <li><b>Panel para salas:</b> la sala entra con mail y contraseña, libera butacas, sigue la venta en vivo y valida los QR en la puerta.</li>
+    </ul>
+    <div class="pill-row">
+      <button class="chip" id="replay" type="button">Reiniciar demo</button>
+      <button class="chip" id="pushNow" type="button">Disparar notificación</button>
+    </div>
+    <p style="margin-top:14px;font-size:13px">Datos de ejemplo. Las obras y salas son ficticias; los precios siguen la espiga del TIF (lista $45.000, Rush 50% + 12% de cargo).</p>
+  </section>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="notch"></div>
+      <div class="status"><span id="clock">20:14</span><span>5G ▮▮▮</span></div>
+      <div class="bg-glow"></div>
+
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="buti-sad" viewBox="0 0 200 200"><defs><linearGradient id="btas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2D7A"/><stop offset="1" stop-color="#FF7A3D"/></linearGradient><linearGradient id="bsas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A3D"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient></defs>
+<ellipse cx="100" cy="186" rx="70" ry="9" fill="#000" opacity=".22"/>
+<rect x="58" y="168" width="10" height="16" rx="3" fill="#3B2A7A"/><rect x="132" y="168" width="10" height="16" rx="3" fill="#3B2A7A"/>
+<rect x="50" y="58" width="100" height="100" rx="28" fill="url(#btas)"/>
+<rect x="34" y="122" width="26" height="50" rx="12" fill="#E8245F"/><rect x="140" y="122" width="26" height="50" rx="12" fill="#E8245F"/>
+<rect x="52" y="140" width="96" height="34" rx="14" fill="url(#bsas)"/>
+<path d="M66 68 q34 -10 68 0" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M72 92 q8 -6 16 -2" stroke="#0B0A3A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M112 90 q8 -4 16 2" stroke="#0B0A3A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="82" cy="104" r="6" fill="#0B0A3A"/><circle cx="118" cy="104" r="6" fill="#0B0A3A"/><path d="M88 128 q12 -10 24 0" stroke="#0B0A3A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M122 112 q4 8 0 12 q-5 -4 0 -12z" fill="#7FD3FF"/></symbol><symbol id="buti-wait" viewBox="0 0 200 200"><defs><linearGradient id="btaw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2D7A"/><stop offset="1" stop-color="#FF7A3D"/></linearGradient><linearGradient id="bsaw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A3D"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient></defs>
+<ellipse cx="100" cy="186" rx="70" ry="9" fill="#000" opacity=".22"/>
+<rect x="58" y="168" width="10" height="16" rx="3" fill="#3B2A7A"/><rect x="132" y="168" width="10" height="16" rx="3" fill="#3B2A7A"/>
+<rect x="50" y="58" width="100" height="100" rx="28" fill="url(#btaw)"/>
+<rect x="34" y="122" width="26" height="50" rx="12" fill="#E8245F"/><rect x="140" y="122" width="26" height="50" rx="12" fill="#E8245F"/>
+<rect x="52" y="140" width="96" height="34" rx="14" fill="url(#bsaw)"/>
+<path d="M66 68 q34 -10 68 0" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="82" cy="104" r="7" fill="#0B0A3A"/><circle cx="118" cy="104" r="7" fill="#0B0A3A"/><circle cx="84" cy="101" r="2.4" fill="#fff"/><circle cx="120" cy="101" r="2.4" fill="#fff"/><path d="M90 126 h20" stroke="#0B0A3A" stroke-width="5" stroke-linecap="round"/><g transform="translate(150 30)"><rect x="0" y="0" width="44" height="26" rx="6" fill="#fff"/><text x="22" y="18" text-anchor="middle" font-family="DM Mono" font-size="12" fill="#0B0A3A">21:00</text></g></symbol><symbol id="buti-happy" viewBox="0 0 200 200"><defs><linearGradient id="btah" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2D7A"/><stop offset="1" stop-color="#FF7A3D"/></linearGradient><linearGradient id="bsah" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A3D"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient></defs>
+<ellipse cx="100" cy="186" rx="70" ry="9" fill="#000" opacity=".22"/>
+<rect x="58" y="168" width="10" height="16" rx="3" fill="#3B2A7A"/><rect x="132" y="168" width="10" height="16" rx="3" fill="#3B2A7A"/>
+<rect x="50" y="58" width="100" height="100" rx="28" fill="url(#btah)"/>
+<rect x="34" y="122" width="26" height="50" rx="12" fill="#E8245F"/><rect x="140" y="122" width="26" height="50" rx="12" fill="#E8245F"/>
+<rect x="52" y="140" width="96" height="34" rx="14" fill="url(#bsah)"/>
+<path d="M66 68 q34 -10 68 0" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M74 106 q8 -10 16 0" stroke="#0B0A3A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M110 106 q8 -10 16 0" stroke="#0B0A3A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M84 120 q16 18 32 0 z" fill="#0B0A3A"/><path d="M92 126 q8 6 16 0" fill="#FF6B9A"/><circle cx="70" cy="120" r="7" fill="#FF6B9A" opacity=".7"/><circle cx="130" cy="120" r="7" fill="#FF6B9A" opacity=".7"/><g fill="#FFC46B"><path d="M30 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M168 28 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g></symbol></svg>
+      <button class="notif" id="notif" type="button" aria-live="polite">
+        <svg class="ni" viewBox="0 0 120 120" aria-hidden="true"><use href="#lt-icon"/></svg>
+        <div class="nb"><div class="nh"><span>LAST TICKET</span><span>ahora</span></div><div class="nt" id="nT"></div><div class="nm" id="nM"></div></div>
+      </button>
+
+      <main class="app" id="app">
+        <!-- 1 splash -->
+        <section class="view splash on" id="v-splash">
+          <svg class="icon" viewBox="0 0 120 120" aria-hidden="true"><use href="#lt-icon"/></svg>
+          <h2>Last Ticket</h2>
+          <div class="tag">Último momento, el mejor plan.</div>
+          <div class="lines"><i></i><i></i></div>
+        </section>
+
+        <!-- 2 onboarding -->
+        <section class="view" id="v-onb">
+          <div class="scroll">
+            <div class="eyebrow">Paso 1 de 2</div>
+            <h2 class="h">¿Qué obras te gustan?</h2>
+            <p class="sub">Te avisamos solo de lo que te interesa.</p>
+            <div class="genres" id="genres">
+              <button class="genre" aria-pressed="true" type="button">Comedia</button>
+              <button class="genre" aria-pressed="true" type="button">Comedia dramática</button>
+              <button class="genre" aria-pressed="false" type="button">Drama</button>
+              <button class="genre" aria-pressed="false" type="button">Musical</button>
+              <button class="genre" aria-pressed="false" type="button">Teatro independiente</button>
+              <button class="genre" aria-pressed="false" type="button">Clásicos</button>
+            </div>
+            <div class="eyebrow">Paso 2 de 2</div>
+            <h2 class="h" style="font-size:24px">Enterate a tiempo</h2>
+            <p class="sub">Los cupos se liberan entre 8 y 2 horas antes de la función.</p>
+            <div class="toggle"><div><b>Notificaciones de ofertas</b><small>Cupos Rush, sorteos y últimos lugares</small></div><button class="sw" id="sw" role="switch" aria-checked="true" aria-label="Notificaciones de ofertas" type="button"></button></div>
+          </div>
+          <div class="foot"><button class="btn" id="go-home" type="button">Ver qué hay hoy</button><button class="salalink" id="go-sala" type="button">¿Sos una sala? <b>Ingresá al panel</b></button></div>
+        </section>
+
+        <!-- 3 home -->
+        <section class="view" id="v-home">
+          <div class="top"><div class="brand"><svg class="logo" width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><use href="#lt-icon"/></svg><span style="font-size:17px">Last Ticket</span></div><div class="avatar">CF</div></div>
+          <div class="scroll">
+            <div class="hero"><div class="eyebrow">Hola, Camila</div><h2 class="h">Hoy hay <em>teatro</em>.</h2></div>
+            <div class="seg kind" role="group" aria-label="Modalidad"><button type="button" id="k-rush" aria-pressed="true">Rush<small>Elegís butaca y comprás ya</small></button><button type="button" id="k-lot" aria-pressed="false">Lottery<small>Te anotás al sorteo</small></button></div>
+            <div class="loc"><button class="locbtn" id="locbtn" type="button" aria-label="Cambiar ubicación"><span aria-hidden="true">📍</span><span id="locname">Abasto</span><small>· CABA ▾</small></button></div>
+            <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Buscá obras, salas o barrios" aria-label="Buscar obras"></label>
+            <div class="seg" role="group" aria-label="Vista"><button type="button" id="seg-map" aria-pressed="true">Mapa</button><button type="button" id="seg-list" aria-pressed="false">Lista</button></div>
+            <div id="mapview">
+              <div class="map" id="map">
+                <svg viewBox="0 0 340 250" aria-hidden="true">
+                  <path d="M250 0 L340 0 L340 120 C320 90 290 60 250 0Z" fill="#1B3A73" opacity=".8"/>
+                  <text x="300" y="30" fill="#7FA6E6" font-size="9"  text-anchor="middle">Río de la Plata</text>
+                  <path d="M60 0 L150 0 L170 40 L120 70 L80 50Z" fill="#163B3A" opacity=".85"/>
+                  <text x="112" y="34" fill="#6FBFA0" font-size="8"  text-anchor="middle">Bosques de Palermo</text>
+                  <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+                    <path d="M0 40 L340 10M0 80 L340 50M0 120 L340 90M0 160 L340 130M0 200 L340 170M0 240 L340 210"/>
+                    <path d="M30 0 L60 250M90 0 L120 250M150 0 L180 250M210 0 L240 250M270 0 L300 250"/>
+                  </g>
+                  <path d="M0 182 L340 148" stroke="rgba(255,159,28,.55)" stroke-width="4"/>
+                  <text x="300" y="144" fill="#FFB65C" font-size="8"  transform="rotate(-6 300 144)">Av. Corrientes</text>
+                  <path d="M0 110 L340 60" stroke="rgba(255,255,255,.18)" stroke-width="3"/>
+                  <text x="20" y="100" fill="#B7B3E6" font-size="8"  transform="rotate(-8 20 100)">Av. Santa Fe</text>
+                  <g fill="#8E89D6" font-size="10"  font-weight="700">
+                    <text x="18" y="22">BELGRANO</text><text x="72" y="96">PALERMO</text><text x="160" y="118">ABASTO</text><text x="100" y="196">ALMAGRO</text><text x="250" y="190">MICROCENTRO</text>
+                  </g>
+                </svg>
+                <div class="radius" id="radius"></div>
+                <div class="me" id="me" aria-label="Tu ubicación"></div>
+                <div id="pins"></div>
+                <span class="maptag" id="maptag"></span>
+              </div>
+              <div class="section-t" style="margin-top:12px"><b id="neartitle">Rush cerca tuyo</b><small id="nearcount"></small></div>
+              <div class="near" id="near"></div>
+              <div class="empty" id="empty" hidden><b id="emptyt">No hay cupos Rush a menos de 1,5 km.</b><p>Probá con otro barrio o buscá en la cartelera completa.</p><button class="btn" id="tolist" type="button">Ver la lista de esta noche</button></div>
+            </div>
+            <div id="listview" hidden>
+              <div class="tabs" id="tabs"><button class="tab sel" data-f="all" type="button">Todo</button><button class="tab" data-f="Comedia" type="button">Comedia</button><button class="tab" data-f="Drama" type="button">Drama</button><button class="tab" data-f="Musical" type="button">Musical</button><button class="tab" data-f="indep" type="button">Independiente</button><button class="tab" data-f="soon" type="button">Empiezan pronto</button></div>
+              <div class="section-t"><b id="listtitle">Rush de esta noche</b><small>CABA · hoy</small></div>
+              <div id="list"></div>
+              <div class="nores" id="nores" hidden>No hay obras con ese filtro. Probá con otro.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 detalle Rush: elegís butacas -->
+        <section class="view" id="v-det">
+          <div class="top"><button class="back" data-back="v-home" type="button" aria-label="Volver">←</button><span class="timer" id="d-timer"></span></div>
+          <div class="scroll">
+            <div class="cover" id="d-cover"><span class="badge rush" style="position:absolute;top:14px;left:14px;background:rgba(11,10,58,.7)" id="d-badge">Rush</span><h3 id="d-title"></h3></div>
+            <div class="facts">
+              <div class="fact"><small>Sala</small><b id="d-venue"></b></div>
+              <div class="fact"><small>Función</small><b id="d-time"></b></div>
+              <div class="fact"><small>Sector Rush</small><b id="d-sector"></b></div>
+              <div class="fact"><small>Precio Rush</small><b id="d-price"></b></div>
+            </div>
+            <div class="eyebrow">Elegí tus butacas</div>
+            <p class="note" style="margin:4px 0 8px">Tocá las butacas naranjas: son las que la sala liberó para Rush. Hasta 6 por compra.</p>
+            <div class="stagebar" title="Escenario"></div>
+            <div class="seats" id="seats"></div>
+            <div class="legend"><span><i style="background:var(--orange)"></i>Disponible</span><span><i style="background:#fff"></i>Tu elección</span><span><i style="background:rgba(255,255,255,.12)"></i>Ocupada</span></div>
+            <div class="picked"><span id="pickedtxt">Todavía no elegiste butacas</span><b id="pickedn">0 / 6</b></div>
+            <div class="breakdown" id="d-break"></div>
+          </div>
+          <div class="foot"><button class="btn" id="d-cta" type="button" disabled>Elegí tus butacas</button></div>
+        </section>
+
+        <!-- 5 datos del comprador -->
+        <section class="view" id="v-data">
+          <div class="top"><button class="back" id="data-back" type="button" aria-label="Volver">←</button><b>Tus datos</b><span style="width:38px"></span></div>
+          <div class="scroll">
+            <div class="lockbar" id="lock1"><span class="lklbl">Butacas reservadas para vos</span><span class="lk">10:00</span></div>
+            <p class="sub" style="margin-bottom:12px">Las entradas salen a tu nombre. Te mandamos el QR al mail y un aviso al celular.</p>
+            <form id="form" novalidate>
+              <div class="two">
+                <div class="fld"><label for="f-nom">Nombre</label><input id="f-nom" autocomplete="given-name" placeholder="Camila"><span class="err"></span></div>
+                <div class="fld"><label for="f-ape">Apellido</label><input id="f-ape" autocomplete="family-name" placeholder="Fernández"><span class="err"></span></div>
+              </div>
+              <div class="fld"><label for="f-mail">Mail</label><input id="f-mail" type="email" inputmode="email" autocomplete="email" placeholder="camila@mail.com"><span class="err"></span></div>
+              <div class="fld"><label for="f-cel">Celular</label><input id="f-cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 5555 0123"><span class="err"></span></div>
+            </form>
+            <button class="chip" id="autofill" type="button">Usar los datos de mi perfil</button>
+          </div>
+          <div class="foot"><button class="btn" id="data-cta" type="button">Continuar al pago</button></div>
+        </section>
+
+        <!-- 6 checkout -->
+        <section class="view" id="v-pay">
+          <div class="top"><button class="back" data-back="v-data" type="button" aria-label="Volver">←</button><b>Confirmá tu compra</b><span style="width:38px"></span></div>
+          <div class="scroll">
+            <div class="lockbar" id="lock2"><span class="lklbl">Butacas reservadas para vos</span><span class="lk">10:00</span></div>
+            <div class="fact" style="margin-bottom:8px"><small id="p-when"></small><b id="p-title"></b></div>
+            <div class="facts"><div class="fact"><small>Butacas</small><b id="p-seats"></b></div><div class="fact"><small>A nombre de</small><b id="p-who"></b></div></div>
+            <div class="eyebrow">Medio de pago</div>
+            <button class="pay" aria-pressed="true" type="button" style="margin-top:8px"><span class="mp">MP</span><span><b>Mercado Pago</b><br><small style="color:var(--muted)">Dinero en cuenta · guardado</small></span></button>
+            <button class="pay" aria-pressed="false" type="button"><span class="mp" style="background:#7B5CFF">VISA</span><span><b>Tarjeta •••• 4021</b><br><small style="color:var(--muted)">Crédito</small></span></button>
+            <div class="breakdown" id="p-break" style="margin-top:10px"></div>
+            <p class="note">Si la función se suspende, te devolvemos el dinero automáticamente.</p>
+          </div>
+          <div class="foot"><button class="btn" id="pay-btn" type="button">Pagar con Mercado Pago</button></div>
+        </section>
+
+        <!-- 7 lottery: anotarse -->
+        <section class="view" id="v-lot">
+          <div class="top"><button class="back" data-back="v-home" type="button" aria-label="Volver">←</button><b>Lottery de esta noche</b><span style="width:38px"></span></div>
+          <div class="scroll">
+            <p class="sub" style="margin-top:4px">Anotarte es gratis. Si salís sorteada, te mostramos tu butaca y tenés <b style="color:#fff">15 minutos</b> para confirmar, completar tus datos y pagar.</p>
+            <div class="section-t" style="margin-top:4px"><b>Participás en estos sorteos</b><small id="l-count"></small></div>
+            <div id="l-list"></div>
+            <div class="toggle" style="margin:12px 0"><div><b>Entradas por sorteo</b><small>Butacas juntas · hasta 4</small></div><div class="qty"><button id="l-minus" type="button" aria-label="Una entrada menos">−</button><b id="l-qty" aria-live="polite">2</b><button id="l-plus" type="button" aria-label="Una entrada más">+</button></div></div>
+            <button class="consent" id="consent" role="checkbox" aria-checked="false" type="button"><span class="ck">✓</span><span>Si salgo sorteada, acepto que se usen mis datos para emitir la entrada (Ley 25.326).</span></button>
+          </div>
+          <div class="foot"><button class="btn" id="l-cta" type="button" disabled>Participar</button></div>
+        </section>
+
+        <!-- 8 lottery: esperando el sorteo -->
+        <section class="view" id="v-lotw">
+          <div class="top"><button class="back" data-back="v-home" type="button" aria-label="Volver">←</button><b>Mis sorteos</b><span style="width:38px"></span></div>
+          <div class="scroll">
+            <div class="buti-say"><svg class="buti buti-bob" width="74" height="74" viewBox="0 0 200 200" aria-hidden="true"><use href="#buti-wait"/></svg><div class="bub"><small>Buti</small>Te guardo el lugar mientras sorteamos. Si salís, te aviso.</div></div><div class="eyebrow" style="margin-top:6px">Estás anotada</div>
+            <h2 class="h" id="w-h">Sorteando…</h2>
+            <p class="sub" id="w-sub">Sorteamos 4 horas antes de cada función. Te avisamos por notificación.</p>
+            <div id="w-list"></div>
+          </div>
+          <div class="foot"><button class="btn" id="w-open" type="button" hidden>Ver mi entrada sorteada</button><button class="btn ghost" data-back="v-home" type="button">Volver a la cartelera</button></div>
+        </section>
+
+        <!-- 9 ticket -->
+        <section class="view" id="v-tix">
+          <div class="top"><button class="back" data-back="v-home" type="button" aria-label="Volver">←</button><b>Tu entrada</b><span style="width:38px"></span></div>
+          <div class="scroll">
+            <div class="success">✓ Pago aprobado. Tu QR ya está listo.</div><div class="buti-say"><svg class="buti buti-bob" width="64" height="64" viewBox="0 0 200 200" aria-hidden="true"><use href="#buti-happy"/></svg><div class="bub"><small>Buti</small>¡Esta noche no me quedo vacía! Te espero en la sala.</div></div>
+            <div class="ticket">
+              <div class="tt" id="t-title"></div>
+              <small id="t-meta"></small>
+              <div class="perf"></div>
+              <canvas class="qr" id="qr" width="170" height="170" aria-label="Código QR de ejemplo"></canvas>
+              <div style="text-align:center"><small id="t-to">Mostralo en la puerta · también está en tu mail y en la billetera</small></div>
+            </div>
+            <div class="toggle" style="margin-top:12px"><div><b>Recordatorio 1 h antes</b><small>Te avisamos cómo llegar a la sala</small></div><span class="badge lot">Activo</span></div>
+          </div>
+          <div class="foot"><button class="btn" id="invite" type="button">Invitá a alguien</button></div>
+        </section>
+      
+        <!-- panel de salas: login -->
+        <section class="view" id="v-slogin">
+          <div class="top"><button class="back" data-back="v-onb" type="button" aria-label="Volver">←</button><b>Panel para salas</b><span style="width:38px"></span></div>
+          <div class="scroll">
+            <span class="sbadge">Acceso salas</span>
+            <h2 class="h" style="margin-top:12px">Ingresá a tu panel</h2>
+            <p class="sub">Liberá butacas de último momento y seguí la venta en vivo.</p>
+            <div class="formerr" id="s-err" hidden></div>
+            <form id="sform" novalidate>
+              <div class="fld"><label for="s-mail">Mail</label><input id="s-mail" type="email" inputmode="email" autocomplete="username" placeholder="boleteria@tusala.com"><span class="err"></span></div>
+              <div class="fld"><label for="s-pass">Contraseña</label><div class="pw"><input id="s-pass" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button type="button" id="s-eye" aria-label="Mostrar contraseña">Mostrar</button></div><span class="err"></span></div>
+            </form>
+            <button class="chip" id="s-forgot" type="button">¿Olvidaste tu contraseña?</button>
+            <div class="hint" style="margin-top:14px">Demo: <b>sala@lastticket.com</b> · contraseña <b>teatro123</b><br><button class="chip" id="s-fill" type="button" style="margin-top:8px">Completar datos de prueba</button></div>
+          </div>
+          <div class="foot"><button class="btn" id="s-login" type="button">Ingresar</button></div>
+        </section>
+
+        <!-- panel de salas: publicar cupo -->
+        <section class="view" id="v-sala">
+          <div class="top"><div class="brand"><svg class="logo" width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><use href="#lt-icon"/></svg><span style="font-size:17px">Panel</span></div><button class="chip" id="s-out" type="button">Salir</button></div>
+          <div class="scroll">
+            <div class="eyebrow">Teatro Corrientes</div>
+            <h2 class="h">Función de hoy</h2>
+            <div class="pcard"><h3>Comedia en Corrientes</h3><div class="v">Hoy · 21 h · Sala 1 · 320 butacas</div><div class="occ"><i style="width:58%"></i></div><div class="v">Vendidas por boletería: 186 (58%)</div></div>
+            <div class="pcard">
+              <h3 style="margin-bottom:6px">Liberar butacas</h3>
+              <div class="prow"><span>Cantidad</span><div class="stepper"><button type="button" id="q-min" aria-label="Menos butacas">−</button><output id="q-n">12</output><button type="button" id="q-plus" aria-label="Más butacas">+</button></div></div>
+              <div class="prow"><span>Sector</span><div class="mini-seg" id="g-sec"><button type="button" aria-pressed="true" data-v="Platea media">Platea</button><button type="button" aria-pressed="false" data-v="Pullman">Pullman</button></div></div>
+              <div class="prow"><span>Modalidad</span><div class="mini-seg" id="g-kind"><button type="button" aria-pressed="true" data-v="rush">Rush</button><button type="button" aria-pressed="false" data-v="lot">Lottery</button></div></div>
+              <div class="prow"><span>Descuento</span><div class="mini-seg" id="g-disc"><button type="button" aria-pressed="false" data-v="30">−30%</button><button type="button" aria-pressed="true" data-v="50">−50%</button><button type="button" aria-pressed="false" data-v="60" disabled>−60%</button></div></div>
+              <div class="prow"><span>Disponible hasta</span><div class="mini-seg" id="g-until"><button type="button" aria-pressed="false" data-v="18:00">18 h</button><button type="button" aria-pressed="true" data-v="19:00">19 h</button><button type="button" aria-pressed="false" data-v="20:00">20 h</button></div></div>
+            </div>
+            <div class="pcard sum" id="s-sum"></div>
+            <p class="sub" style="font-size:13px">El precio de lista no cambia: el descuento vale solo para estas butacas.</p>
+          </div>
+          <div class="foot"><button class="btn" id="s-pub" type="button">Publicar cupo</button></div>
+        </section>
+
+        <!-- panel de salas: venta en vivo -->
+        <section class="view" id="v-slive">
+          <div class="top"><button class="back" data-back="v-sala" type="button" aria-label="Volver">←</button><b>Venta en vivo</b><span class="live">En vivo</span></div>
+          <div class="scroll">
+            <div class="pcard"><h3 id="l-title">Cupo publicado</h3><div class="v" id="l-meta"></div></div>
+            <div class="kpi2"><div><b id="l-sold">0</b><small>vendidas</small></div><div><b id="l-left">12</b><small>quedan</small></div><div class="ok"><b id="l-cash">$0</b><small>para la sala</small></div></div>
+            <div class="pcard"><div class="v" style="margin-bottom:8px">Avisos enviados a <b style="color:#fff">1.240</b> usuarios con tus géneros y zona</div><div class="feed" id="l-feed"></div></div>
+          </div>
+          <div class="foot"><button class="btn" id="s-scan" type="button">Validar QR en la puerta</button><button class="btn ghost" id="s-close" type="button">Cerrar cupo</button></div>
+        </section>
+
+        <!-- panel de salas: validar QR -->
+        <section class="view" id="v-sscan">
+          <div class="top"><button class="back" data-back="v-slive" type="button" aria-label="Volver">←</button><b>Validar entrada</b><span style="width:38px"></span></div>
+          <div class="scroll">
+            <div class="scan" aria-hidden="true"><svg width="40%" viewBox="0 0 120 120"><use href="#lt-icon"/></svg></div>
+            <div id="sc-res" class="scanres" hidden><b>Entrada válida</b><div class="v" style="margin-top:4px" id="sc-who"></div></div>
+            <p class="sub" id="sc-hint">Apuntá la cámara al QR del espectador.</p>
+          </div>
+          <div class="foot"><button class="btn" id="sc-go" type="button">Escanear siguiente</button></div>
+        </section>
+</main>
+
+      <div class="sheet" id="sheet" hidden>
+        <div class="panel">
+          <h4>Invitá a alguien</h4>
+          <p class="sub">Compartí el link de la función. Si se registra, los dos suman crédito para la próxima.</p>
+          <div class="toggle" style="margin-bottom:12px"><div><b id="inv-link">lastticket.app/f/esta-noche</b><small>Link de ejemplo</small></div><button class="chip" id="copy" type="button">Copiar</button></div>
+          <button class="btn ghost" id="close-sheet" type="button">Listo</button>
+        </div>
+      </div>
+      <div class="modal" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="win-h">
+        <div class="box" id="win-box">
+          <svg class="buti buti-bob" width="86" height="86" viewBox="0 0 200 200" aria-hidden="true"><use href="#buti-happy"/></svg>
+          <div class="eyebrow">Lottery</div>
+          <h4 id="win-h">¡Saliste sorteada! 🎟️</h4>
+          <div class="mt" id="win-t"></div>
+          <div class="mv" id="win-v"></div>
+          <div class="seatbox"><small>Tu butaca</small><b id="win-seat"></b><small id="win-price"></small></div>
+          <div class="clock" id="win-clock">15:00</div>
+          <div class="clocklbl" id="win-lbl">para confirmar o rechazar. Si no respondés, la entrada pasa a la siguiente persona.</div>
+          <div class="btns" id="win-btns"><button class="btn" id="win-ok" type="button">Confirmar y completar datos</button><button class="btn rej" id="win-no" type="button">Rechazar entrada</button></div>
+          <div class="btns" id="win-btns2" hidden><button class="btn ghost" id="win-close" type="button">Volver a mis sorteos</button></div>
+        </div>
+      </div>
+      <div class="demo-tag">DEMO · datos de ejemplo</div>
+    </div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF2D7A"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient>
+    <linearGradient id="bgi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A27A8"/><stop offset="1" stop-color="#0E0C52"/></linearGradient>
+    <symbol id="lt-icon" viewBox="0 0 120 120"><image href="logo.webp" x="0" y="0" width="120" height="120"/></symbol>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var fmt=function(n){return "$"+Math.round(n).toLocaleString("es-AR")};
+  var now=new Date();
+  function at(minsFromNow){var d=new Date(now.getTime()+minsFromNow*60000);d.setSeconds(0,0);return d}
+  var ROWS="ABCDEFGHI";
+  // Obras Rush y obras Lottery: cada obra sale por una sola modalidad.
+  var shows=[
+    {id:"a",kind:"rush",x:215,y:170,t:"Departamento compartido",g:"Comedia",indep:false,venue:"Teatro Arlequín · Corrientes",start:at(68),list:45000,disc:.5,sector:"Platea · filas D a F",c:["#FF2D7A","#FF9F1C"],zone:[3,4,5]},
+    {id:"b",kind:"rush",x:128,y:128,t:"Los vecinos de arriba",g:"Comedia dramática",indep:false,venue:"Sala El Andén · Abasto",start:at(140),list:38000,disc:.3,sector:"Pullman · filas G e H",c:["#7B5CFF","#FF2D7A"],zone:[6,7]},
+    {id:"e",kind:"rush",x:262,y:146,t:"Bajo la misma luz",g:"Musical",indep:false,venue:"Teatro Nuevo Sur · Corrientes",start:at(175),list:52000,disc:.4,sector:"Platea · filas B y C",c:["#5B1A8C","#FF9F1C"],zone:[1,2]},
+    {id:"d",kind:"rush",x:130,y:188,t:"Hora de cierre",g:"Drama",indep:true,venue:"La Grieta · Almagro",start:at(290),list:22000,disc:.5,sector:"General · filas C a E",c:["#211E66","#FF2D7A"],zone:[2,3,4]},
+    {id:"c",kind:"lot",x:100,y:75,t:"Cumbre de sobremesa",g:"Comedia",indep:false,venue:"Teatro Faro · Palermo",start:at(300),list:42000,disc:.6,sector:"Platea",c:["#FF9F1C","#5B1A8C"],zone:[4,5]},
+    {id:"f",kind:"lot",x:190,y:132,t:"El último ensayo",g:"Comedia",indep:false,venue:"Teatro del Abasto",start:at(330),list:40000,disc:.6,sector:"Platea",c:["#FF2D7A","#211E66"],zone:[3,4]},
+    {id:"g",kind:"lot",x:58,y:46,t:"Cartas a Mendoza",g:"Drama",indep:true,venue:"Espacio Nido · Belgrano",start:at(360),list:20000,disc:.6,sector:"General",c:["#2A27A8","#FF9F1C"],zone:[2,3]},
+    {id:"h",kind:"lot",x:236,y:178,t:"Noche de gala",g:"Musical",indep:false,venue:"Gran Teatro Lavalle · Corrientes",start:at(390),list:55000,disc:.6,sector:"Pullman",c:["#5B1A8C","#FF2D7A"],zone:[6,7]}
+  ];
+  function byId(id){return shows.filter(function(s){return s.id===id})[0]}
+  function drawTime(s){return new Date(s.start.getTime()-4*3.6e6)}
+  var cur=shows[0],picked=[],flow="rush",buyer=null;
+  var kind="rush",filt="all",view="map";
+  var lockEnd=0,lotDeadline=0;
+  var lotSel=[],lotFocus=null,lotQty=2,entries=[],winner=null;
+
+  function unit(s){return s.list*(1-s.disc)}
+  function priceOf(s){return unit(s)*1.12}
+  function hhmm(d){return d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false})}
+  function left(d){var ms=d-Date.now();if(ms<0)ms=0;var h=Math.floor(ms/3.6e6),m=Math.floor(ms%3.6e6/6e4),s=Math.floor(ms%6e4/1e3);return (h?h+" h ":"")+String(m).padStart(2,"0")+" min "+String(s).padStart(2,"0")+" s"}
+  function mmss(ms){ms=Math.max(0,ms);return String(Math.floor(ms/6e4)).padStart(2,"0")+":"+String(Math.floor(ms%6e4/1e3)).padStart(2,"0")}
+  function plural(n,a,b){return n===1?"1 "+a:n+" "+b}
+  function seatText(arr){
+    if(!arr.length)return "";
+    var rows={};arr.forEach(function(x){(rows[x[0]]=rows[x[0]]||[]).push(+x.slice(1))});
+    return Object.keys(rows).sort().map(function(r){var n=rows[r].sort(function(a,b){return a-b});return "Fila "+r+" · "+(n.length===1?"butaca ":"butacas ")+(n.length===1?n[0]:n.slice(0,-1).join(", ")+" y "+n[n.length-1])}).join(" / ");
+  }
+  function breakdown(s,q){
+    var b=unit(s);
+    return '<div><span>Precio de lista</span><span class="was">'+fmt(s.list*q)+'</span></div><div><span>'+(s.kind==="rush"?"Rush":"Lottery")+' −'+Math.round(s.disc*100)+'% × '+q+'</span><span>'+fmt(b*q)+'</span></div><div><span>Cargo por servicio 12%</span><span>'+fmt(b*.12*q)+'</span></div><div class="tot"><span>Total</span><span>'+fmt(b*1.12*q)+'</span></div>';
+  }
+
+  function show(id){$$(".view").forEach(function(v){v.classList.toggle("on",v.id===id)});var v=document.getElementById(id);var sc=v&&v.querySelector(".scroll");if(sc)sc.scrollTop=0}
+  $$("[data-back]").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-back"))})});
+
+  // ---------- HOME: Rush / Lottery por separado ----------
+  function setKind(k){
+    kind=k;selId=null;
+    $("#k-rush").setAttribute("aria-pressed",String(k==="rush"));$("#k-lot").setAttribute("aria-pressed",String(k==="lot"));
+    $("#listtitle").textContent=k==="rush"?"Rush de esta noche":"Sorteos de esta noche";
+    $("#neartitle").textContent=k==="rush"?"Rush cerca tuyo":"Lottery cerca tuyo";
+    renderList();renderMap();
+  }
+  $("#k-rush").addEventListener("click",function(){setKind("rush")});
+  $("#k-lot").addEventListener("click",function(){setKind("lot")});
+
+  function matches(s){
+    if(s.kind!==kind)return false;
+    var q=($("#q").value||"").trim().toLowerCase();
+    if(q&&(s.t+" "+s.venue+" "+s.g).toLowerCase().indexOf(q)<0)return false;
+    if(filt==="all")return true;
+    if(filt==="indep")return s.indep;
+    if(filt==="soon")return s.start-Date.now()<3*3.6e6;
+    return s.g.indexOf(filt)===0;
+  }
+  function renderList(){
+    var html="";
+    shows.filter(matches).forEach(function(s){
+      var top=s.kind==="rush"?'<span class="badge rush">Rush −'+Math.round(s.disc*100)+'%</span>':'<span class="badge lot">Lottery −'+Math.round(s.disc*100)+'%</span>';
+      var tm=s.kind==="rush"?'<span class="timer" data-start="'+s.start.getTime()+'" data-pre="Empieza en "></span>':'<span class="timer" data-start="'+drawTime(s).getTime()+'" data-pre="Sorteo en "></span>';
+      html+='<button class="card" data-id="'+s.id+'" type="button"><div class="poster" style="background:linear-gradient(150deg,'+s.c[0]+','+s.c[1]+')">'+s.g+'</div><div class="meta"><div class="row">'+top+(s.indep?'<span class="badge" style="background:rgba(255,255,255,.08);color:#fff">Indep.</span>':'')+'</div><div class="t">'+s.t+'</div><div class="v">'+s.venue+' · '+hhmm(s.start)+' h</div><div class="row"><span class="price">'+fmt(priceOf(s))+'</span><span class="was">'+fmt(s.list*1.12)+'</span></div><div class="row">'+tm+'</div></div></button>';
+    });
+    $("#list").innerHTML=html;$("#nores").hidden=!!html;
+    $$("#list .card").forEach(function(c){c.addEventListener("click",function(){openAny(c.getAttribute("data-id"))})});
+    tick();
+  }
+  $$("#tabs .tab").forEach(function(t){t.addEventListener("click",function(){$$("#tabs .tab").forEach(function(x){x.classList.remove("sel")});t.classList.add("sel");filt=t.getAttribute("data-f");renderList()})});
+  function openAny(id){var s=byId(id);if(!s)return;if(s.kind!==kind)setKind(s.kind);if(s.kind==="rush")openShow(id);else openLottery(id)}
+
+  // ---------- RUSH: elegir butacas ----------
+  function seatState(s,r,c){
+    if(s.zone.indexOf(r)<0||c<1||c>8)return "occ";
+    return ((r*7+c*3+s.id.charCodeAt(0))%4===0)?"occ":"av";
+  }
+  function openShow(id){
+    cur=byId(id)||shows[0];picked=[];flow="rush";lockEnd=0;
+    $("#d-title").textContent=cur.t;
+    $("#d-cover").style.background="linear-gradient(150deg,"+cur.c[0]+","+cur.c[1]+")";
+    $("#d-badge").textContent="Rush −"+Math.round(cur.disc*100)+"%";
+    $("#d-venue").textContent=cur.venue.split(" · ")[0];
+    $("#d-time").textContent="Hoy "+hhmm(cur.start)+" h";
+    $("#d-sector").textContent=cur.sector;
+    $("#d-price").textContent=fmt(priceOf(cur))+" c/u";
+    var h="";
+    for(var r=0;r<9;r++){
+      h+='<span class="rl">'+ROWS[r]+'</span>';
+      for(var c=0;c<10;c++){
+        if(c===5)h+='<span></span>';
+        var st=seatState(cur,r,c),nm=ROWS[r]+(c+1);
+        h+='<button class="st'+(st==="av"?" av":"")+'" data-seat="'+nm+'" type="button" '+(st==="av"?'aria-label="Butaca '+nm+', disponible" aria-pressed="false"':'disabled aria-label="Butaca '+nm+', ocupada"')+'>'+(st==="av"?c+1:"")+'</button>';
+      }
+      h+='<span class="rl">'+ROWS[r]+'</span>';
+    }
+    $("#seats").innerHTML=h;
+    $$("#seats .st.av").forEach(function(b){b.addEventListener("click",function(){toggleSeat(b.getAttribute("data-seat"))})});
+    renderPicked();show("v-det");tick();
+  }
+  function toggleSeat(nm){
+    var i=picked.indexOf(nm);
+    if(i>-1)picked.splice(i,1);
+    else{if(picked.length>=6){flash("Máximo 6 butacas por compra");return}picked.push(nm)}
+    renderPicked();
+  }
+  function renderPicked(){
+    $$("#seats .st.av").forEach(function(b){var on=picked.indexOf(b.getAttribute("data-seat"))>-1;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",String(on))});
+    var n=picked.length;
+    $("#pickedtxt").textContent=n?seatText(picked):"Todavía no elegiste butacas";
+    $("#pickedn").textContent=n+" / 6";
+    $("#d-break").innerHTML=n?breakdown(cur,n):"";
+    var b=$("#d-cta");b.disabled=!n;b.textContent=n?"Continuar con "+plural(n,"butaca","butacas")+" · "+fmt(priceOf(cur)*n):"Elegí tus butacas";
+  }
+  function flash(t){var e=$("#pickedtxt"),o=e.textContent;e.textContent=t;e.style.color="#FF9DBF";setTimeout(function(){e.style.color="";renderPicked()},1400)}
+  $("#d-cta").addEventListener("click",function(){
+    if(!picked.length)return;
+    flow="rush";lockEnd=Date.now()+10*60000;goData();
+  });
+
+  // ---------- DATOS DEL COMPRADOR ----------
+  function setLockbars(){
+    $$("#lock1,#lock2").forEach(function(l){l.classList.toggle("lot",flow==="lot");l.querySelector(".lklbl").textContent=flow==="lot"?"Lottery · tiempo para confirmar":"Butacas reservadas para vos"});
+    tick();
+  }
+  function goData(){setLockbars();clearErrs();show("v-data")}
+  $("#data-back").addEventListener("click",function(){if(flow==="rush"){lockEnd=0;show("v-det")}else{show("v-lotw");renderWait()}});
+  var F={nom:$("#f-nom"),ape:$("#f-ape"),mail:$("#f-mail"),cel:$("#f-cel")};
+  function setErr(el,msg){el.setAttribute("aria-invalid",msg?"true":"false");el.parentNode.querySelector(".err").textContent=msg||""}
+  function clearErrs(){Object.keys(F).forEach(function(k){setErr(F[k],"")})}
+  function validate(){
+    var ok=true,v={nom:F.nom.value.trim(),ape:F.ape.value.trim(),mail:F.mail.value.trim(),cel:F.cel.value.trim()};
+    setErr(F.nom,v.nom.length<2?"Escribí tu nombre":"");if(v.nom.length<2)ok=false;
+    setErr(F.ape,v.ape.length<2?"Escribí tu apellido":"");if(v.ape.length<2)ok=false;
+    var mOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.mail);setErr(F.mail,mOk?"":"Revisá el mail (ej.: nombre@mail.com)");if(!mOk)ok=false;
+    var d=v.cel.replace(/\D/g,"");setErr(F.cel,d.length<8?"Escribí un celular con código de área":"");if(d.length<8)ok=false;
+    return ok?v:null;
+  }
+  Object.keys(F).forEach(function(k){F[k].addEventListener("input",function(){if(F[k].getAttribute("aria-invalid")==="true")setErr(F[k],"")})});
+  function autofill(){F.nom.value="Camila";F.ape.value="Fernández";F.mail.value="camila.fernandez@mail.com";F.cel.value="11 5555 0123";clearErrs()}
+  $("#autofill").addEventListener("click",autofill);
+  $("#form").addEventListener("submit",function(e){e.preventDefault();$("#data-cta").click()});
+  $("#data-cta").addEventListener("click",function(){
+    var v=validate();if(!v){var bad=document.querySelector('#form [aria-invalid="true"]');if(bad)bad.focus();return}
+    buyer=v;goPay();
+  });
+
+  // ---------- PAGO ----------
+  function goPay(){
+    var n=picked.length;
+    $("#p-title").textContent=cur.t;
+    $("#p-when").textContent=(flow==="lot"?"Lottery · ":"Rush · ")+"Hoy "+hhmm(cur.start)+" h · "+cur.venue.split(" · ")[0];
+    $("#p-seats").textContent=seatText(picked);
+    $("#p-who").textContent=buyer.nom+" "+buyer.ape;
+    $("#p-break").innerHTML=breakdown(cur,n);
+    $("#pay-btn").textContent="Pagar "+fmt(priceOf(cur)*n)+" con Mercado Pago";
+    setLockbars();show("v-pay");
+  }
+  $$(".pay").forEach(function(p){p.addEventListener("click",function(){$$(".pay").forEach(function(x){x.setAttribute("aria-pressed","false")});p.setAttribute("aria-pressed","true");var mp=p.querySelector(".mp").textContent==="MP";$("#pay-btn").textContent="Pagar "+fmt(priceOf(cur)*picked.length)+(mp?" con Mercado Pago":" con tarjeta")})});
+  $("#pay-btn").addEventListener("click",function(){
+    var b=this,t=b.textContent;b.textContent="Procesando…";b.disabled=true;
+    setTimeout(function(){b.textContent=t;b.disabled=false;issueTicket()},1100);
+  });
+  function issueTicket(){
+    lockEnd=0;
+    if(flow==="lot"&&winner){winner.done=true;lotDeadline=0;setEntry(winner.s.id,"ok")}
+    $("#t-title").textContent=cur.t;
+    $("#t-meta").textContent="Hoy "+hhmm(cur.start)+" h · "+cur.venue+" · "+cur.sector.split(" · ")[0]+" · "+seatText(picked);
+    $("#t-to").textContent=buyer?"A nombre de "+buyer.nom+" "+buyer.ape+" · también en "+buyer.mail:"Mostralo en la puerta · también está en tu mail";
+    drawQR(cur.id+Date.now());show("v-tix");
+    timers.push(setTimeout(function(){notify("Tu entrada está lista","Mostrá el QR en la puerta de "+cur.venue.split(" · ")[0]+". Te recordamos 1 h antes.")},1500));
+  }
+
+  // ---------- LOTTERY ----------
+  var lotShows=function(){return shows.filter(function(s){return s.kind==="lot"})};
+  function openLottery(focus){
+    lotFocus=focus||null;
+    if(!lotSel.length)lotSel=lotShows().map(function(s){return s.id});
+    if(focus&&lotSel.indexOf(focus)<0)lotSel.push(focus);
+    renderLot();show("v-lot");
+    if(focus){var r=document.querySelector('#l-list [data-id="'+focus+'"]');if(r)setTimeout(function(){var sc=$("#v-lot .scroll"),y=r.offsetTop-sc.offsetTop-sc.clientHeight+r.offsetHeight+16;if(y>0)sc.scrollTop=y},60)}
+  }
+  function renderLot(){
+    var h="";
+    lotShows().forEach(function(s){
+      var on=lotSel.indexOf(s.id)>-1;
+      h+='<button class="lrow'+(s.id===lotFocus?' hl':'')+'" role="checkbox" aria-checked="'+on+'" data-id="'+s.id+'" type="button"><span class="ck">✓</span><div class="poster" style="background:linear-gradient(150deg,'+s.c[0]+','+s.c[1]+')">'+s.g+'</div><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span class="t">'+s.t+'</span><span class="v">'+s.venue.split(" · ")[0]+' · función '+hhmm(s.start)+' h</span><span class="v">Sorteo '+hhmm(drawTime(s))+' h · <b style="color:#fff">'+fmt(priceOf(s))+'</b> c/u</span></div></button>';
+    });
+    $("#l-list").innerHTML=h;
+    $$("#l-list .lrow").forEach(function(r){r.addEventListener("click",function(){var id=r.getAttribute("data-id"),i=lotSel.indexOf(id);if(i>-1)lotSel.splice(i,1);else lotSel.push(id);renderLot()})});
+    $("#l-qty").textContent=lotQty;$("#l-minus").disabled=lotQty<=1;$("#l-plus").disabled=lotQty>=4;
+    var n=lotSel.length;$("#l-count").textContent=n+" de "+lotShows().length;
+    var c=$("#consent").getAttribute("aria-checked")==="true";
+    var b=$("#l-cta");b.disabled=!n||!c;
+    b.textContent=!n?"Elegí al menos un sorteo":(!c?"Aceptá para participar":(n===1?"Participar en 1 sorteo":"Participar en los "+n+" sorteos"));
+  }
+  $("#l-minus").addEventListener("click",function(){lotQty=Math.max(1,lotQty-1);renderLot()});
+  $("#l-plus").addEventListener("click",function(){lotQty=Math.min(4,lotQty+1);renderLot()});
+  $("#consent").addEventListener("click",function(){this.setAttribute("aria-checked",String(this.getAttribute("aria-checked")!=="true"));renderLot()});
+  $("#l-cta").addEventListener("click",startDraw);
+
+  function setEntry(id,st){entries.forEach(function(e){if(e.id===id)e.st=st});renderWait()}
+  function startDraw(){
+    entries=lotShows().filter(function(s){return lotSel.indexOf(s.id)>-1}).map(function(s){return {id:s.id,st:"wait"}});
+    winner=null;lotDeadline=0;$("#win").hidden=true;
+    renderWait();show("v-lotw");
+    var wid=(lotFocus&&lotSel.indexOf(lotFocus)>-1)?lotFocus:entries[0].id;
+    timers.push(setTimeout(function(){
+      entries.forEach(function(e){e.st=e.id===wid?"win":"no"});
+      var s=byId(wid),row=s.zone[Math.floor(s.zone.length/2)],seats=[];
+      for(var c=3;c<3+lotQty;c++)seats.push(ROWS[row]+(c+1));
+      winner={s:s,seats:seats,done:false};lotDeadline=Date.now()+15*60000;
+      renderWait();
+      notify("¡Saliste sorteada! 🎟️",s.t+" hoy "+hhmm(s.start)+" h. Tenés 15 min para confirmar.");
+      timers.push(setTimeout(openWin,900));
+    },4200));
+  }
+  function renderWait(){
+    var h="",hasWin=false,pend=winner&&!winner.done&&lotDeadline&&entries.some(function(e){return e.st==="win"});
+    entries.forEach(function(e){
+      var s=byId(e.id),lbl={wait:'<span class="spin"></span>Sorteo en curso',no:"No saliste esta vez",win:"¡Saliste! Confirmá en <span class='wclock'>"+mmss(lotDeadline-Date.now())+"</span>",rej:"Rechazaste · pasó al siguiente",ok:"Comprada ✓",exp:"Se venció el tiempo"}[e.st];
+      if(e.st==="win")hasWin=true;
+      h+='<div class="lrow wrow'+(e.st==="win"?' hl':'')+'"><div class="poster" style="background:linear-gradient(150deg,'+s.c[0]+','+s.c[1]+')">'+s.g+'</div><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="t">'+s.t+'</span><span class="v">'+s.venue.split(" · ")[0]+' · '+hhmm(s.start)+' h · '+plural(lotQty,"entrada","entradas")+'</span><span class="stt '+e.st+'">'+lbl+'</span></div></div>';
+    });
+    $("#w-list").innerHTML=h;
+    var waiting=entries.some(function(e){return e.st==="wait"});
+    var st=entries.map(function(e){return e.st});
+    $("#w-h").textContent=waiting?"Sorteando…":(st.indexOf("ok")>-1?"¡Entrada comprada!":(hasWin?"¡Saliste sorteada!":(st.indexOf("rej")>-1?"Rechazaste la entrada":(st.indexOf("exp")>-1?"Se venció el tiempo":"Esta vez no salió"))));
+    $("#w-sub").textContent=waiting?(entries.length===1?"Participás en 1 sorteo":"Participás en estos "+entries.length+" sorteos")+". Sorteamos 4 horas antes de cada función y te avisamos por notificación.":(hasWin?"Tenés 15 minutos para confirmar o rechazar tu entrada.":(st.indexOf("rej")>-1||st.indexOf("exp")>-1?"La entrada pasó a la siguiente persona. Podés anotarte en otros sorteos o mirar el Rush.":(st.indexOf("ok")>-1?"Tu QR está en Mis entradas.":"Podés anotarte en otros sorteos o mirar el Rush de esta noche.")));
+    $("#w-open").hidden=!pend;
+  }
+  $("#w-open").addEventListener("click",openWin);
+  function openWin(){
+    if(!winner||winner.done)return;
+    var s=winner.s;
+    $("#win-h").textContent="¡Saliste sorteada! 🎟️";
+    $("#win-t").textContent=s.t;
+    $("#win-v").textContent=s.venue.split(" · ")[0]+" · Hoy "+hhmm(s.start)+" h";
+    $("#win-seat").textContent=s.sector+" · "+seatText(winner.seats).replace(/^Fila /,"Fila ");
+    $("#win-price").textContent=plural(winner.seats.length,"entrada","entradas")+" · "+fmt(priceOf(s)*winner.seats.length)+" en total";
+    $("#win-btns").hidden=false;$("#win-btns2").hidden=true;$("#win-clock").hidden=false;
+    $("#win-lbl").textContent="para confirmar o rechazar. Si no respondés, la entrada pasa a la siguiente persona.";
+    $("#win").hidden=false;tick();
+  }
+  $("#win-ok").addEventListener("click",function(){
+    $("#win").hidden=true;
+    flow="lot";cur=winner.s;picked=winner.seats.slice();goData();
+  });
+  $("#win-no").addEventListener("click",function(){
+    $("#win").hidden=true;winner.done=true;lotDeadline=0;setEntry(winner.s.id,"rej");show("v-lotw");
+  });
+  $("#win-close").addEventListener("click",function(){$("#win").hidden=true;show("v-lotw")});
+  function expireLottery(){
+    winner.done=true;lotDeadline=0;setEntry(winner.s.id,"exp");
+    $("#win-h").textContent="Se venció el tiempo";
+    $("#win-clock").hidden=true;$("#win-lbl").textContent="Pasaron los 15 minutos y la entrada pasó a la siguiente persona.";
+    $("#win-btns").hidden=true;$("#win-btns2").hidden=false;$("#win").hidden=false;
+  }
+
+  // QR de ejemplo
+  function drawQR(seed){
+    var c=$("#qr"),x=c.getContext("2d"),n=25,s=c.width/n,h=0;
+    for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+    x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#0B0A3A";
+    function rnd(){h^=h<<13;h>>>=0;h^=h>>17;h^=h<<5;h>>>=0;return h/4294967296}
+    for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(rnd()>.52)x.fillRect(k*s,r*s,s,s);
+    [[0,0],[n-7,0],[0,n-7]].forEach(function(p){x.fillStyle="#0B0A3A";x.fillRect(p[0]*s,p[1]*s,7*s,7*s);x.fillStyle="#fff";x.fillRect((p[0]+1)*s,(p[1]+1)*s,5*s,5*s);x.fillStyle="#FF2D7A";x.fillRect((p[0]+2)*s,(p[1]+2)*s,3*s,3*s)});
+  }
+
+  // invitar
+  $("#invite").addEventListener("click",function(){$("#sheet").hidden=false});
+  $("#close-sheet").addEventListener("click",function(){$("#sheet").hidden=true});
+  $("#copy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText($("#inv-link").textContent).then(function(){b.textContent="Copiado"},function(){b.textContent="Seleccioná y copiá"})}catch(e){b.textContent="Seleccioná y copiá"}});
+
+  // onboarding
+  $$(".genre").forEach(function(g){g.addEventListener("click",function(){g.setAttribute("aria-pressed",String(g.getAttribute("aria-pressed")!=="true"))})});
+  $("#sw").addEventListener("click",function(){var v=this.getAttribute("aria-checked")!=="true";this.setAttribute("aria-checked",String(v))});
+  $("#go-home").addEventListener("click",function(){show("v-home");scheduleDemo()});
+
+  // notificaciones de la demo
+  var nTimer=null,nTarget=null,timers=[];
+  function notify(title,msg,target){
+    $("#nT").textContent=title;$("#nM").textContent=msg;nTarget=target||null;
+    var n=$("#notif");n.classList.remove("show");void n.offsetWidth;n.classList.add("show");
+    if(navigator.vibrate){try{navigator.vibrate(40)}catch(e){}}
+    clearTimeout(nTimer);nTimer=setTimeout(function(){n.classList.remove("show")},5200);
+  }
+  $("#notif").addEventListener("click",function(){this.classList.remove("show");if(nTarget==="win"){openWin();return}if(nTarget)openAny(nTarget)});
+  var script=[
+    [3500,"Se abrió el cupo Rush de tus salas","Hoy hay teatro: 4 obras con hasta 50% off. Elegí tu butaca.",null],
+    [14000,"Buti te guardó un lugar","Hoy "+hhmm(shows[0].start)+" h, comedia en Corrientes. Platea desde "+fmt(priceOf(shows[0]))+". Elegí tu butaca antes de que se agoten.","a"],
+    [30000,"Lottery de esta noche","Anotate gratis en "+byId("c").t+" y 3 obras más: si salís sorteada pagás "+fmt(priceOf(byId("c")))+".","c"]
+  ];
+  function scheduleDemo(){timers.forEach(clearTimeout);timers=script.map(function(s){return setTimeout(function(){notify(s[1],s[2],s[3])},s[0])})}
+  var pushIdx=0;
+  $("#pushNow").addEventListener("click",function(){var s=script[pushIdx++%script.length];notify(s[1],s[2],s[3])});
+  $("#replay").addEventListener("click",start);
+
+  // reloj, cuentas regresivas y vencimientos
+  function tick(){
+    $("#clock").textContent=hhmm(new Date());
+    $$(".timer[data-start]").forEach(function(t){t.textContent=(t.getAttribute("data-pre")||"Empieza en ")+left(new Date(+t.getAttribute("data-start")))});
+    if($("#v-det").classList.contains("on"))$("#d-timer").textContent="Empieza en "+left(cur.start);
+    var end=flow==="lot"?lotDeadline:lockEnd;
+    if(end)$$("#lock1 .lk,#lock2 .lk").forEach(function(l){l.textContent=mmss(end-Date.now())});
+    if(lotDeadline){
+      var ms=lotDeadline-Date.now();
+      $("#win-clock").textContent=mmss(ms);
+      $$(".wclock").forEach(function(w){w.textContent=mmss(ms)});
+      if(ms<=0&&winner&&!winner.done)expireLottery();
+    }
+    if(lockEnd&&flow==="rush"&&Date.now()>=lockEnd&&($("#v-data").classList.contains("on")||$("#v-pay").classList.contains("on"))){
+      lockEnd=0;var id=cur.id;openShow(id);notify("Se liberaron tus butacas","Pasaron los 10 minutos de reserva. Podés elegirlas de nuevo si siguen libres.");
+    }
+  }
+  setInterval(tick,1000);
+
+  function resetLottery(){entries=[];winner=null;lotDeadline=0;lotSel=[];lotFocus=null;lotQty=2;$("#consent").setAttribute("aria-checked","false");$("#win").hidden=true}
+  function start(){
+    timers.forEach(clearTimeout);$("#sheet").hidden=true;resetLottery();lockEnd=0;picked=[];flow="rush";
+    $$("#form input").forEach(function(i){i.value=""});clearErrs();setKind("rush");setView("map");show("v-splash");
+    setTimeout(function(){show("v-onb")},1900);
+  }
+
+  // control externo (web de presentación): window.postMessage({lt:"go",step:"det"})
+  var EMBED=location.hash.indexOf("embed")>-1;
+  if(EMBED){document.documentElement.classList.add("embed")}
+  function demoSeats(){openShow("a");var s=byId("a");for(var k=0;k<s.zone.length&&!picked.length;k++){var r=s.zone[Math.floor(s.zone.length/2+k)%s.zone.length];for(var c=4;c<8;c++){if(seatState(s,r,c)==="av"&&seatState(s,r,c+1)==="av"&&c!==4){picked=[ROWS[r]+(c+1),ROWS[r]+(c+2)];break}}}if(!picked.length)picked=$$("#seats .st.av").slice(0,2).map(function(b){return b.getAttribute("data-seat")});renderPicked()}
+  window.addEventListener("message",function(e){
+    var d=e.data||{}; if(d.lt!=="go")return;
+    timers.forEach(clearTimeout);timers=[];$("#sheet").hidden=true;$("#notif").classList.remove("show");$("#win").hidden=true;
+    var st=d.step;
+    if(st==="splash"){show("v-splash")}
+    else if(st==="onb"){show("v-onb")}
+    else if(st==="home"){setKind("rush");setView("map");show("v-home")}
+    else if(st==="notify"){setKind("rush");show("v-home");timers.push(setTimeout(function(){notify(script[0][1],script[0][2],script[0][3])},350))}
+    else if(st==="det"){demoSeats()}
+    else if(st==="data"){demoSeats();flow="rush";lockEnd=Date.now()+10*60000;goData()}
+    else if(st==="pay"){demoSeats();flow="rush";lockEnd=Date.now()+10*60000;autofill();buyer=validate();goPay()}
+    else if(st==="lot"){resetLottery();setKind("lot");$("#consent").setAttribute("aria-checked","true");openLottery("c")}
+    else if(st==="tix"||st==="invite"){demoSeats();flow="rush";autofill();buyer=validate();issueTicket();if(st==="invite")setTimeout(function(){$("#sheet").hidden=false},900)}
+  });
+
+  // mapa: ubicación simulada y obras cercanas de la modalidad elegida
+  var places=[{n:"Abasto",x:165,y:150},{n:"Palermo",x:95,y:70},{n:"Belgrano",x:38,y:30}],pl=0,selId=null;
+  var KM=25; // 1 unidad del mapa = 25 m
+  function distOf(s){var p=places[pl];return Math.round(Math.hypot(s.x-p.x,s.y-p.y)*KM)}
+  function km(m){return m<1000?(Math.round(m/50)*50)+" m":(m/1000).toFixed(1).replace(".",",")+" km"}
+  function renderMap(){
+    var p=places[pl],R=60,lbl=kind==="rush"?"Rush":"Lottery";
+    $("#locname").textContent=p.n;
+    var me=$("#me"),rd=$("#radius");me.style.left=(p.x/340*100)+"%";me.style.top=(p.y/250*100)+"%";
+    rd.style.left=me.style.left;rd.style.top=me.style.top;rd.style.width=(R*2/340*100)+"%";rd.style.height=(R*2/250*100)+"%";
+    var near=shows.filter(function(s){return s.kind===kind}).map(function(s){return {s:s,d:distOf(s)}}).sort(function(a,b){return a.d-b.d});
+    var inR=near.filter(function(o){return o.d<=1500});
+    var ph="";near.forEach(function(o){ph+='<button class="pin'+(o.d>1500?' far':'')+(o.s.id===selId?' sel':'')+'" data-id="'+o.s.id+'" type="button" style="left:'+(o.s.x/340*100)+'%;top:'+(o.s.y/250*100)+'%" aria-label="'+o.s.t+'"><b>'+fmt(priceOf(o.s))+'</b><i></i></button>'});
+    $("#pins").innerHTML=ph;
+    $("#maptag").textContent="Radio de 1,5 km · "+inR.length+(inR.length===1?" obra":" obras")+" con "+lbl;
+    $("#nearcount").textContent=inR.length?"ordenadas por distancia":"";
+    $("#emptyt").textContent="No hay "+(kind==="rush"?"cupos Rush":"sorteos")+" a menos de 1,5 km.";
+    var nh="";inR.forEach(function(o){var s=o.s;nh+='<button class="ncard'+(s.id===selId?' sel':'')+'" data-id="'+s.id+'" type="button"><div class="poster" style="background:linear-gradient(150deg,'+s.c[0]+','+s.c[1]+')">'+s.g+'</div><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span class="dist">a '+km(o.d)+'</span><span class="t">'+s.t+'</span><span class="v">'+s.venue.split(" · ")[0]+' · '+hhmm(s.start)+' h</span><span><span class="price">'+fmt(priceOf(s))+'</span> '+(s.kind==="rush"?'<span class="badge rush">Rush −'+Math.round(s.disc*100)+'%</span>':'<span class="badge lot">Sorteo '+hhmm(drawTime(s))+'</span>')+'</span></div></button>'});
+    $("#near").innerHTML=nh;$("#near").hidden=!inR.length;$("#empty").hidden=!!inR.length;
+    $$("#pins .pin").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-id");if(selId===id){openAny(id);return}selId=id;renderMap();var c=document.querySelector('.ncard[data-id="'+id+'"]');if(c){var n=$("#near");n.scrollTo({left:c.offsetLeft-n.offsetLeft,behavior:"smooth"})}else openAny(id)})});
+    $$("#near .ncard").forEach(function(c){c.addEventListener("click",function(){openAny(c.getAttribute("data-id"))})});
+  }
+  function setView(v){view=v;$("#seg-map").setAttribute("aria-pressed",String(v==="map"));$("#seg-list").setAttribute("aria-pressed",String(v==="list"));$("#mapview").hidden=v!=="map";$("#listview").hidden=v!=="list"}
+  $("#seg-map").addEventListener("click",function(){setView("map")});
+  $("#seg-list").addEventListener("click",function(){setView("list")});
+  $("#tolist").addEventListener("click",function(){setView("list")});
+  $("#locbtn").addEventListener("click",function(){pl=(pl+1)%places.length;selId=null;renderMap()});
+  $("#q").addEventListener("input",function(){if(this.value.trim())setView("list");renderList()});
+  setKind("rush");renderLot();tick();if(!EMBED)start();
+})();
+</script>
+
+
+<script>
+(function(){
+  var $=function(q){return document.querySelector(q)};
+  function show(id){document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id===id)});var sc=document.getElementById(id).querySelector(".scroll");if(sc)sc.scrollTop=0}
+  var fmt=function(n){return "$"+Math.round(n).toLocaleString("es-AR")};
+  var LIST=45000,COM=.0575,FEE=.15;
+  var st={q:12,sec:"Platea media",kind:"rush",disc:50,until:"19:00"},timer=null,sold=0,cash=0;
+  $("#go-sala").addEventListener("click",function(){$("#s-err").hidden=true;show("v-slogin")});
+  // login
+  function setErr(inp,msg){inp.setAttribute("aria-invalid",msg?"true":"false");inp.closest(".fld").querySelector(".err").textContent=msg||""}
+  $("#s-eye").addEventListener("click",function(){var p=$("#s-pass"),on=p.type==="password";p.type=on?"text":"password";this.textContent=on?"Ocultar":"Mostrar";this.setAttribute("aria-label",on?"Ocultar contraseña":"Mostrar contraseña")});
+  $("#s-fill").addEventListener("click",function(){$("#s-mail").value="sala@lastticket.com";$("#s-pass").value="teatro123";setErr($("#s-mail"));setErr($("#s-pass"));$("#s-err").hidden=true});
+  $("#s-forgot").addEventListener("click",function(){var m=$("#s-mail").value.trim(),e=$("#s-err");e.hidden=false;e.textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)?"Te mandamos un link para crear una contraseña nueva a "+m+".":"Escribí tu mail arriba y te mandamos un link para recuperarla."});
+  ["#s-mail","#s-pass"].forEach(function(q){$(q).addEventListener("input",function(){setErr(this);$("#s-err").hidden=true})});
+  function login(){
+    var m=$("#s-mail"),p=$("#s-pass"),ok=true;
+    if(!m.value.trim()){setErr(m,"Ingresá tu mail");ok=false}else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())){setErr(m,"Revisá el formato del mail");ok=false}else setErr(m);
+    if(!p.value){setErr(p,"Ingresá tu contraseña");ok=false}else if(p.value.length<6){setErr(p,"Tiene al menos 6 caracteres");ok=false}else setErr(p);
+    if(!ok)return;
+    var b=$("#s-login");b.disabled=true;b.textContent="Ingresando…";
+    setTimeout(function(){b.disabled=false;b.textContent="Ingresar";
+      if(m.value.trim().toLowerCase()==="sala@lastticket.com"&&p.value==="teatro123"){renderSum();show("v-sala")}
+      else{var e=$("#s-err");e.hidden=false;e.textContent="El mail o la contraseña no coinciden. Probá de nuevo."}
+    },700);
+  }
+  $("#s-login").addEventListener("click",login);
+  $("#sform").addEventListener("submit",function(e){e.preventDefault();login()});
+  $("#s-pass").addEventListener("keydown",function(e){if(e.key==="Enter")login()});
+  $("#s-out").addEventListener("click",function(){$("#s-pass").value="";show("v-slogin")});
+  // form
+  function group(id,key,num){document.querySelectorAll(id+" button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(id+" button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});st[key]=num?+b.dataset.v:b.dataset.v;sync()})})}
+  group("#g-sec","sec");group("#g-disc","disc",true);group("#g-until","until");
+  group("#g-kind","kind");
+  function sync(){
+    var d=document.querySelectorAll("#g-disc button");
+    if(st.kind==="lot"){d.forEach(function(x){x.disabled=x.dataset.v!=="60";x.setAttribute("aria-pressed",String(x.dataset.v==="60"))});st.disc=60}
+    else{d.forEach(function(x){x.disabled=x.dataset.v==="60"});if(st.disc===60){st.disc=50;d.forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.v==="50"))})}}
+    renderSum();
+  }
+  $("#q-min").addEventListener("click",function(){st.q=Math.max(1,st.q-1);$("#q-n").textContent=st.q;renderSum()});
+  $("#q-plus").addEventListener("click",function(){st.q=Math.min(60,st.q+1);$("#q-n").textContent=st.q;renderSum()});
+  function unit(){return LIST*(1-st.disc/100)}
+  function renderSum(){
+    var u=unit(),net=u*(1-COM);
+    $("#s-sum").innerHTML='<div><span>Precio de lista</span><span>'+fmt(LIST)+'</span></div><div><span>Precio en Last Ticket ('+(st.kind==="rush"?"Rush":"Lottery")+' −'+st.disc+'%)</span><span>'+fmt(u)+'</span></div><div><span>Comisión Last Ticket (5,75%)</span><span>−'+fmt(u*COM)+'</span></div><div class="tot"><span>Cobrás por butaca</span><span>'+fmt(net)+'</span></div><div class="tot"><span>Si se venden las '+st.q+'</span><span>'+fmt(net*st.q)+'</span></div>';
+  }
+  // live
+  var names=["Camila F.","Martín R.","Lucía G.","Tomás P.","Sofía L.","Julián M.","Valentina C.","Nicolás A.","Agustina B.","Franco D."];
+  $("#s-pub").addEventListener("click",function(){
+    sold=0;cash=0;$("#l-feed").innerHTML="";
+    $("#l-title").textContent=st.q+" butacas · "+st.sec;
+    $("#l-meta").textContent=(st.kind==="rush"?"Rush":"Lottery")+" −"+st.disc+"% · disponible hasta las "+st.until+" · Comedia en Corrientes, 21 h";
+    upd();show("v-slive");clearInterval(timer);
+    timer=setInterval(function(){
+      if(sold>=st.q){clearInterval(timer);return}
+      var n=Math.min(st.q-sold,1+Math.floor(Math.random()*2));sold+=n;cash+=unit()*(1-COM)*n;upd();
+      var row=document.createElement("div");var nm=names[Math.floor(Math.random()*names.length)];
+      var s1=document.createElement("span");s1.textContent=nm+" · "+n+(n>1?" butacas":" butaca");var s2=document.createElement("span");s2.textContent="+"+fmt(unit()*(1-COM)*n);
+      row.appendChild(s1);row.appendChild(s2);$("#l-feed").prepend(row);
+    },1800);
+  });
+  function upd(){$("#l-sold").textContent=sold;$("#l-left").textContent=st.q-sold;$("#l-cash").textContent=fmt(cash)}
+  $("#s-close").addEventListener("click",function(){clearInterval(timer);show("v-sala")});
+  // scan
+  var scanT=null;
+  function scan(){$("#sc-res").hidden=true;$("#sc-hint").textContent="Apuntá la cámara al QR del espectador.";clearTimeout(scanT);
+    scanT=setTimeout(function(){var nm=names[Math.floor(Math.random()*names.length)];$("#sc-who").textContent=nm+" · "+st.sec+" · fila "+(4+Math.floor(Math.random()*8))+" · butaca "+(1+Math.floor(Math.random()*20));$("#sc-res").hidden=false;$("#sc-hint").textContent="Cada QR se valida una sola vez."},1400)}
+  $("#s-scan").addEventListener("click",function(){show("v-sscan");scan()});
+  $("#sc-go").addEventListener("click",scan);
+})();
+</script>
+</body>
+</html>

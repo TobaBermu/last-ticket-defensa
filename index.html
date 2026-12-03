@@ -451,6 +451,16 @@ footer{padding-bottom:90px!important}
 .stage p{margin:0;font-size:15px;color:var(--soft)}
 @media(max-width:900px){.camp{grid-template-columns:minmax(0,1fr)}.buti{grid-template-columns:minmax(0,1fr)}.stage{max-width:460px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.buti .row svg{animation:none}}
+
+/* annex tables: fixes */
+details .scroll{padding:0 0 14px;margin:0 18px 6px;scrollbar-width:thin;scrollbar-color:var(--pink) var(--blush)}
+details .scroll::-webkit-scrollbar{height:8px}details .scroll::-webkit-scrollbar-thumb{background:var(--pink);border-radius:8px}details .scroll::-webkit-scrollbar-track{background:var(--blush);border-radius:8px}
+table.x td:first-child,table.x th:first-child{z-index:2;box-shadow:6px 0 8px -6px rgba(16,18,94,.18)}
+table.x tr.sub td:first-child{background:var(--blush)}
+table.x tr.nt td:first-child{box-shadow:none}
+details .hint{display:none;margin:0 18px 4px;font-size:12px;font-weight:800;color:var(--pink2)}
+details .hint.on{display:block}
+@media(max-width:640px){table.x{font-size:12.5px}table.x td:first-child,table.x th:first-child{min-width:9.5em;max-width:11em}details .scroll{margin:0 12px 6px}}
 </style>
 </head>
 <body>
@@ -778,15 +788,38 @@ const roC=new ResizeObserver(drawC);roC.observe(cu);
 /* annex: open all */
 $('#all').addEventListener('click',e=>{const d=[...document.querySelectorAll('#anexo details')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);e.target.textContent=o?'Cerrar todas':'Abrir todas'});
 
+
+/* annex: show a scroll hint only where the table is wider than its box */
+{const hint=()=>document.querySelectorAll('#anexo details').forEach(d=>{const sc=d.querySelector('.scroll');if(!sc)return;let h=d.querySelector('.hint');if(!h){h=document.createElement('p');h.className='hint';h.textContent='Deslizá la tabla hacia los costados para ver todos los meses →';sc.before(h)}h.classList.toggle('on',sc.scrollWidth>sc.clientWidth+4)});
+ document.querySelectorAll('#anexo details').forEach(d=>d.addEventListener('toggle',hint));addEventListener('resize',hint);hint();}
 /* deck: arrows to move between sections */
 {const S=[['pitch','Pitch'],['problema','Acto 1 · El problema'],['oportunidad','Acto 1 · La oportunidad'],['metodo','Acto 2 · La investigación'],['propuesta','Acto 2 · La propuesta'],['campana','Acto 3 · La campaña'],['numero','Acto 3 · El número'],['resultados','Acto 4 · Resultados'],['sensibilidad','Acto 4 · Y si sale mal'],['cierre','Cierre'],['anexo','Anexo']].map(([id,t])=>({el:document.getElementById(id),t})).filter(x=>x.el);
- const N=S.length;let cur=0;
- const idx=()=>{const y=innerHeight*.4;let k=0;S.forEach((s,i)=>{if(s.el.getBoundingClientRect().top<=y)k=i});return k};
- const paint=()=>{cur=idx();$('#dk-n').textContent=(cur+1)+' / '+N;$('#dk-t').textContent=S[cur].t;$('#dk-bar').style.width=((cur+1)/N*100)+'%';$('#dk-prev').disabled=cur===0;$('#dk-next').disabled=cur===N-1};
- const go=i=>{i=Math.max(0,Math.min(N-1,i));const top=S[i].el.getBoundingClientRect().top+scrollY-(i===0?0:66);scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
- $('#dk-prev').addEventListener('click',()=>go(cur-1));$('#dk-next').addEventListener('click',()=>go(cur+1));
- addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,video,summary,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
- addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();}
+ const OFF=66;let P=[],cur=0;
+ const absTop=e=>e.getBoundingClientRect().top+scrollY;
+ const build=()=>{const vh=innerHeight,out=[];
+  S.forEach((s,k)=>{const top=absTop(s.el);out.push({y:top,t:s.t,sec:k});
+   const nxt=S[k+1]?absTop(S[k+1].el):document.documentElement.scrollHeight;
+   const bottom=Math.min(top+s.el.offsetHeight,nxt);
+   const cands=[...s.el.querySelectorAll('h2,h3,p,div,figure,table,details,ol,ul,img,svg')].filter(e=>e.offsetHeight>50&&e.getClientRects().length).map(absTop).filter(y=>y>top+40&&y<bottom-80).sort((a,b)=>a-b);
+   let y=top;
+   while(bottom-y>vh*0.92){const target=y+vh*0.78;let c=null;for(const v of cands){if(v>y+vh*0.3&&v<=target)c=v}
+    if(c===null)c=target;out.push({y:c,t:s.t,sec:k});y=c}});
+  out.sort((a,b)=>a.y-b.y);const maxS=document.documentElement.scrollHeight-innerHeight;let Q=out.filter((x,i)=>i===0||x.y-out[i-1].y>100);
+  const k=Q.findIndex(x=>x.y-OFF>=maxS-4);if(k>=0){Q=Q.slice(0,k+1);Q[k].y=maxS+OFF}P=Q;
+  const cnt={};P.forEach(x=>cnt[x.sec]=(cnt[x.sec]||0)+1);const seen={};P.forEach(x=>{seen[x.sec]=(seen[x.sec]||0)+1;x.lab=cnt[x.sec]>1?x.t+' · '+seen[x.sec]+'/'+cnt[x.sec]:x.t})};
+ const idx=()=>{let k=0;P.forEach((s,i)=>{if(s.y-OFF<=scrollY+innerHeight*0.2)k=i});return k};
+ const N=()=>P.length;
+ const paint=()=>{if(!P.length)build();cur=idx();$('#dk-n').textContent=(cur+1)+' / '+N();$('#dk-t').textContent=P[cur].lab;$('#dk-bar').style.width=((cur+1)/N()*100)+'%';$('#dk-prev').disabled=cur===0;$('#dk-next').disabled=cur===N()-1};
+ let lock=0;
+ const go=d=>{build();const pos=i=>i===0?0:P[i].y-OFF;let i;
+  if(d>0){i=P.findIndex((s,j)=>pos(j)>scrollY+8);if(i<0)i=N()-1}else{i=-1;P.forEach((s,j)=>{if(pos(j)<scrollY-8)i=j});if(i<0)i=0}
+  cur=i;lock=Date.now();const top=pos(i);scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  $('#dk-n').textContent=(i+1)+' / '+N();$('#dk-t').textContent=P[i].lab;$('#dk-bar').style.width=((i+1)/N()*100)+'%';$('#dk-prev').disabled=i===0;$('#dk-next').disabled=i===N()-1};
+ $('#dk-prev').addEventListener('click',()=>go(-1));$('#dk-next').addEventListener('click',()=>go(1));
+ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,video,summary,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}});
+ addEventListener('scroll',()=>{if(Date.now()-lock>900)paint()},{passive:true});addEventListener('resize',()=>{build();paint()});
+ document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{build();paint()}));
+ addEventListener('load',()=>{build();paint()});build();paint();}
 
 /* animations: reveal, count-up, bars */
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

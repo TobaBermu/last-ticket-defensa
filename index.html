@@ -802,7 +802,8 @@ $('#all').addEventListener('click',e=>{const d=[...document.querySelectorAll('#a
    const bottom=Math.min(top+s.el.offsetHeight,nxt);
    const cands=[...s.el.querySelectorAll('h2,h3,p,div,figure,table,details,ol,ul,img,svg')].filter(e=>e.offsetHeight>50&&e.getClientRects().length).map(absTop).filter(y=>y>top+40&&y<bottom-80).sort((a,b)=>a-b);
    let y=top;
-   while(bottom-y>vh*0.92){const target=y+vh*0.78;let c=null;for(const v of cands){if(v>y+vh*0.3&&v<=target)c=v}
+   if(s.el.id==='pitch')return;
+   while(bottom-y>vh*1.05){const target=Math.min(y+vh*0.78,bottom-vh*0.55);if(target<=y+vh*0.3)break;let c=null;for(const v of cands){if(v>y+vh*0.3&&v<=target)c=v}
     if(c===null)c=target;out.push({y:c,t:s.t,sec:k});y=c}});
   out.sort((a,b)=>a.y-b.y);const maxS=document.documentElement.scrollHeight-innerHeight;let Q=out.filter((x,i)=>i===0||x.y-out[i-1].y>100);
   const k=Q.findIndex(x=>x.y-OFF>=maxS-4);if(k>=0){Q=Q.slice(0,k+1);Q[k].y=maxS+OFF}P=Q;
